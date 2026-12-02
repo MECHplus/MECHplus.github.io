@@ -28,6 +28,7 @@
       <a href="#ratings">التقييمات</a>
       <a href="#contact">تواصل</a>
     </nav>
+    <div id="account-slot" class="account-slot"></div>
   </div>
 </header>
 
@@ -51,11 +52,21 @@
     </div>
   </section>
 
+  <section id="me-cta" class="cta-band">
+    <div class="wrap cta-in">
+      <div>
+        <h2>تابع تقدّمك في كل مادة</h2>
+        <p>سوِّ حساب مجاني، علّم على الكويزات والميد والفاينل اللي خلصتها، وشوف إنجازاتك تكبر.</p>
+      </div>
+      <button class="btn big" type="button" id="cta-btn">سوِّ حسابك الحين</button>
+    </div>
+  </section>
+
   <section id="courses" class="block">
     <div class="wrap">
       <div class="block-head">
         <h2>المواد</h2>
-        <p>اختر المادة وافتح ملفاتها مباشرة على الدرايف.</p>
+        <p>افتح المادة عشان تشوف أقسامها وتعلّم على اللي خلصته، أو روح للدرايف مباشرة.</p>
       </div>
       <div class="chips" id="chips" role="tablist" aria-label="تصنيف المواد"></div>
       <div class="grid" id="grid"></div>
@@ -102,6 +113,19 @@
         </article>
       </div>
 
+      <div class="features two">
+        <article class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 19h16"/><path d="M6 16V11M11 16V7M16 16v-4M21 5l-5 5-4-3-6 5"/></svg></div>
+          <h3>تابع تقدّمك وإنجازاتك</h3>
+          <p>حسابك يحفظ وش خلصت في كل مادة، ويعطيك أوسمة لما تكمّل أقسام ومواد وتذاكر أيام ورا بعض.</p>
+        </article>
+        <article class="feat">
+          <div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+          <h3>رسائل خاصة</h3>
+          <p>أرسل لنا رسالة أو تقييم خاص يوصل لميكانيك بلس بس، وردّنا يوصلك في حسابك.</p>
+        </article>
+      </div>
+
       <h3 class="sub">موارد إضافية</h3>
       <div class="extras" id="extras"></div>
     </div>
@@ -111,7 +135,7 @@
     <div class="wrap">
       <div class="block-head">
         <h2>تقييم المواد</h2>
-        <p>قيّم المادة وساعد غيرك يعرف وش ينتظره. التقييم ما يحتاج تسجيل.</p>
+        <p>قيّم المادة علناً وساعد غيرك، أو أرسل تقييم خاص يوصل لنا بس.</p>
       </div>
 
       <div class="rate-layout">
@@ -129,8 +153,17 @@
           <label for="r-comment">رأيك <small>(اختياري)</small></label>
           <textarea id="r-comment" rows="3" maxlength="400" placeholder="مثلاً: الملخصات ساعدتني كثير في الفاينل"></textarea>
 
-          <label for="r-name">اسمك <small>(اختياري)</small></label>
-          <input id="r-name" type="text" maxlength="40" placeholder="بدون اسم = طالب ميكانيك">
+          <div id="r-name-row">
+            <label for="r-name">الاسم اللي يظهر <small>(اختياري)</small></label>
+            <input id="r-name" type="text" maxlength="40" placeholder="بدون اسم = طالب ميكانيك">
+          </div>
+
+          <label class="switch">
+            <input type="checkbox" id="r-private">
+            <span class="track" aria-hidden="true"></span>
+            <span>تقييم خاص <small>(يوصل لميكانيك بلس بس، وما ينتشر)</small></span>
+          </label>
+          <p class="privacy-hint" id="r-privacy-hint"></p>
 
           <button type="submit" class="btn" id="r-submit">إرسال التقييم</button>
           <p class="note" id="r-note" role="status"></p>
@@ -157,6 +190,7 @@
         <p>عندك ملفات تبي تضيفها أو استفسار؟ راسلنا.</p>
       </div>
       <div class="socials">
+        <a href="me.html#message" class="primary-link"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>رسالة خاصة</span></a>
         <a href="mailto:mechanicplusforsqu@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span>mechanicplusforsqu@gmail.com</span></a>
         <a href="https://www.youtube.com/@MechanicPlusSQU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z" class="fill"/></svg><span>يوتيوب</span></a>
         <a href="https://www.instagram.com/mechanicplussqu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" class="fill"/></svg><span>إنستجرام</span></a>
@@ -175,6 +209,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script type="module" src="app.js"></script>
 </body>
 </html>

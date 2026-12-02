@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صندوق الرسائل | ميكانيك بلس</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./"><img src="assets/gear.png" alt="" width="40" height="40"><span>ميكانيك بلس</span></a>
+    <nav class="nav"><a href="#inbox">الرسائل</a><a href="#public">التقييمات العامة</a></nav>
+    <div id="account-slot" class="account-slot"></div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="denied" hidden>
+    <div class="wrap gate">
+      <h1>هالصفحة للإدارة بس</h1>
+      <p>سجّل دخول بحساب ميكانيك بلس الرسمي.</p>
+      <a class="btn" href="./">الرجوع للرئيسية</a>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="block">
+      <div class="wrap">
+        <dl class="stats me-stats" style="justify-content:flex-start">
+          <div><dt id="a-users">…</dt><dd>حساب مسجّل</dd></div>
+          <div><dt id="a-unread">…</dt><dd>رسالة غير مقروءة</dd></div>
+          <div><dt id="a-total">…</dt><dd>كل الرسائل</dd></div>
+          <div><dt id="a-reviews">…</dt><dd>تقييم عام</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="block alt" id="inbox">
+      <div class="wrap">
+        <div class="block-head"><h2>الرسائل والتقييمات الخاصة</h2><p>🔒 ما يشوفها غيرك. ردّك يظهر للطالب في صفحة حسابه.</p></div>
+        <div class="chips" id="filters"></div>
+        <ul class="inbox" id="msgs"></ul>
+      </div>
+    </section>
+
+    <section class="block" id="public">
+      <div class="wrap">
+        <div class="block-head"><h2>التقييمات العامة</h2><p>تقدر تحذف أي تقييم غير مناسب.</p></div>
+        <ul class="inbox" id="pub"></ul>
+      </div>
+    </section>
+  </div>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

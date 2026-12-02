@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابي | ميكانيك بلس</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preload" href="assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="ميكانيك بلس — الرئيسية">
+      <img src="assets/gear.png" alt="" width="40" height="40">
+      <span>ميكانيك بلس</span>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="./#courses">المواد</a>
+      <a href="#progress">تقدّمي</a>
+      <a href="#message">رسالة خاصة</a>
+    </nav>
+    <div id="account-slot" class="account-slot"></div>
+  </div>
+</header>
+
+<main>
+  <section class="block" id="gate" hidden>
+    <div class="wrap gate">
+      <img src="assets/gear.png" alt="" width="110" height="110">
+      <h1>حسابك في ميكانيك بلس</h1>
+      <p>سجّل دخول أو سوِّ حساب مجاني عشان تتابع تقدّمك وإنجازاتك، وترسل لنا رسائل خاصة.</p>
+      <button class="btn big" type="button" id="gate-btn">دخول / حساب جديد</button>
+    </div>
+  </section>
+
+  <div id="app" hidden>
+    <section class="block me-hero">
+      <div class="wrap me-hero-in">
+        <div class="me-id">
+          <div class="avatar big" id="me-avatar"></div>
+          <div>
+            <h1 id="me-name">…</h1>
+            <p class="dim" id="me-email" dir="ltr"></p>
+            <button class="link-btn" type="button" id="edit-name">تعديل الاسم</button>
+          </div>
+        </div>
+        <dl class="stats me-stats">
+          <div><dt id="st-courses">٠</dt><dd>مواد أتابعها</dd></div>
+          <div><dt id="st-done">٠</dt><dd>مواد مكتملة</dd></div>
+          <div><dt id="st-ticks">٠</dt><dd>أقسام خلصتها</dd></div>
+          <div><dt id="st-streak">٠</dt><dd>أطول سلسلة أيام</dd></div>
+        </dl>
+        <p class="verify" id="verify" hidden>📧 أكّد إيميلك من الرسالة اللي وصلتك عشان يكون حسابك آمن.</p>
+      </div>
+    </section>
+
+    <section class="block" id="progress">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>تقدّمي في المواد</h2>
+          <p>افتح المادة من <a href="./#courses">صفحة المواد</a> وعلّم على الأقسام اللي خلصتها.</p>
+        </div>
+        <div class="my-courses" id="my-courses"></div>
+      </div>
+    </section>
+
+    <section class="block alt" id="badges-sec">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>إنجازاتي</h2>
+          <p>أوسمة تكسبها وأنت تذاكر.</p>
+        </div>
+        <div class="badges" id="badges"></div>
+      </div>
+    </section>
+
+    <section class="block" id="message">
+      <div class="wrap">
+        <div class="block-head">
+          <h2>رسالة خاصة لميكانيك بلس</h2>
+          <p>🔒 رسالتك توصل لإدارة ميكانيك بلس بس، وما يشوفها أحد غيرك وغيرهم. الرد يوصلك هني.</p>
+        </div>
+        <div class="rate-layout">
+          <form class="rate-card" id="msg-form" novalidate>
+            <h3>اكتب رسالتك</h3>
+            <label for="m-kind">نوع الرسالة</label>
+            <select id="m-kind">
+              <option value="message">استفسار أو اقتراح</option>
+              <option value="files">عندي ملفات أبي أضيفها</option>
+              <option value="problem">في مشكلة في ملف أو رابط</option>
+              <option value="rating">تقييم خاص</option>
+            </select>
+            <div id="m-course-row">
+              <label for="m-course">المادة <small>(اختياري)</small></label>
+              <select id="m-course"></select>
+            </div>
+            <div id="m-stars-row" hidden>
+              <span class="lbl" id="m-stars-lbl">تقييمك</span>
+              <div class="star-input" id="m-stars" role="radiogroup" aria-labelledby="m-stars-lbl"></div>
+            </div>
+            <label for="m-text">الرسالة</label>
+            <textarea id="m-text" rows="5" maxlength="2000" placeholder="اكتب اللي في بالك…"></textarea>
+            <button type="submit" class="btn" id="m-submit">إرسال بشكل خاص</button>
+            <p class="note" id="m-note" role="status"></p>
+          </form>
+          <div class="board">
+            <div class="board-head"><h3>رسائلي</h3></div>
+            <ul class="reviews" id="my-msgs"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/gear.png" alt="" width="28" height="28">
+    <span><bdi dir="ltr">MECH +</bdi> | ميكانيك بلس</span>
+  </div>
+</footer>
+
+<script type="module" src="me.js"></script>
+</body>
+</html>

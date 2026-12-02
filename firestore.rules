@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'mechanicplusforsqu@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Each student's own profile and progress: only they (and the admin) can read it.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['name', 'email', 'lastSeen', 'days'])
+        && (!('days' in request.resource.data) || request.resource.data.days.size() <= 400);
+      allow delete: if isOwner(uid);
+
+      match /progress/{course} {
+        allow read: if isOwner(uid) || isAdmin();
+        allow write: if isOwner(uid)
+          && (request.method == 'delete' || (
+              request.resource.data.keys().hasOnly(['done', 'total', 'updatedAt'])
+              && request.resource.data.done is map
+              && request.resource.data.done.size() <= 200
+              && request.resource.data.total is int));
+      }
+    }
+
+    // Public course ratings: anyone can read; one rating per student per course.
+    match /reviews/{id} {
+      allow read: if true;
+      allow create, update: if signedIn()
+        && id == request.auth.uid + '_' + request.resource.data.course
+        && request.resource.data.keys().hasOnly(['uid', 'course', 'stars', 'tags', 'comment', 'name', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.course is string && request.resource.data.course.size() <= 20
+        && request.resource.data.stars is int
+        && request.resource.data.stars >= 1 && request.resource.data.stars <= 5
+        && request.resource.data.tags is list && request.resource.data.tags.size() <= 10
+        && request.resource.data.comment is string && request.resource.data.comment.size() <= 400
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // Private messages and private ratings: only the sender and the admin can read them.
+    match /messages/{id} {
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['uid', 'email', 'name', 'kind', 'course', 'stars', 'text', 'read', 'createdAt'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.kind in ['message', 'files', 'problem', 'rating']
+        && request.resource.data.text is string
+        && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 2000
+        && request.resource.data.read == false;
+      allow read: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reply', 'repliedAt', 'read']);
+      allow delete: if isAdmin();
+    }
+  }
+}
