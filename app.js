@@ -69,6 +69,7 @@ async function openCourse(c) {
   const listBox = el("div", { class: "sections" }, el("p", { class: "muted" }, "جاري تحميل أقسام المادة…"));
   const foot = el("div", { class: "cd-foot" },
     el("a", { class: "btn", href: DRIVE + c.id, target: "_blank", rel: "noopener" }, svg(ICONS.drive), "افتح المادة في الدرايف"),
+    el("a", { class: "btn ghost", href: "exam.html#" + k }, svg(ICONS.check), "اختبر نفسك"),
     el("button", { class: "btn ghost", type: "button", onclick: () => { d.close(); pickToRate(c); } }, svg(ICONS.star), "قيّم المادة"));
   const d = openDialog(c.ar, [head, barBox, listBox, foot], { wide: true, onClose: () => { renderGrid(); renderChips(); } });
 
