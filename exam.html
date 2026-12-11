@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبر نفسك | ميكانيك بلس</title>
+<meta name="description" content="حل اختبارات مواد الهندسة الميكانيكية السابقة على ورقة الاختبار الأصلية، مع مؤقت وحفظ تلقائي ونتيجة وحل نموذجي بعد التسليم.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="ميكانيك بلس — الرئيسية">
+      <img src="assets/gear.png" alt="" width="40" height="40">
+      <span>ميكانيك بلس</span>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="./#courses">المواد</a>
+      <a href="exam.html" aria-current="page">اختبر نفسك</a>
+      <a href="./#ratings">التقييمات</a>
+    </nav>
+    <div id="account-slot" class="account-slot"></div>
+  </div>
+</header>
+
+<main>
+  <section id="picker" class="block">
+    <div class="wrap ex-pick">
+      <div class="ex-intro">
+        <h1>اختبر نفسك</h1>
+        <p class="lead">اختر المادة ونوع الاختبار، وحل على ورقة الاختبار الأصلية نفسها. فيه مؤقت، وإجاباتك تنحفظ تلقائياً، وبعد التسليم تشوف درجتك والحل النموذجي.</p>
+        <ul class="ex-feats">
+          <li><strong>ورقة الاختبار الأصلية</strong><span>بنفس الصور والرسومات، وتكتب إجابتك في المربعات على الورقة.</span></li>
+          <li><strong>مؤقت وحفظ تلقائي</strong><span>لو سكّرت الصفحة ورجعت، تكمل من وين وقفت.</span></li>
+          <li><strong>نتيجة بعد التسليم</strong><span>درجتك فوراً، مع الإجابة الصحيحة وصفحة الحل.</span></li>
+        </ul>
+      </div>
+
+      <form class="ex-card" id="pick-form" novalidate>
+        <h2>اختر اختبارك</h2>
+        <label for="p-course">المادة</label>
+        <select id="p-course"></select>
+        <label for="p-type">نوع الاختبار</label>
+        <select id="p-type"></select>
+        <div id="p-papers" class="ex-papers" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="ready" class="block alt">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>جاهزة للحل الحين</h2>
+        <p>اختبارات نزّلناها على الموقع بمربعات إجابة وتصحيح. الباقي تلقاه في الدرايف، ونضيف أكثر كل أسبوع.</p>
+      </div>
+      <div class="ex-ready" id="ready-list"></div>
+    </div>
+  </section>
+
+  <section id="exam" hidden>
+    <div class="ex-bar">
+      <div class="wrap ex-bar-in">
+        <div class="ex-title">
+          <strong id="e-title"></strong>
+          <span id="e-status"></span>
+        </div>
+        <span class="ex-timer" id="e-timer" dir="ltr">00:00</span>
+        <button class="btn ex-end" type="button" id="e-end">إنهاء الاختبار</button>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="ex-sheet" id="e-pages"></div>
+      <div class="ex-foot">
+        <button class="btn big" type="button" id="e-end2">تسليم الإجابات</button>
+        <a class="btn ghost big" id="e-drive" target="_blank" rel="noopener">الملف في الدرايف</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="block" hidden>
+    <div class="wrap">
+      <div class="ex-score">
+        <div class="ex-ring" id="r-ring"><div><b id="r-score"></b><small id="r-pct"></small></div></div>
+        <div>
+          <h2 id="r-head"></h2>
+          <p id="r-meta" class="dim"></p>
+          <div class="ex-actions">
+            <button class="btn" type="button" id="r-again">أعد المحاولة</button>
+            <a class="btn ghost" href="exam.html" id="r-other">اختر اختبار ثاني</a>
+            <a class="btn ghost" id="r-drive" target="_blank" rel="noopener">الملف في الدرايف</a>
+          </div>
+        </div>
+      </div>
+      <ul class="ex-review" id="r-list"></ul>
+      <h3 class="sub">الحل النموذجي</h3>
+      <div class="ex-sheet" id="r-solution"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/gear.png" alt="" width="28" height="28">
+    <span><bdi dir="ltr">MECH +</bdi> | ميكانيك بلس</span>
+  </div>
+</footer>
+
+<script type="module" src="exam.js?v=1"></script>
+</body>
+</html>
