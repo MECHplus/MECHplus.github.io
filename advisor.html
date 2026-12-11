@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المرشد الأكاديمي | ميكانيك بلس</title>
+<meta name="description" content="ارفع كشف درجاتك من SIS ويطلع لك تقدمك في خطة الهندسة الميكانيكية، شجرة المواد ومتطلباتها، المواد اللي تقدر تسجلها، والمعدل. الكشف ينقرأ في جهازك وما يترفع.">
+<meta name="theme-color" content="#F4F0E6">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=5">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./" aria-label="ميكانيك بلس — الرئيسية">
+      <img src="assets/gear.png" alt="" width="40" height="40">
+      <span>ميكانيك بلس</span>
+    </a>
+    <nav class="nav" aria-label="الأقسام">
+      <a href="./#courses">المواد</a>
+      <a href="exam.html">اختبر نفسك</a>
+      <a href="advisor.html" aria-current="page">المرشد</a>
+    </nav>
+    <div id="account-slot" class="account-slot"></div>
+  </div>
+</header>
+
+<main>
+  <section class="block">
+    <div class="wrap ex-pick">
+      <div class="ex-intro">
+        <h1>المرشد الأكاديمي</h1>
+        <p class="lead">ارفع كشف درجاتك من SIS، ويطلع لك وين وصلت في خطة الهندسة الميكانيكية، شجرة المواد ومتطلباتها، المواد اللي تقدر تسجلها الفصل الجاي، ومعدلك.</p>
+        <ul class="ex-feats">
+          <li><strong>كشفك ما يطلع من جهازك</strong><span>ينقرأ داخل المتصفح نفسه، وما يترفع لأي مكان.</span></li>
+          <li><strong>شجرة المواد</strong><span>كل مادة بلونها: منجزة، مسجل فيها، تقدر تسجلها، أو باقي متطلبها.</span></li>
+          <li><strong>جدولك المقترح</strong><span>اختر لين ١٠ مواد من المتاحة لك، واطبعها أو احفظها PDF.</span></li>
+        </ul>
+        <p class="dim">أداة مساعدة للتخطيط، وإذا عندك شك ارجع لمرشدك الأكاديمي.</p>
+      </div>
+
+      <div class="ex-card">
+        <h2>١. ارفع كشف الدرجات</h2>
+        <label class="a-drop" id="a-drop">
+          <input type="file" id="a-file" accept="application/pdf,.pdf,.txt">
+          <strong>اختر ملف الكشف (PDF)</strong>
+          <span>من SIS: Academic Transcript بالإنجليزي</span>
+        </label>
+        <p id="a-msg" class="a-msg" aria-live="polite"></p>
+        <details class="a-paste">
+          <summary>أو الصق نص الكشف</summary>
+          <textarea id="a-paste" rows="6" dir="ltr" placeholder="MEIE3100  Engineering Mechanics  3  A-"></textarea>
+          <button class="btn sm" type="button" id="a-paste-go">اقرأ النص</button>
+        </details>
+        <label for="a-cohort">الدفعة</label>
+        <select id="a-cohort"></select>
+        <p class="a-warn" id="a-old" hidden>خطة دفعتك فيها اختلافات عن الخطة الحالية، فراجع ملف خطتك الرسمي.</p>
+        <label class="a-check"><input type="checkbox" id="a-now" checked> احسب المواد اللي مسجل فيها الحين كأنها خلصت (للمتطلبات)</label>
+        <div class="cd-foot">
+          <a class="btn ghost sm" id="a-plan" target="_blank" rel="noopener">خطة دفعتك الرسمية</a>
+          <button class="btn ghost sm" type="button" id="a-manual">بدون كشف</button>
+          <button class="btn ghost sm" type="button" id="a-clear">امسح بياناتي</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="adv-out" hidden>
+    <section class="block alt">
+      <div class="wrap">
+        <div class="block-head"><h2>تقدمك في الخطة</h2><p>من ١٣٦ ساعة مطلوبة للتخرج.</p></div>
+        <div class="a-stats" id="a-stats"></div>
+        <div class="a-cats" id="a-cats"></div>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="block-head"><h2>شجرة المواد</h2><p>مرّر على أي مادة تشوف متطلباتها والمواد اللي تفتحها، واضغط عليها للتفاصيل.</p></div>
+        <div class="a-legend">
+          <span class="done">منجزة</span><span class="now">مسجل فيها</span><span class="ready">تقدر تسجلها</span>
+          <span class="next">بعد نجاحك في مواد هالفصل</span><span class="co">مع متطلبها</span><span class="locked">باقي متطلب</span><span class="is-pre">متطلب</span><span class="is-unl">تفتحها</span>
+        </div>
+        <div class="a-tree" id="a-tree"></div>
+      </div>
+    </section>
+
+    <section class="block alt" id="eligible">
+      <div class="wrap a-two">
+        <div>
+          <div class="block-head"><h2>المواد اللي تقدر تسجلها</h2><p>حسب المتطلبات وخطة دفعتك. اختر لين ١٠ مواد.</p></div>
+          <div id="a-elig"></div>
+        </div>
+        <aside class="ex-card a-pick" id="a-pick"></aside>
+      </div>
+    </section>
+
+    <section class="block" id="electives">
+      <div class="wrap">
+        <div class="block-head"><h2>اختياري التخصص</h2><p>تحتاج ١٥ ساعة (٥ مواد)، أو التدريب التعاوني مع ٣ مواد.</p></div>
+        <div class="a-grid" id="a-ae"></div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <img src="assets/gear.png" alt="" width="28" height="28">
+    <span><bdi dir="ltr">MECH +</bdi> | ميكانيك بلس</span>
+  </div>
+</footer>
+
+<script type="module" src="advisor.js?v=2"></script>
+</body>
+</html>
