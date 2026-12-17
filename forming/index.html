@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصميم عمليات التشكيل | Manufacturing Processes MEIE4162 | ميكانيك بلس</title>
+<meta name="claude:search" content="حاسبة تفاعلية بثيم ميكانيك بلس لتصميم عمليات التشكيل في مادة Manufacturing Processes MEIE4162: الدرفلة والحدادة والبثق والسحب. يكتب الطالب المعطيات فيحسب الموقع القوة والعزم والقدرة والضغط بحل خطوة بخطوة ورسم متحرك للعملية. فيه بنك مسائل من الكويزات وأمثلة السلايدات ومسائل نهاية الشابتر مع زر عرض الإجابة.">
+<meta name="description" content="حاسبة تصميم عمليات التشكيل لمادة Manufacturing Processes (MEIE4162): الدرفلة Rolling والحدادة Forging والبثق Extrusion والسحب Drawing، بحل خطوة بخطوة ورسم للعملية، مع بنك مسائل الكويزات وأمثلة ومسائل نهاية الشابتر. من ميكانيك بلس.">
+<link rel="icon" href="../assets/gear.png">
+<link rel="preload" href="../assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+@font-face{font-family:"Doran";src:url("../assets/Doran-Bold.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--paper:light-dark(#F4F0E6,#141920);--paper-2:light-dark(#ECE6D8,#1B222B);--card:light-dark(#FBF9F4,#1F2731);--ink:light-dark(#26303B,#ECE6D8);--ink-2:light-dark(#4E5966,#B9B3A6);--steel:light-dark(#8C959E,#7D8690);--line:light-dark(#D9D2C2,#323C48);--grid:light-dark(rgba(38,48,59,.045),rgba(236,230,216,.035));--glow:#E6B85C;--glow-soft:light-dark(#F6E8C6,#3A3222);--hot:light-dark(#C0522B,#E8875F);--cold:light-dark(#3D6A9E,#7FA6D6);--ok:light-dark(#2F7A4A,#6CC08A);--bad:light-dark(#A33B2B,#E58A7A);--metal:light-dark(#B8BEC4,#5B6670);--metal-2:light-dark(#8E979F,#7D8892);--work:light-dark(#E9A15A,#C9813F);--radius:16px;--shadow:0 6px 18px -10px rgba(0,0,0,.35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;font:17px/1.75 "Doran","Segoe UI",Tahoma,sans-serif;color:var(--ink);background:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{line-height:1.3;margin:0}
+.wrap{width:min(1180px,100% - 28px);margin-inline:auto}
+.en{direction:ltr;unicode-bidi:isolate;font-family:"Doran",Tahoma,sans-serif;font-weight:600}
+.katex{direction:ltr;unicode-bidi:isolate;font-size:1.06em}.katex-display{direction:ltr;overflow-x:auto;overflow-y:hidden;padding:2px 0;margin:.3em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+button,input,select{font:inherit}
+.btn{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 18px;border-radius:12px;border:0;background:var(--ink);color:var(--paper);transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.ghost:hover{background:var(--paper-2)}
+.btn.gold{background:var(--glow);color:#26303B}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+
+/* top */
+.topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:1.15rem;white-space:nowrap}
+.brand img{width:36px;height:36px;animation:spin 8s linear infinite}
+.brand small{color:var(--steel);font-size:.85rem}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+.tab svg{width:22px;height:22px}
+.tab[aria-selected=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tab .en{font-weight:600;font-size:.92rem}
+.tab.prob{border-color:var(--glow)}
+.tab.prob[aria-selected=true]{background:var(--glow);color:#26303B;border-color:var(--glow)}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* hero */
+.hero{padding:26px 0 8px}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:.95rem}
+.hero .kicker b{background:var(--ink);color:var(--paper);border-radius:8px;padding:0 10px}
+.hero h1{font-size:clamp(1.7rem,4.6vw,2.6rem);margin-top:6px}
+.hero p{color:var(--ink-2);margin:6px 0 0;max-width:70ch}
+
+/* panels */
+.panel{display:none;padding:14px 0 40px}
+.panel.on{display:block}
+.ph{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:14px}
+.ph h2{font-size:clamp(1.45rem,3.8vw,2rem);display:flex;align-items:center;gap:10px}
+.ph h2::before{content:"";width:10px;height:26px;border-radius:3px;background:var(--glow);box-shadow:0 0 14px var(--glow);flex:none}
+.ph p{margin:4px 0 0;color:var(--ink-2);max-width:72ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px;align-items:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+.card h3{font-size:1.15rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{cursor:pointer;min-height:40px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2);font-size:.95rem}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.grp{margin-top:12px}
+.grp>h4{font-size:.92rem;color:var(--steel);margin-bottom:6px;font-weight:normal;display:flex;align-items:center;gap:8px}
+.grp>h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+@media(min-width:560px) and (max-width:900px){.fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.f{display:flex;flex-direction:column;gap:2px}
+.f.wide{grid-column:1/-1}
+.f label{font-size:.86rem;color:var(--ink-2);display:flex;justify-content:space-between;gap:6px;align-items:baseline}
+.f label .sy{direction:ltr;font-family:"Doran",Tahoma,sans-serif;font-size:1.02rem;color:var(--ink);font-weight:600}
+.f label .sy sub{font-size:.72em}
+.in{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--paper);overflow:hidden}
+.in:focus-within{outline:3px solid var(--glow);outline-offset:1px}
+.in input{flex:1;width:100%;min-height:44px;border:0;background:transparent;color:var(--ink);padding:6px 10px;font-size:16px;direction:ltr;text-align:left;font-family:"Doran",Tahoma,sans-serif;outline:none}
+.in input::placeholder{color:var(--steel);opacity:.7}
+.in .u,.in select{flex:none;display:flex;align-items:center;padding:0 10px;border:0;border-inline-start:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font-size:.85rem;direction:ltr;font-family:"Doran",Tahoma,sans-serif}
+.in select{min-height:44px;cursor:pointer;font-size:.85rem}
+.f.has .in{border-color:var(--glow)}
+.hint{font-size:.85rem;color:var(--ink-2);margin:10px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:10px;box-shadow:var(--shadow)}
+.fig svg{display:block;width:100%;height:auto}
+.fig figcaption{font-size:.85rem;color:var(--ink-2);padding:4px 6px 0}
+
+/* results */
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.sum div{border:1px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--paper);display:flex;flex-direction:column}
+.sum small{font-size:.78rem;color:var(--ink-2)}
+.sum b{direction:ltr;text-align:left;font-family:"Doran",Tahoma,sans-serif;font-size:1.02rem}
+.sum div.key{border-color:var(--glow);background:var(--glow-soft)}
+.steps{display:grid;gap:10px;margin-top:14px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.step .n{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:.85rem;font-family:"Doran",Tahoma,sans-serif;font-weight:700;margin-top:2px}
+.step h4{font-size:1rem}
+.step h4 .en{color:var(--steel);font-size:.82rem;margin-right:8px}
+.step .eq{display:flex;flex-wrap:wrap;align-items:center;gap:0 30px;direction:ltr;justify-content:flex-end}.step .eq>div+div{position:relative}.step .eq>div:not(:empty)+div:not(:empty)::before{content:'→';position:absolute;left:-21px;top:50%;transform:translateY(-50%);color:var(--steel);font-size:.9rem}.step .eq>div{min-width:0;max-width:100%}.step .eq .katex-display{margin:.15em 0}.step .gen{color:var(--ink-2)}.step .sub::before,.step .res::before{content:""}
+.step .res .katex{font-size:1.12em}
+.step.note{grid-template-columns:1fr;background:var(--glow-soft);border:1px dashed var(--glow)}
+.step.ok{background:color-mix(in srgb,var(--ok) 10%,var(--card));border-color:var(--ok)}
+.step.warn{background:color-mix(in srgb,var(--bad) 9%,var(--card));border-color:var(--bad)}
+.step.hid{display:none}
+.trial{border-collapse:collapse;direction:ltr;font-family:"Doran",Tahoma,sans-serif;font-size:.88rem;margin:6px 0;width:100%}
+.trial th,.trial td{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.trial th{background:var(--paper-2);font-weight:600}
+.trial tr.hl td{background:var(--glow-soft);font-weight:700}
+.empty{color:var(--ink-2);text-align:center;padding:26px 10px;border:1px dashed var(--line);border-radius:14px;margin-top:14px}
+.sweep{margin-top:14px}
+.sweep h4{margin-bottom:6px}
+.tblw{overflow-x:auto}
+.chart{margin-top:10px}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+
+/* formulas */
+details.fx{margin-top:16px}
+details.fx summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);width:max-content;max-width:100%}
+details.fx summary::-webkit-details-marker{display:none}
+details.fx summary::before{content:"＋";font-weight:700;color:var(--glow)}
+details.fx[open] summary::before{content:"－"}
+.fxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-top:10px}
+.fxgrid>div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.fxgrid>div.gv{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--card))}.fxgrid>div.gv small::after{content:' · تنعطى';color:var(--ok);font-weight:700}.legend{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:.92rem;color:var(--ink-2)}.legend i{width:16px;height:16px;border-radius:4px;background:color-mix(in srgb,var(--ok) 25%,var(--card));border:1px solid var(--ok);flex:none}.gvb{display:inline-block;font-size:.75rem;padding:0 8px;border-radius:999px;background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok);border:1px solid var(--ok);margin-inline-start:8px;vertical-align:middle}
+.fxgrid small{color:var(--ink-2);font-size:.82rem}
+.tip{border:1px dashed var(--glow);background:var(--glow-soft);border-radius:14px;padding:10px 14px;margin-top:12px;font-size:.95rem}
+
+/* problems */
+.pf{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.plist{display:grid;gap:14px;margin-top:10px}
+.pc .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bd{font-size:.8rem;padding:2px 10px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-2)}
+.bd.q{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.bd.ex{background:var(--glow-soft);border-color:var(--glow);color:var(--ink)}
+.bd.p{font-family:"Doran",Tahoma,sans-serif;font-weight:600}
+.pc .qt{direction:ltr;text-align:left;font-family:"Doran",Tahoma,sans-serif;font-weight:500;font-size:.98rem;line-height:1.6}
+.pc .qt ol{margin:6px 0 0;padding-left:22px}
+.pc .ans .fig{max-width:640px;margin-inline:auto}.pc .ans{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+.pc.open .ans{display:block}
+.final{border:1px solid var(--glow);background:var(--glow-soft);border-radius:12px;padding:10px 14px;margin-top:12px}
+.final h4{margin-bottom:4px}
+.fa>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 14px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--glow) 60%,transparent)}.fa>div:last-child{border-bottom:0}.fa span{color:var(--ink-2)}.fa bdi{font-size:1.08rem;white-space:nowrap}
+.cans{font-size:.98rem}
+.cans p{margin:6px 0}
+.cans ul{margin:6px 0;padding-inline-start:22px}
+.pcount{color:var(--ink-2);font-size:.9rem}
+
+/* footer */
+footer{background:var(--ink);color:var(--paper);margin-top:30px}
+footer a{color:inherit}
+.fin{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:30px 0 18px}
+@media(max-width:820px){.fin{grid-template-columns:1fr}}
+.fb{display:flex;align-items:center;gap:10px;font-size:1.25rem}
+.fb img{width:42px;height:42px}
+footer p{margin:6px 0;opacity:.85}
+footer h3{font-size:1.05rem;margin-bottom:8px;color:var(--glow)}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:1px solid color-mix(in srgb,var(--paper) 30%,transparent);text-decoration:none;font-size:.92rem}
+.links a:hover{background:color-mix(in srgb,var(--paper) 12%,transparent)}
+.links svg{width:16px;height:16px;fill:currentColor}
+.fcopy{border-top:1px solid color-mix(in srgb,var(--paper) 18%,transparent);padding:12px 0 18px;font-size:.85rem;opacity:.75;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* svg anims */
+.spin-cw{animation:spin 5s linear infinite;transform-box:fill-box;transform-origin:center}
+.spin-ccw{animation:spin 5s linear infinite reverse;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flow{stroke-dasharray:10 10;animation:flow 1s linear infinite}
+.flow.rev{animation-direction:reverse}
+@keyframes flow{to{stroke-dashoffset:-20}}
+.press{animation:press 2.6s ease-in-out infinite alternate}
+@keyframes press{from{transform:translateY(-10px)}to{transform:translateY(0)}}
+.nudge{animation:nudge 1.4s ease-in-out infinite alternate}
+@keyframes nudge{from{transform:translateX(-6px)}to{transform:translateX(4px)}}
+.nudge-l{animation:nudgel 1.4s ease-in-out infinite alternate}
+@keyframes nudgel{from{transform:translateX(6px)}to{transform:translateX(-4px)}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#rolling"><img src="../assets/gear.png" alt="" width="36" height="36"><span>ميكانيك بلس</span></a>
+  </div>
+  <nav class="wrap tabs" role="tablist" aria-label="العمليات" id="tabs">
+    <button class="tab" role="tab" data-p="rolling"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="6" r="4"/><circle cx="12" cy="18" r="4"/><path d="M2 11h20M2 13h20"/></svg><span>الدرفلة</span><span class="en">Rolling</span></button>
+    <button class="tab" role="tab" data-p="forging"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="2" width="16" height="4" rx="1"/><path d="M7 9c-1 3-1 6 0 9h10c1-3 1-6 0-9z"/><rect x="4" y="18" width="16" height="4" rx="1"/></svg><span>الحدادة</span><span class="en">Forging</span></button>
+    <button class="tab" role="tab" data-p="extrusion"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="13" height="10"/><path d="M15 7l3 3v4l-3 3M18 10h4M18 14h4"/><path d="M2 12h5"/></svg><span>البثق</span><span class="en">Extrusion</span></button>
+    <button class="tab" role="tab" data-p="drawing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 9h7l5 2v2l-5 2H2"/><path d="M14 11h8M14 13h8"/><path d="M19 9l3 3-3 3"/></svg><span>السحب</span><span class="en">Drawing</span></button>
+    <button class="tab prob" role="tab" data-p="problems"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span class="en">Problems</span></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero wrap">
+  <h1>تصميم عمليات التشكيل</h1>
+  <p>اختر العملية، اكتب المعطيات اللي عندك فقط، واترك الباقي فاضي. الموقع يحسب كل شي ويعرض الحل خطوة بخطوة مع رسم للعملية.</p>
+</section>
+
+<div class="wrap" id="panels"></div>
+</main>
+
+<footer>
+  <div class="wrap fin">
+    <div>
+      <div class="fb"><img src="../assets/gear.png" alt=""><b>ميكانيك بلس · <bdi dir="ltr">MECH +</bdi></b></div>
+      <p>منصة طلابية لطلاب الهندسة الميكانيكية والصناعية في جامعة السلطان قابوس: ملخصات، بنك اختبارات، وحاسبات هندسية تفاعلية.</p>
+      <p style="color:var(--glow)">خليك بلس مع ميكانيك بلس</p>
+    </div>
+    <div>
+      <h3>روابط ميكانيك بلس</h3>
+      <div class="links">
+        <a href="https://linktr.ee/mechanicplusforsqu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M10 3h4v6l4-4 3 3-4 4h6v4h-6l4 4-3 3-5-5-5 5-3-3 4-4H1v-4h6L3 8l3-3 4 4z"/></svg>Linktree</a>
+        <a href="https://wa.me/96893334137" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15l-1.4 5 5.2-1.4A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.8-1.1-4.6-4-4.8-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1z"/></svg>WhatsApp</a>
+        <a href="https://www.instagram.com/mechanicplussqu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 8.2a3.2 3.2 0 1 1 0-6.4 3.2 3.2 0 0 1 0 6.4zM17.3 5.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zM12 3.8c2.7 0 3 0 4 .1 2.7.1 4 1.4 4.1 4.1v8c-.1 2.7-1.4 4-4.1 4.1h-8C5.3 20 4 18.7 3.9 16V8C4 5.3 5.3 4 8 3.9h4zM12 2H8C4.4 2.2 2.2 4.4 2 8v8c.2 3.6 2.4 5.8 6 6h8c3.6-.2 5.8-2.4 6-6V8c-.2-3.6-2.4-5.8-6-6z"/></svg>Instagram</a>
+        <a href="https://www.youtube.com/@MechanicPlusSQU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15.1V8.9l5.8 3.1z"/></svg>YouTube</a>
+        <a href="https://x.com/mechanicplussqu" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M17.8 2.5h3.4l-7.4 8.5 8.7 11.5h-6.8l-5.3-7-6.1 7H.9l7.9-9.1L.5 2.5h7l4.8 6.4zm-1.2 18h1.9L6.4 4.4H4.4z"/></svg>X</a>
+        <a href="mailto:mechanicplusforsqu@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.9-8 5-8-5V17h16z"/></svg>Email</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap fcopy"><span>© 2026 ميكانيك بلس · <bdi dir="ltr">MECH +</bdi> · مجاني وبدون إعلانات</span><span class="en">Prepared by Eng. Abdulaziz Juma Al-Wahshi</span></div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const PI=Math.PI,ln=Math.log,sqrt=Math.sqrt,rad=d=>d*PI/180;
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- number formatting ---------- */
+function nf(x,s=4){if(x==null||!isFinite(x))return'—';const a=Math.abs(x);if(a===0)return'0';
+  if(a>=1e5)return Math.round(x).toLocaleString('en-US');
+  if(a>=1000)return(Math.round(x*10)/10).toLocaleString('en-US');
+  if(a<1e-3)return x.toExponential(3);
+  return String(+x.toPrecision(s))}
+const tn=(x,s)=>nf(x,s).replace(/,/g,'{,}');
+const pct=x=>tn(x*100,3)+String.raw`\%`;
+function unitTex(u){return u?String.raw`\ \mathrm{${u.replace(/·/g,'\\cdot ').replace(/ /g,'\\ ')}}`:''}
+function forceX(F){if(Math.abs(F)>=1e6)return String.raw`\;(${tn(F/1e6)}\ \mathrm{MN})`;if(Math.abs(F)>=1e3)return String.raw`\;(${tn(F/1e3)}\ \mathrm{kN})`;return''}
+function powX(P){if(Math.abs(P)>=1e6)return String.raw`\;(${tn(P/1e6)}\ \mathrm{MW})`;if(Math.abs(P)>=1e3)return String.raw`\;(${tn(P/1e3)}\ \mathrm{kW})`;return''}
+const velX=v=>String.raw`\;(=${tn(v*60)}\ \mathrm{m/min})`;
+function forceTxt(F){if(Math.abs(F)>=1e6)return nf(F/1e6)+' MN';if(Math.abs(F)>=1e3)return nf(F/1e3)+' kN';return nf(F)+' N'}
+function powTxt(P){if(Math.abs(P)>=1e6)return nf(P/1e6)+' MW';if(Math.abs(P)>=1e3)return nf(P/1e3)+' kW';return nf(P)+' W'}
+function valTxt(meta,x){if(meta.u==='N')return forceTxt(x);if(meta.u==='W')return powTxt(x);if(meta.u==='m/s')return nf(x)+' m/s';if(meta.pc)return nf(x*100,3)+' %';return nf(x)+(meta.u?' '+meta.u.replace('^2','²').replace('^3','³'):'')}
+function resTex(meta,x){let t=String.raw`${meta.s}=${meta.pc?pct(x):tn(x)+unitTex(meta.u)}`;if(meta.u==='N')t+=forceX(x);if(meta.u==='W')t+=powX(x);if(meta.u==='m/s')t+=velX(x);if(meta.u==='N·m'&&Math.abs(x)>=1000)t+=String.raw`\;(${tn(x/1000)}\ \mathrm{kN\cdot m})`;return t}
+
+/* ---------- generic solver ---------- */
+function solve(P,given){
+  const v={...given};const steps=[];
+  P.pre&&P.pre(v,steps);
+  let guard=0;
+  outer:while(guard++<80){
+    for(const r of P.rels){
+      if(v[r.o]!=null)continue;
+      if(!r.n.every(k=>v[k]!=null))continue;
+      if(r.c&&!r.c(v))continue;
+      let val;try{val=r.f(v)}catch(e){val=null}
+      if(val==null||!isFinite(val)){continue}
+      v[r.o]=val;steps.push({r,snap:{...v}});continue outer}
+    break}
+  P.post&&P.post(v,steps);
+  return{v,steps}}
+
+/* ---------- KaTeX ---------- */
+function tex(el,s,disp=true){if(window.katex){try{katex.render(s,el,{displayMode:disp,throwOnError:false});return}catch(e){}}el.textContent=s;el.dataset.tex=s;el.dataset.disp=disp?1:0}
+function retex(root=document){if(!window.katex)return;$$('[data-tex]',root).forEach(e=>{const s=e.dataset.tex,d=e.dataset.disp==='1';delete e.dataset.tex;tex(e,s,d)})}
+
+/* ---------- step rendering ---------- */
+function renderSteps(P,res,box,opts={}){
+  box.innerHTML='';let i=0;
+  for(const st of res.steps){
+    const d=document.createElement('div');
+    if(st.kind){d.className='step note '+(st.kind==='note'?'':st.kind);d.innerHTML=`<div>${st.html}</div>`;if(st.tex){const m=document.createElement('div');tex(m,st.tex);d.firstChild.appendChild(m)}box.appendChild(d);continue}
+    i++;const r=st.r,v=st.snap,meta=P.vars[r.o];
+    d.className='step';
+    d.innerHTML=`<div class="n">${i}</div><div><h4>${r.t}${r.te?`<span class="en">${r.te}</span>`:''}${r.gv?'<span class="gvb">تنعطى</span>':''}</h4><div class="eq"><div class="gen"></div><div class="sub"></div><div class="res"></div></div>${r.x?`<div class="xx">${r.x(v)}</div>`:''}${r.nt?`<div class="hint">${typeof r.nt==='function'?r.nt(v):r.nt}</div>`:''}</div>`;
+    tex($('.gen',d),r.g);
+    if(r.s){const s=r.s(v);if(s)tex($('.sub',d),s)}
+    tex($('.res',d),resTex(meta,v[r.o]));
+    box.appendChild(d)}
+  if(!res.steps.length){box.innerHTML='<div class="empty">اكتب المعطيات اللي عندك، والحل بيطلع هنا خطوة بخطوة.</div>'}
+}
+function renderSummary(P,res,box,given){
+  const keys=P.order.filter(k=>res.v[k]!=null&&given[k]==null&&P.vars[k]);
+  box.innerHTML=keys.map(k=>`<div class="${P.key.includes(k)?'key':''}"><small>${P.vars[k].a}</small><b>${P.vars[k].h||k} = ${valTxt(P.vars[k],res.v[k])}</b></div>`).join('')}
+
+/* =================================================================
+   PROCESS DEFINITIONS
+   ================================================================= */
+const R=String.raw;
+const P={};
+
+/* ---------------- ROLLING ---------------- */
+P.rolling={
+ title:'الدرفلة',en:'Flat Rolling',
+ vars:{
+  to:{s:'t_o',h:'to',a:'السماكة الابتدائية',u:'mm'},tf:{s:'t_f',h:'tf',a:'السماكة النهائية',u:'mm'},d:{s:'d',h:'d',a:'السحبة (Draft)',u:'mm'},
+  r:{s:'r',h:'r',a:'نسبة التخفيض',pc:1},w:{s:'w_o',h:'w',a:'عرض الشريحة',u:'mm'},sp:{s:'\\text{spread}',h:'spread',a:'نسبة الاتساع',pc:1},wf:{s:'w_f',h:'wf',a:'العرض النهائي',u:'mm'},
+  R:{s:'R',h:'R',a:'نصف قطر الدرفيل',u:'mm'},D:{s:'D',h:'D',a:'قطر الدرفيل',u:'mm'},mu:{s:'\\mu',h:'μ',a:'معامل الاحتكاك'},
+  dmax:{s:'d_{max}',h:'dmax',a:'أقصى سحبة ممكنة',u:'mm'},mumin:{s:'\\mu_{min}',h:'μmin',a:'أقل معامل احتكاك مطلوب'},
+  eps:{s:'\\varepsilon',h:'ε',a:'الانفعال الحقيقي'},K:{s:'K',h:'K',a:'معامل المقاومة',u:'MPa'},n:{s:'n',h:'n',a:'أس التصلد'},
+  Yf:{s:'\\bar{Y}_f',h:'Ȳf',a:'متوسط إجهاد السريان',u:'MPa'},L:{s:'L',h:'L',a:'طول التلامس',u:'mm'},
+  F:{s:'F',h:'F',a:'قوة الدرفلة',u:'N'},T:{s:'T',h:'T',a:'العزم لكل درفيل',u:'N·m'},N:{s:'N',h:'N',a:'سرعة دوران الدرفيل',u:'rev/min'},
+  P:{s:'P',h:'P',a:'القدرة (درفيلين)',u:'W'},vr:{s:'v_r',h:'vr',a:'سرعة سطح الدرفيل',u:'m/s'},vo:{s:'v_o',h:'vo',a:'سرعة الدخول',u:'m/s'},
+  vf:{s:'v_f',h:'vf',a:'سرعة الخروج',u:'m/s'},s:{s:'s',h:'s',a:'الانزلاق الأمامي (Forward slip)'},
+  passes:{s:'n_{passes}',h:'passes',a:'أقل عدد أشواط'},dpp:{s:'d_{pass}',h:'d/pass',a:'السحبة لكل شوط',u:'mm'}
+ },
+ order:['d','tf','to','r','dmax','mumin','passes','dpp','eps','Yf','L','F','T','N','vr','P','wf','vo','vf','s','R','D'],
+ key:['F','T','P','d','vf','N','mumin','passes'],
+ inputs:[
+  ['السماكة والعرض',[['to','t<sub>o</sub>','السماكة الابتدائية','mm'],['tf','t<sub>f</sub>','السماكة النهائية','mm'],['d','d','السحبة Draft','mm'],['w','w','عرض الشريحة','mm'],['sp','spread','نسبة الاتساع','%']]],
+  ['الدرافيل والاحتكاك',[['R','R','نصف قطر الدرفيل (أو قيم متعددة: 500, 250)','mm',1],['D','D','قطر الدرفيل','mm'],['mu','μ','معامل الاحتكاك',''],['N','N','سرعة الدوران','rev/min']]],
+  ['المادة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)','']]],
+  ['السرعات',[['vr','v<sub>r</sub>','سرعة سطح الدرفيل','vel'],['vo','v<sub>o</sub>','سرعة الدخول','vel'],['vf','v<sub>f</sub>','سرعة الخروج','vel'],['s','s','الانزلاق الأمامي','']]],
+  ['حدود المكينة (لمسائل أقصى سحبة)',[['F','F<sub>max</sub>','أقصى قوة','kN'],['P','P<sub>max</sub>','أقصى قدرة','kW']]]
+ ],
+ sweep:{k:'R',main:'first',cols:['R','L','F','T','N','P']},
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى، فنعتبر المادة <b>perfectly plastic</b> (n = 0)، يعني <span class="en">Ȳf = K = Y</span>. هذا الحال في الدرفلة الساخنة.'})}
+   if(v.sp!=null)v.sp=v.sp/100},
+ rels:[
+  {o:'R',n:['D'],t:'نصف قطر الدرفيل',g:R`R=\frac{D}{2}`,s:v=>R`R=\frac{${tn(v.D)}}{2}`,f:v=>v.D/2},
+  {o:'d',n:['to','tf'],t:'السحبة',te:'Draft',g:R`d=t_o-t_f`,s:v=>R`d=${tn(v.to)}-${tn(v.tf)}`,f:v=>v.to-v.tf},
+  {o:'tf',n:['to','d'],t:'السماكة النهائية',g:R`t_f=t_o-d`,s:v=>R`t_f=${tn(v.to)}-${tn(v.d)}`,f:v=>v.to-v.d},
+  {o:'to',n:['tf','d'],t:'السماكة الابتدائية',g:R`t_o=t_f+d`,s:v=>R`t_o=${tn(v.tf)}+${tn(v.d)}`,f:v=>v.tf+v.d},
+  {o:'r',n:['d','to'],t:'نسبة التخفيض',te:'Reduction',g:R`r=\frac{d}{t_o}`,s:v=>R`r=\frac{${tn(v.d)}}{${tn(v.to)}}`,f:v=>v.d/v.to},
+  {o:'dmax',n:['mu','R'],t:'أقصى سحبة يسمح فيها الاحتكاك',te:'Maximum draft',g:R`d_{max}=\mu^2R`,s:v=>R`d_{max}=(${tn(v.mu)})^2(${tn(v.R)})`,f:v=>v.mu*v.mu*v.R},
+  {o:'mumin',n:['d','R'],c:v=>v.mu==null,t:'أقل معامل احتكاك يخلّي العملية ممكنة',te:'Coefficient of friction',g:R`d=\mu^2R\ \Rightarrow\ \mu=\sqrt{\frac{d}{R}}`,s:v=>R`\mu=\sqrt{\frac{${tn(v.d)}}{${tn(v.R)}}}`,f:v=>sqrt(v.d/v.R)},
+  {o:'eps',n:['to','tf'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{t_o}{t_f}`,s:v=>R`\varepsilon=\ln\frac{${tn(v.to)}}{${tn(v.tf)}}`,f:v=>ln(v.to/v.tf)},
+  {o:'Yf',n:['K','n','eps'],t:'متوسط إجهاد السريان',te:'Average flow stress',g:R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,s:v=>R`\bar{Y}_f=\frac{${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}}{1+${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)/(1+v.n)},
+  {o:'L',n:['R','d'],t:'طول التلامس بين الدرفيل والشريحة',te:'Contact length',g:R`L=\sqrt{R\,(t_o-t_f)}`,s:v=>R`L=\sqrt{${tn(v.R)}\times${tn(v.d)}}`,f:v=>sqrt(v.R*v.d)},
+  {o:'F',n:['Yf','w','L'],t:'قوة الدرفلة',te:'Roll force',g:R`F=\bar{Y}_f\,w\,L`,s:v=>R`F=${tn(v.Yf)}\times${tn(v.w)}\times${tn(v.L)}`,f:v=>v.Yf*v.w*v.L,nt:'الوحدات: MPa × mm × mm = N'},
+  {o:'d',n:['F','K','n','w','R','to'],c:v=>v.tf==null,t:'أقصى سحبة تتحملها المكينة (من حد القوة)',te:'Max draft from F_max',
+   g:R`F_{max}=\bar{Y}_f\,w\,\sqrt{R\,d}\quad,\quad \bar{Y}_f=\frac{K\left[\ln\frac{t_o}{t_o-d}\right]^n}{1+n}`,
+   s:v=>v.n===0?R`\sqrt{R\,d}=\frac{F_{max}}{K\,w}=\frac{${tn(v.F)}}{${tn(v.K)}\times${tn(v.w)}}=${tn(v.F/(v.K*v.w))}\ \Rightarrow\ d=\frac{(${tn(v.F/(v.K*v.w))})^2}{${tn(v.R)}}`:'',
+   f:v=>{const g=d=>{const e=ln(v.to/(v.to-d));const Y=v.n===0?v.K:v.K*Math.pow(e,v.n)/(1+v.n);return Y*v.w*sqrt(v.R*d)-v.F};
+     if(v.n===0){const x=v.F/(v.K*v.w);return x*x/v.R}
+     let lo=1e-6,hi=v.to*0.95;if(g(hi)<0)return null;for(let i=0;i<200;i++){const m=(lo+hi)/2;g(m)>0?hi=m:lo=m}return(lo+hi)/2},
+   x:v=>{if(v.n===0)return'';const rows=[];const dd=v.d;const cand=[Math.floor(dd)-1,Math.floor(dd),dd].filter(x=>x>0);
+     const one=d=>{const e=ln(v.to/(v.to-d)),Y=v.K*Math.pow(e,v.n)/(1+v.n),L=sqrt(v.R*d),F=Y*v.w*L;return[d,e,Y,L,F]};
+     return `<div class="hint">بما إن <span class="en">Ȳf</span> يعتمد على <span class="en">d</span>، نحلها بالتجربة (trial) لين القوة تساوي F<sub>max</sub>:</div><div class="tblw"><table class="trial"><tr><th>d (mm)</th><th>ε</th><th>Ȳf (MPa)</th><th>L (mm)</th><th>F (kN)</th></tr>${cand.map((c,i)=>{const r=one(c);return`<tr class="${i==cand.length-1?'hl':''}"><td>${nf(r[0])}</td><td>${nf(r[1])}</td><td>${nf(r[2])}</td><td>${nf(r[3])}</td><td>${nf(r[4]/1000)}${i==cand.length-1?' ✓':(r[4]<v.F?' (أقل)':' (أكثر)')}</td></tr>`}).join('')}</table></div>`}},
+  {o:'T',n:['F','L'],t:'العزم لكل درفيل',te:'Torque',g:R`T=0.5\,F\,L`,s:v=>R`T=0.5\times${tn(v.F)}\times\frac{${tn(v.L)}}{1000}`,f:v=>0.5*v.F*v.L/1000,nt:'نحوّل L من mm إلى m عشان يطلع العزم N·m.'},
+  {o:'N',n:['vr','R'],t:'سرعة دوران الدرفيل من سرعة السطح',g:R`v_r=2\pi RN\ \Rightarrow\ N=\frac{v_r}{2\pi R}`,s:v=>R`N=\frac{${tn(v.vr)}}{2\pi(${tn(v.R/1000)})}=${tn(v.vr/(2*PI*v.R/1000))}\ \mathrm{rev/s}\times60`,f:v=>v.vr/(2*PI*v.R/1000)*60},
+  {o:'vr',n:['N','R'],t:'سرعة سطح الدرفيل',te:'Roll surface speed',g:R`v_r=2\pi R N`,s:v=>R`v_r=2\pi(${tn(v.R/1000)}\ \mathrm{m})\left(\frac{${tn(v.N)}}{60}\ \mathrm{rev/s}\right)`,f:v=>2*PI*(v.R/1000)*(v.N/60)},
+  {o:'N',n:['P','F','L'],t:'أقصى سرعة دوران من حد القدرة',te:'Max roll speed',g:R`P=2\pi NFL\ \Rightarrow\ N=\frac{P}{2\pi FL}`,s:v=>R`N=\frac{${tn(v.P)}}{2\pi(${tn(v.F)})(${tn(v.L/1000)})}=${tn(v.P/(2*PI*v.F*v.L/1000))}\ \mathrm{rev/s}\times60`,f:v=>v.P/(2*PI*v.F*v.L/1000)*60},
+  {o:'P',n:['N','F','L'],t:'القدرة المطلوبة (للدرفيلين)',te:'Power',g:R`P=2\pi NFL`,s:v=>R`P=2\pi\left(\frac{${tn(v.N)}}{60}\right)(${tn(v.F)})\left(\frac{${tn(v.L)}}{1000}\right)`,f:v=>2*PI*(v.N/60)*v.F*(v.L/1000),nt:'N بوحدة rev/s و L بالمتر.'},
+  {o:'wf',n:['w','sp'],t:'العرض بعد الاتساع',te:'Spreading',g:R`w_f=w_o(1+\text{spread})`,s:v=>R`w_f=${tn(v.w)}(1+${tn(v.sp)})`,f:v=>v.w*(1+v.sp)},
+  {o:'wf',n:['w'],c:v=>v.sp==null&&(v.vo!=null||v.vf!=null),t:'العرض النهائي (نهمل الاتساع)',g:R`w_f\approx w_o`,s:v=>'',f:v=>v.w},
+  {o:'vf',n:['to','w','vo','tf','wf'],t:'سرعة الخروج من ثبات حجم المعدن',te:'Volume flow rate',g:R`t_o w_o v_o=t_f w_f v_f`,s:v=>R`v_f=\frac{${tn(v.to)}\times${tn(v.w)}\times${tn(v.vo)}}{${tn(v.tf)}\times${tn(v.wf)}}`,f:v=>v.to*v.w*v.vo/(v.tf*v.wf)},
+  {o:'vo',n:['to','w','vf','tf','wf'],t:'سرعة الدخول من ثبات حجم المعدن',g:R`t_o w_o v_o=t_f w_f v_f`,s:v=>R`v_o=\frac{${tn(v.tf)}\times${tn(v.wf)}\times${tn(v.vf)}}{${tn(v.to)}\times${tn(v.w)}}`,f:v=>v.tf*v.wf*v.vf/(v.to*v.w)},
+  {o:'vf',n:['vr','s'],t:'سرعة الخروج من الانزلاق الأمامي',g:R`s=\frac{v_f-v_r}{v_r}\ \Rightarrow\ v_f=v_r(1+s)`,s:v=>R`v_f=${tn(v.vr)}(1+${tn(v.s)})`,f:v=>v.vr*(1+v.s)},
+  {o:'s',n:['vf','vr'],t:'الانزلاق الأمامي',te:'Forward slip',g:R`s=\frac{v_f-v_r}{v_r}`,s:v=>R`s=\frac{${tn(v.vf)}-${tn(v.vr)}}{${tn(v.vr)}}`,f:v=>(v.vf-v.vr)/v.vr},
+  {o:'vr',n:['vf','s'],t:'سرعة سطح الدرفيل من الانزلاق',g:R`v_r=\frac{v_f}{1+s}`,s:v=>R`v_r=\frac{${tn(v.vf)}}{1+${tn(v.s)}}`,f:v=>v.vf/(1+v.s)}
+ ],
+ post(v,st){
+  if(v.d!=null&&v.dmax!=null){
+   if(v.d<=v.dmax+1e-9)st.push({kind:'ok',html:`✅ <b>العملية ممكنة:</b> السحبة المطلوبة <span class="en">d = ${nf(v.d)} mm</span> أقل من أو تساوي <span class="en">d<sub>max</sub> = ${nf(v.dmax)} mm</span>، فالاحتكاك كافي يسحب الشريحة بين الدرافيل.`});
+   else{const n=Math.ceil(v.d/v.dmax-1e-9);v.passes=n;v.dpp=v.d/n;
+    st.push({kind:'warn',html:`⚠️ <b>ما تنفع بشوط واحد:</b> <span class="en">d = ${nf(v.d)} mm &gt; d<sub>max</sub> = ${nf(v.dmax)} mm</span>. نحسب أقل عدد أشواط (بسحبات متساوية):`,tex:R`n_{passes}=\frac{t_o-t_f}{\mu^2R}=\frac{${tn(v.d)}}{${tn(v.dmax)}}=${tn(v.d/v.dmax)}\ \Rightarrow\ ${n}\ \text{passes}\quad,\quad d_{pass}=\frac{${tn(v.d)}}{${n}}=${tn(v.d/n)}\ \mathrm{mm}`})}}
+  if(v.s!=null&&v.s<0)st.push({kind:'warn',html:'⚠️ الانزلاق طلع <b>سالب</b>، وهذا مستحيل فيزيائياً لأن سرعة الخروج لازم تكون أكبر من سرعة الدرفيل <span class="en">(v<sub>o</sub> &lt; v<sub>r</sub> &lt; v<sub>f</sub>)</span>. يعني المعطيات (السرعة أو الـ N) مو متناسقة، بس طريقة الحل صحيحة.'});
+  if(v.mu!=null||v.n!=null){let c='',why=[];
+   if(v.mu!=null){if(v.mu<=0.15){c='cold';why.push(`μ = ${nf(v.mu)} قريب من 0.1 (قيمة الدرفلة الباردة)`)}else if(v.mu<0.3){c='warm';why.push(`μ = ${nf(v.mu)} قريب من 0.2 (الدافئة)`)}else{c='hot';why.push(`μ = ${nf(v.mu)} قريب من 0.4 أو أكثر (الساخنة)`)}}
+   if(v.n!=null){if(v.n>0){why.push(`المادة تتصلد بالتشكيل (n = ${nf(v.n)} &gt; 0)، وهذا يصير تحت درجة إعادة التبلور`);if(!c)c='cold'}else{why.push('n = 0 يعني ما في تصلد (perfectly plastic) وهذا سلوك المعدن فوق درجة إعادة التبلور');if(!c)c='hot'}}
+   const name={cold:'درفلة باردة · Cold rolling',warm:'درفلة دافئة · Warm rolling',hot:'درفلة ساخنة · Hot rolling'}[c];
+   st.push({kind:'note',html:`🔥❄️ <b>تصنيف العملية:</b> ${name}. السبب: ${why.join('، و')}.<br><small>μ ≈ 0.1 بارد، ≈ 0.2 دافئ، ≈ 0.4 ساخن (ويوصل 0.7 مع الـ sticking).</small>`})}
+ },
+ fx:[['Draft',R`d=t_o-t_f`],['Reduction',R`r=\frac{d}{t_o}`],['Volume constancy',R`t_ow_oL_o=t_fw_fL_f`],['Flow rate',R`t_ow_ov_o=t_fw_fv_f`],['Forward slip',R`s=\frac{v_f-v_r}{v_r}`,1],['True strain',R`\varepsilon=\ln\frac{t_o}{t_f}`],['Avg. flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['Max draft',R`d_{max}=\mu^2R`,1],['Min passes',R`\frac{t_o-t_f}{\mu^2R}\to\text{integer}`],['Roll force',R`F=\bar{Y}_f\,w\,L`],['Contact length',R`L=\sqrt{R(t_o-t_f)}`,1],['Torque / roll',R`T=0.5\,F\,L`],['Power (2 rolls)',R`P=2\pi NFL`,1]]
+};
+
+/* ---------------- FORGING ---------------- */
+P.forging={
+ title:'الحدادة',en:'Open-die Forging (Upsetting)',
+ vars:{
+  Do:{s:'D_o',h:'Do',a:'القطر الابتدائي',u:'mm'},ho:{s:'h_o',h:'ho',a:'الارتفاع الابتدائي',u:'mm'},h:{s:'h',h:'h',a:'الارتفاع',u:'mm'},
+  D:{s:'D',h:'D',a:'القطر عند h',u:'mm'},Ao:{s:'A_o',h:'Ao',a:'المساحة الابتدائية',u:'mm^2'},V:{s:'V',h:'V',a:'الحجم',u:'mm^3'},
+  A:{s:'A',h:'A',a:'المساحة عند h',u:'mm^2'},eps:{s:'\\varepsilon',h:'ε',a:'الانفعال الحقيقي'},K:{s:'K',h:'K',a:'معامل المقاومة',u:'MPa'},n:{s:'n',h:'n',a:'أس التصلد'},
+  Yf:{s:'Y_f',h:'Yf',a:'إجهاد السريان',u:'MPa'},mu:{s:'\\mu',h:'μ',a:'معامل الاحتكاك'},kf:{s:'k_f',h:'kf',a:'معامل الشكل'},F:{s:'F',h:'F',a:'قوة الحدادة',u:'N'}
+ },
+ order:['ho','h','D','V','Ao','A','eps','Yf','kf','F'],key:['F','ho','h'],
+ inputs:[
+  ['الأبعاد',[['Do','D<sub>o</sub>','القطر الابتدائي (أو قطر السلك)','mm'],['ho','h<sub>o</sub>','الارتفاع الابتدائي','mm'],['h','h','الارتفاع (أو قيم: 62, 49, 36)','mm',1],['D','D','القطر النهائي (للرأس أو المنتج)','mm']]],
+  ['المادة والاحتكاك',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['mu','μ','معامل الاحتكاك','']]]
+ ],
+ extra:'<label class="hint" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-k="yield" style="width:20px;height:20px"> احسب القوة عند بداية الخضوع (ε = 0.002)</label>',
+ sweep:{k:'h',main:'last',cols:['h','eps','Yf','A','D','kf','F'],chart:['h','F','Load–stroke: F vs h']},
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى فنعتبره 0: الحدادة الساخنة، و <span class="en">Yf = Y</span> (إجهاد الخضوع) ثابت.'})}},
+ rels:[
+  {o:'Ao',n:['Do'],t:'المساحة الابتدائية',g:R`A_o=\frac{\pi}{4}D_o^2`,s:v=>R`A_o=\frac{\pi}{4}(${tn(v.Do)})^2`,f:v=>PI/4*v.Do*v.Do},
+  {o:'V',n:['Ao','ho'],t:'حجم قطعة العمل (ثابت)',te:'Volume',g:R`V=\frac{\pi}{4}D_o^2h_o`,s:v=>R`V=${tn(v.Ao)}\times${tn(v.ho)}`,f:v=>v.Ao*v.ho},
+  {o:'V',n:['D','h'],t:'حجم الرأس / المنتج النهائي',g:R`V=\frac{\pi}{4}D^2h`,s:v=>R`V=\frac{\pi}{4}(${tn(v.D)})^2(${tn(v.h)})`,f:v=>PI/4*v.D*v.D*v.h},
+  {o:'ho',n:['V','Ao'],t:'الطول الابتدائي اللازم (ثبات الحجم)',te:'Constant volume',g:R`\frac{\pi}{4}D_o^2h_o=V\ \Rightarrow\ h_o=\frac{V}{\frac{\pi}{4}D_o^2}`,s:v=>R`h_o=\frac{${tn(v.V)}}{${tn(v.Ao)}}`,f:v=>v.V/v.Ao},
+  {o:'h',n:['V','D'],t:'الارتفاع النهائي (ثبات الحجم)',g:R`h=\frac{V}{\frac{\pi}{4}D^2}`,s:v=>R`h=\frac{${tn(v.V)}}{\frac{\pi}{4}(${tn(v.D)})^2}`,f:v=>v.V/(PI/4*v.D*v.D)},
+  {o:'A',n:['V','h'],t:'المساحة عند الارتفاع h (ثبات الحجم، نهمل التبرميل)',g:R`A=\frac{V}{h}`,s:v=>R`A=\frac{${tn(v.V)}}{${tn(v.h)}}`,f:v=>v.V/v.h},
+  {o:'A',n:['D'],t:'المساحة',g:R`A=\frac{\pi}{4}D^2`,s:v=>R`A=\frac{\pi}{4}(${tn(v.D)})^2`,f:v=>PI/4*v.D*v.D},
+  {o:'D',n:['A'],t:'القطر عند الارتفاع h',g:R`D=\sqrt{\frac{4A}{\pi}}`,s:v=>R`D=\sqrt{\frac{4\times${tn(v.A)}}{\pi}}`,f:v=>sqrt(4*v.A/PI)},
+  {o:'eps',n:['ho','h'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{h_o}{h}`,s:v=>R`\varepsilon=\ln\frac{${tn(v.ho)}}{${tn(v.h)}}`,f:v=>ln(v.ho/v.h)},
+  {o:'Yf',n:['K','n','eps'],t:'إجهاد السريان عند هذا الانفعال',te:'Flow stress',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n),nt:'في الحدادة نستخدم Yf اللحظي (مو المتوسط) لأن القوة القصوى تصير في نهاية الشوط.'},
+  {o:'kf',n:['mu','D','h'],t:'معامل الشكل (الاحتكاك والتبرميل)',te:'Shape factor',g:R`k_f=1+\frac{0.4\,\mu\,D}{h}`,s:v=>R`k_f=1+\frac{0.4(${tn(v.mu)})(${tn(v.D)})}{${tn(v.h)}}`,f:v=>1+0.4*v.mu*v.D/v.h},
+  {o:'F',n:['kf','Yf','A'],t:'قوة الحدادة',te:'Forging force',g:R`F=k_f\,Y_f\,A`,s:v=>R`F=${tn(v.kf)}\times${tn(v.Yf)}\times${tn(v.A)}`,f:v=>v.kf*v.Yf*v.A},
+  {o:'F',n:['Yf','A'],c:v=>v.mu==null,t:'قوة الحدادة (مثالية بدون احتكاك)',g:R`F=Y_f\,A`,s:v=>R`F=${tn(v.Yf)}\times${tn(v.A)}`,f:v=>v.Yf*v.A}
+ ],
+ fx:[['True strain',R`\varepsilon=\ln\frac{h_o}{h}`],['Flow stress',R`Y_f=K\varepsilon^n`,1],['Ideal force',R`F=Y_fA`],['Actual force',R`F=k_fY_fA`,1],['Shape factor',R`k_f=1+\frac{0.4\mu D}{h}`,1],['Constant volume',R`\frac{\pi}{4}D_o^2h_o=\frac{\pi}{4}D^2h`],['Start of yield',R`\varepsilon\approx0.002,\ D\approx D_o`]]
+};
+
+/* ---------------- EXTRUSION ---------------- */
+P.extrusion={
+ title:'البثق',en:'Extrusion',
+ vars:{
+  Do:{s:'D_o',h:'Do',a:'قطر البليت',u:'mm'},Lo:{s:'L_o',h:'Lo',a:'طول البليت',u:'mm'},Df:{s:'D_f',h:'Df',a:'قطر المنتج',u:'mm'},De:{s:'D_e',h:'De',a:'القطر الخارجي للأنبوب',u:'mm'},Di:{s:'D_i',h:'Di',a:'القطر الداخلي للأنبوب',u:'mm'},
+  Ao:{s:'A_o',h:'Ao',a:'مساحة البليت',u:'mm^2'},Af:{s:'A_f',h:'Af',a:'مساحة المنتج',u:'mm^2'},rx:{s:'r_x',h:'rx',a:'نسبة البثق'},eps:{s:'\\varepsilon',h:'ε',a:'الانفعال المثالي'},
+  a:{s:'a',h:'a',a:'ثابت جونسون a'},b:{s:'b',h:'b',a:'ثابت جونسون b'},ex:{s:'\\varepsilon_x',h:'εx',a:'انفعال البثق (جونسون)'},K:{s:'K',h:'K',a:'معامل المقاومة',u:'MPa'},n:{s:'n',h:'n',a:'أس التصلد'},
+  Yf:{s:'\\bar{Y}_f',h:'Ȳf',a:'متوسط إجهاد السريان',u:'MPa'},L:{s:'L',h:'L',a:'الطول المتبقي من البليت',u:'mm'},pi:{s:'p_{indirect}',h:'p(indirect)',a:'ضغط البثق غير المباشر',u:'MPa'},
+  p:{s:'p',h:'p',a:'ضغط الكبّاس',u:'MPa'},F:{s:'F',h:'F',a:'قوة الكبّاس',u:'N'},v:{s:'v',h:'v',a:'سرعة الكبّاس',u:'m/s'},P:{s:'P',h:'P',a:'القدرة',u:'W'},
+  Vb:{s:'V_{butt}',h:'Vbutt',a:'حجم البقية (Butt)',u:'mm^3'},Lp:{s:'L_p',h:'Lp',a:'طول المنتج',u:'mm'}
+ },
+ order:['Ao','Af','Df','rx','eps','ex','Yf','L','p','pi','F','P','Lo','Lp'],key:['rx','p','F','P','Lp','Lo'],
+ modes:{type:[['direct','مباشر Direct'],['indirect','غير مباشر Indirect']],shape:[['solid','مقطع مصمت'],['tube','أنبوب Tube']]},
+ inputs:[
+  ['البليت والمنتج',[['Do','D<sub>o</sub>','قطر البليت','mm'],['Lo','L<sub>o</sub>','طول البليت','mm'],['Df','D<sub>f</sub>','قطر المنتج','mm','','solid'],['De','D<sub>e</sub>','القطر الخارجي للأنبوب','mm','','tube'],['Di','D<sub>i</sub>','القطر الداخلي للأنبوب','mm','','tube'],['rx','r<sub>x</sub>','نسبة البثق (لو معطاة)',''],['L','L','الطول المتبقي (أو قيم: 75, 50, 25, 0)','mm',1],['Lp','L<sub>p</sub>','طول المنتج','mm'],['Vb','V<sub>butt</sub>','حجم البقية','mm³']]],
+  ['المادة وجونسون',[['K','K','معامل المقاومة','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['a','a','ثابت جونسون (عادة 0.8)',''],['b','b','ثابت جونسون (1.2 – 1.5)','']]],
+  ['القدرة',[['v','v','سرعة الكبّاس','vel']]]
+ ],
+ sweep:{k:'L',main:'first',cols:['L','p','F'],chart:['L','p','Ram pressure p vs remaining billet length L']},
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى فنعتبره 0، يعني <span class="en">Ȳf = K</span>.'})}},
+ rels:[
+  {o:'Ao',n:['Do'],t:'مساحة مقطع البليت',g:R`A_o=\frac{\pi}{4}D_o^2`,s:v=>R`A_o=\frac{\pi}{4}(${tn(v.Do)})^2`,f:v=>PI/4*v.Do*v.Do},
+  {o:'Af',n:['Df'],c:v=>v.shape!=='tube',t:'مساحة مقطع المنتج',g:R`A_f=\frac{\pi}{4}D_f^2`,s:v=>R`A_f=\frac{\pi}{4}(${tn(v.Df)})^2`,f:v=>PI/4*v.Df*v.Df},
+  {o:'Af',n:['De','Di'],c:v=>v.shape==='tube',t:'مساحة مقطع الأنبوب (حلقة)',g:R`A_f=\frac{\pi}{4}\left(D_e^2-D_i^2\right)`,s:v=>R`A_f=\frac{\pi}{4}\left(${tn(v.De)}^2-${tn(v.Di)}^2\right)`,f:v=>PI/4*(v.De*v.De-v.Di*v.Di)},
+  {o:'Af',n:['Ao','rx'],t:'مساحة المنتج من نسبة البثق',g:R`A_f=\frac{A_o}{r_x}`,s:v=>R`A_f=\frac{${tn(v.Ao)}}{${tn(v.rx)}}`,f:v=>v.Ao/v.rx},
+  {o:'Df',n:['Af'],c:v=>v.shape!=='tube',t:'قطر المنتج',g:R`D_f=\sqrt{\frac{4A_f}{\pi}}`,s:v=>R`D_f=\sqrt{\frac{4\times${tn(v.Af)}}{\pi}}`,f:v=>sqrt(4*v.Af/PI)},
+  {o:'rx',n:['Ao','Af'],t:'نسبة البثق',te:'Extrusion ratio',g:R`r_x=\frac{A_o}{A_f}`,s:v=>R`r_x=\frac{${tn(v.Ao)}}{${tn(v.Af)}}`,f:v=>v.Ao/v.Af},
+  {o:'eps',n:['rx'],t:'الانفعال المثالي (بدون احتكاك)',te:'Ideal true strain',g:R`\varepsilon=\ln r_x`,s:v=>R`\varepsilon=\ln(${tn(v.rx)})`,f:v=>ln(v.rx)},
+  {o:'ex',n:['a','b','eps'],t:'انفعال البثق الفعلي (معادلة جونسون)',te:'Johnson strain',g:R`\varepsilon_x=a+b\ln r_x`,s:v=>R`\varepsilon_x=${tn(v.a)}+${tn(v.b)}(${tn(v.eps)})`,f:v=>v.a+v.b*v.eps},
+  {o:'Yf',n:['K','n','eps'],t:'متوسط إجهاد السريان (من الانفعال المثالي)',te:'Average flow stress',g:R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,s:v=>R`\bar{Y}_f=\frac{${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}}{1+${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)/(1+v.n)},
+  {o:'Lo',n:['Lp','Af','Ao'],t:'طول البليت اللازم (ثبات الحجم)',g:R`A_oL_o=A_fL_p+V_{butt}`,s:v=>R`L_o=\frac{${tn(v.Af)}\times${tn(v.Lp)}${v.Vb?'+'+tn(v.Vb):''}}{${tn(v.Ao)}}`,f:v=>(v.Af*v.Lp+(v.Vb||0))/v.Ao},
+  {o:'L',n:['Lo'],c:v=>v.type!=='indirect',t:'بداية الشوط: الطول المتبقي = طول البليت كامل',g:R`L=L_o`,s:v=>'',f:v=>v.Lo},
+  {o:'pi',n:['Yf','ex'],t:v=>'',tt:1,g:R`p=\bar{Y}_f\,\varepsilon_x`,s:v=>R`p=${tn(v.Yf)}\times${tn(v.ex)}`,f:v=>v.Yf*v.ex},
+  {o:'p',n:['Yf','ex','L','Do'],c:v=>v.type!=='indirect',t:'ضغط الكبّاس في البثق المباشر',te:'Direct extrusion',g:R`p=\bar{Y}_f\left(\varepsilon_x+\frac{2L}{D_o}\right)`,s:v=>R`p=${tn(v.Yf)}\left(${tn(v.ex)}+\frac{2(${tn(v.L)})}{${tn(v.Do)}}\right)`,f:v=>v.Yf*(v.ex+2*v.L/v.Do),nt:'الحد 2L/Do هو أثر الاحتكاك بين البليت وجدار الحاوية، ويقل كل ما قصر الطول المتبقي.'},
+  {o:'p',n:['Yf','ex'],c:v=>v.type==='indirect',t:'ضغط الكبّاس في البثق غير المباشر',te:'Indirect extrusion',g:R`p=\bar{Y}_f\,\varepsilon_x`,s:v=>R`p=${tn(v.Yf)}\times${tn(v.ex)}`,f:v=>v.Yf*v.ex,nt:'ما في احتكاك مع جدار الحاوية لأن البليت ما يتحرك، فالضغط ثابت طول الشوط.'},
+  {o:'F',n:['p','Ao'],t:'قوة الكبّاس',te:'Ram force',g:R`F=p\,A_o`,s:v=>R`F=${tn(v.p)}\times${tn(v.Ao)}`,f:v=>v.p*v.Ao},
+  {o:'P',n:['F','v'],t:'القدرة',te:'Power',g:R`P=F\,v`,s:v=>R`P=${tn(v.F)}\times${tn(v.v)}`,f:v=>v.F*v.v},
+  {o:'Lp',n:['Ao','Lo','Af'],t:'طول المنتج المبثوق (ثبات الحجم)',g:R`A_oL_o-V_{butt}=A_fL_p`,s:v=>R`L_p=\frac{${tn(v.Ao)}\times${tn(v.Lo)}${v.Vb?'-'+tn(v.Vb):''}}{${tn(v.Af)}}`,f:v=>(v.Ao*v.Lo-(v.Vb||0))/v.Af}
+ ],
+ fx:[['Extrusion ratio',R`r_x=\frac{A_o}{A_f}`],['Ideal strain',R`\varepsilon=\ln r_x`],['Ideal pressure',R`p=\bar{Y}_f\ln r_x`],['Avg. flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['Johnson',R`\varepsilon_x=a+b\ln r_x`,1],['Indirect',R`p=\bar{Y}_f\varepsilon_x`],['Direct',R`p=\bar{Y}_f\left(\varepsilon_x+\frac{2L}{D_o}\right)`],['Ram force',R`F=pA_o`],['Power',R`P=Fv`]]
+};
+P.extrusion.rels.find(r=>r.o==='pi').t='ضغط البثق غير المباشر (للمقارنة، وهو ضغط نهاية الشوط L = 0)';
+P.extrusion.rels.find(r=>r.o==='pi').c=v=>v.type!=='indirect';
+
+/* ---------------- DRAWING ---------------- */
+P.drawing={
+ title:'السحب',en:'Wire & Bar Drawing',
+ vars:{
+  Do:{s:'D_o',h:'Do',a:'القطر الابتدائي',u:'mm'},Df:{s:'D_f',h:'Df',a:'القطر النهائي',u:'mm'},d:{s:'d',h:'d',a:'السحبة (Draft)',u:'mm'},
+  Ao:{s:'A_o',h:'Ao',a:'المساحة الابتدائية',u:'mm^2'},Af:{s:'A_f',h:'Af',a:'المساحة النهائية',u:'mm^2'},r:{s:'r',h:'r',a:'نسبة تخفيض المساحة',pc:1},
+  eps:{s:'\\varepsilon',h:'ε',a:'الانفعال الحقيقي'},K:{s:'K',h:'K',a:'معامل المقاومة',u:'MPa'},n:{s:'n',h:'n',a:'أس التصلد'},Yf:{s:'\\bar{Y}_f',h:'Ȳf',a:'متوسط إجهاد السريان',u:'MPa'},
+  al:{s:'\\alpha',h:'α',a:'زاوية القالب',u:'°'},mu:{s:'\\mu',h:'μ',a:'معامل الاحتكاك'},Db:{s:'\\bar{D}',h:'D̄',a:'متوسط القطر',u:'mm'},Lc:{s:'L_c',h:'Lc',a:'طول التلامس',u:'mm'},
+  phi:{s:'\\phi',h:'φ',a:'معامل عدم التجانس'},c1:{s:'c_1',h:'c1',a:'معامل الاحتكاك c1'},sd:{s:'\\sigma_d',h:'σd',a:'إجهاد السحب',u:'MPa'},
+  F:{s:'F',h:'F',a:'قوة السحب',u:'N'},v:{s:'v',h:'v',a:'سرعة الخروج',u:'m/s'},P:{s:'P',h:'P',a:'القدرة',u:'W'},Ye:{s:'Y_f',h:'Yf(exit)',a:'إجهاد سريان السلك الخارج',u:'MPa'}
+ },
+ order:['Df','d','Ao','Af','r','eps','Yf','Db','Lc','phi','c1','sd','F','P','Ye'],key:['r','sd','F','P'],
+ inputs:[
+  ['الأقطار',[['Do','D<sub>o</sub>','القطر الابتدائي','mm'],['Df','D<sub>f</sub>','القطر النهائي','mm'],['d','d','السحبة Draft','mm'],['r','r','نسبة تخفيض المساحة','%']]],
+  ['القالب والاحتكاك',[['al','α','زاوية القالب (أو قيم: 10, 20)','°',1],['mu','μ','معامل الاحتكاك','']]],
+  ['المادة والسرعة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['v','v','سرعة الخروج','vel']]]
+ ],
+ sweep:{k:'al',main:'first',cols:['al','Lc','phi','c1','sd','F']},
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى، فالمادة <b>perfectly plastic</b>: <span class="en">Ȳf = Y</span>.'})}if(v.r!=null)v.r=v.r/100},
+ rels:[
+  {o:'Df',n:['Do','d'],t:'القطر النهائي',g:R`D_f=D_o-d`,s:v=>R`D_f=${tn(v.Do)}-${tn(v.d)}`,f:v=>v.Do-v.d},
+  {o:'Do',n:['Df','d'],t:'القطر الابتدائي',g:R`D_o=D_f+d`,s:v=>R`D_o=${tn(v.Df)}+${tn(v.d)}`,f:v=>v.Df+v.d},
+  {o:'Df',n:['Do','r'],t:'القطر النهائي من نسبة التخفيض',g:R`D_f=D_o\sqrt{1-r}`,s:v=>R`D_f=${tn(v.Do)}\sqrt{1-${tn(v.r)}}`,f:v=>v.Do*sqrt(1-v.r)},
+  {o:'d',n:['Do','Df'],t:'السحبة',te:'Draft',g:R`d=D_o-D_f`,s:v=>R`d=${tn(v.Do)}-${tn(v.Df)}`,f:v=>v.Do-v.Df},
+  {o:'Ao',n:['Do'],t:'المساحة الابتدائية',g:R`A_o=\frac{\pi}{4}D_o^2`,s:v=>R`A_o=\frac{\pi}{4}(${tn(v.Do)})^2`,f:v=>PI/4*v.Do*v.Do},
+  {o:'Af',n:['Df'],t:'المساحة النهائية',g:R`A_f=\frac{\pi}{4}D_f^2`,s:v=>R`A_f=\frac{\pi}{4}(${tn(v.Df)})^2`,f:v=>PI/4*v.Df*v.Df},
+  {o:'r',n:['Ao','Af'],t:'نسبة تخفيض المساحة',te:'Area reduction',g:R`r=\frac{A_o-A_f}{A_o}`,s:v=>R`r=\frac{${tn(v.Ao)}-${tn(v.Af)}}{${tn(v.Ao)}}`,f:v=>(v.Ao-v.Af)/v.Ao},
+  {o:'eps',n:['Ao','Af'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{A_o}{A_f}=\ln\left(\frac{D_o}{D_f}\right)^2`,s:v=>R`\varepsilon=\ln\frac{${tn(v.Ao)}}{${tn(v.Af)}}`,f:v=>ln(v.Ao/v.Af)},
+  {o:'Yf',n:['K','n','eps'],t:'متوسط إجهاد السريان',te:'Average flow stress',g:R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,s:v=>R`\bar{Y}_f=\frac{${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}}{1+${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)/(1+v.n)},
+  {o:'Db',n:['Do','Df'],t:'متوسط القطر',g:R`\bar{D}=\frac{D_o+D_f}{2}`,s:v=>R`\bar{D}=\frac{${tn(v.Do)}+${tn(v.Df)}}{2}`,f:v=>(v.Do+v.Df)/2},
+  {o:'Lc',n:['Do','Df','al'],t:'طول التلامس مع القالب',te:'Contact length',g:R`L_c=\frac{D_o-D_f}{2\sin\alpha}`,s:v=>R`L_c=\frac{${tn(v.Do)}-${tn(v.Df)}}{2\sin ${tn(v.al)}^\circ}`,f:v=>(v.Do-v.Df)/(2*Math.sin(rad(v.al)))},
+  {o:'phi',n:['Db','Lc'],t:'معامل عدم تجانس التشكيل',te:'Inhomogeneity factor',g:R`c_2=\phi=0.88+0.12\frac{\bar{D}}{L_c}`,s:v=>R`\phi=0.88+0.12\left(\frac{${tn(v.Db)}}{${tn(v.Lc)}}\right)`,f:v=>0.88+0.12*v.Db/v.Lc},
+  {o:'c1',n:['mu','al'],t:'معامل الاحتكاك',te:'Friction factor',g:R`c_1=1+\frac{\mu}{\tan\alpha}`,s:v=>R`c_1=1+\frac{${tn(v.mu)}}{\tan ${tn(v.al)}^\circ}`,f:v=>1+v.mu/Math.tan(rad(v.al))},
+  {o:'sd',n:['Yf','eps','c1','phi'],t:'إجهاد السحب (معادلة Schey)',te:'Draw stress',g:R`\sigma_d=\bar{Y}_f\,\varepsilon\left(1+\frac{\mu}{\tan\alpha}\right)\phi`,s:v=>R`\sigma_d=${tn(v.Yf)}(${tn(v.eps)})(${tn(v.c1)})(${tn(v.phi)})`,f:v=>v.Yf*v.eps*v.c1*v.phi},
+  {o:'F',n:['sd','Af'],t:'قوة السحب',te:'Draw force',g:R`F=\sigma_d\,A_f`,s:v=>R`F=${tn(v.sd)}\times${tn(v.Af)}`,f:v=>v.sd*v.Af},
+  {o:'P',n:['F','v'],t:'القدرة',te:'Power',g:R`P=F\,v`,s:v=>R`P=${tn(v.F)}\times${tn(v.v)}`,f:v=>v.F*v.v,nt:'v هي سرعة خروج السلك بوحدة m/s.'},
+  {o:'Ye',n:['K','n','eps'],t:'إجهاد سريان السلك الخارج (للتحقق)',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)}
+ ],
+ post(v,st){
+  if(v.sd!=null&&v.Ye!=null){if(v.sd<v.Ye)st.push({kind:'ok',html:`✅ <b>السحب ممكن:</b> إجهاد السحب <span class="en">σd = ${nf(v.sd)} MPa</span> أقل من إجهاد سريان السلك الخارج <span class="en">${nf(v.Ye)} MPa</span>، فالسلك ما بيتمدد أو ينقطع.`});
+   else st.push({kind:'warn',html:`⚠️ <b>السحب ما ينفع بخطوة وحدة:</b> <span class="en">σd = ${nf(v.sd)} MPa ≥ ${nf(v.Ye)} MPa</span>، فالسلك بيتمدد وينقطع بدل ما يمر من القالب. قلل التخفيض لكل خطوة.`})}
+  if(v.r!=null&&v.r>0.63)st.push({kind:'warn',html:`⚠️ التخفيض <span class="en">${nf(v.r*100,3)}%</span> أكبر من الحد النظري <span class="en">r<sub>max</sub> = 1 − 1/e = 63%</span>.`})},
+ fx:[['Area reduction',R`r=\frac{A_o-A_f}{A_o}`],['Draft',R`d=D_o-D_f`],['True strain',R`\varepsilon=\ln\frac{A_o}{A_f}`],['Avg. flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['Ideal draw stress',R`\sigma=\bar{Y}_f\varepsilon`],['Schey',R`\sigma_d=\bar{Y}_f\varepsilon\left(1+\frac{\mu}{\tan\alpha}\right)\phi`,1],['Inhomogeneity',R`\phi=0.88+0.12\frac{\bar{D}}{L_c}`,1],['Contact length',R`L_c=\frac{D_o-D_f}{2\sin\alpha}`,1],['Force / Power',R`F=\sigma_dA_f\ ,\ P=Fv`],['Max reduction',R`r_{max}=1-\frac{1}{e}=0.63`]]
+};
+
+const GV={rolling:r=>['Yf','dmax','mumin','L','P','s'].includes(r.o)||(r.o==='N'&&r.g.includes('P=2'))||(r.o==='vf'&&r.g.includes('s='))||(r.o==='vr'&&r.g.includes('1+s'))||(r.o==='d'&&r.g.includes('F_{max}')),
+ forging:r=>['Yf','kf','F'].includes(r.o),extrusion:r=>['Yf','ex'].includes(r.o),drawing:r=>['Yf','Lc','phi','c1','sd','Ye'].includes(r.o)};
+for(const k in GV)P[k].rels.forEach(r=>{if(GV[k](r))r.gv=1});
+
+/* =================================================================
+   FIGURES (SVG)
+   ================================================================= */
+const NS='http://www.w3.org/2000/svg';
+const lab=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.fs||15}" fill="${o.c||'currentColor'}" text-anchor="${o.a||'middle'}" font-family="Doran,Tahoma,sans-serif" font-weight="${o.w||600}" ${o.i?'font-style="italic"':''}>${t}</text>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E6B85C"/></marker><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--metal)"/><stop offset="1" stop-color="var(--metal-2)"/></linearGradient><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--metal)"/><line x1="0" y1="0" x2="0" y2="8" stroke="var(--metal-2)" stroke-width="3"/></pattern></defs>`;
+const arrowDefs='';
+document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">${DEFS}</svg>`);
+const vv=(v,k,def,u,dig)=>v[k]!=null?`= ${nf(v[k],dig)} ${u}`:(def||'');
+const dim=(x1,y1,x2,y2,c='var(--steel)')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.4" marker-start="url(#ah)" marker-end="url(#ah)" style="color:${c}"/>`;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+
+function figRolling(v){
+  const W=640,H=370,cy=185,cx=370,Rp=72;
+  const ratio=(v.to&&v.tf)?clamp(v.tf/v.to,.35,.95):.75;const tpo=62,tpf=tpo*ratio;
+  const yT=cy-tpf/2-Rp,yB=cy+tpf/2+Rp;const dy=(tpo-tpf)/2;const xo=sqrt(Rp*Rp-(Rp-dy)*(Rp-dy));const xin=cx-xo;
+  const top=`M20 ${cy-tpo/2} L${xin} ${cy-tpo/2} A${Rp} ${Rp} 0 0 0 ${cx} ${cy-tpf/2} L${W-20} ${cy-tpf/2}`;
+  const bot=`L${W-20} ${cy+tpf/2} L${cx} ${cy+tpf/2} A${Rp} ${Rp} 0 0 0 ${xin} ${cy+tpo/2} L20 ${cy+tpo/2}Z`;
+  const roll=(y,cls)=>`<g class="${cls}"><circle cx="${cx}" cy="${y}" r="${Rp}" fill="url(#gm)" stroke="var(--ink)" stroke-width="1.5"/>${[0,60,120].map(a=>`<line x1="${cx+Math.cos(rad(a))*(Rp-14)}" y1="${y+Math.sin(rad(a))*(Rp-14)}" x2="${cx-Math.cos(rad(a))*(Rp-14)}" y2="${y-Math.sin(rad(a))*(Rp-14)}" stroke="var(--metal-2)" stroke-width="6" stroke-linecap="round"/>`).join('')}<circle cx="${cx}" cy="${y}" r="14" fill="var(--paper-2)" stroke="var(--ink)"/></g>`;
+  const hot=v.n===0||(v.mu!=null&&v.mu>=0.3);
+  return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="رسم الدرفلة المسطحة">${arrowDefs}
+  <path d="${top} ${bot}" fill="${hot?'var(--hot)':'var(--work)'}" opacity=".92" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="24" y1="${cy+tpf/4}" x2="${W-24}" y2="${cy+tpf/4}" stroke="var(--paper)" stroke-width="2" class="flow" opacity=".7"/>
+  ${roll(yT,'spin-cw')}${roll(yB,'spin-ccw')}
+  <line x1="${cx}" y1="${yT}" x2="${cx-Rp}" y2="${yT}" stroke="var(--ink)" stroke-width="1.6"/>
+  ${lab(cx-Rp-10,yT+4,'R '+vv(v,'R','','mm'),{fs:14,a:'end'})}
+  ${dim(70,cy-tpo/2,70,cy+tpo/2)}${lab(64,cy+5,'t<tspan font-size="10" dy="3">o</tspan>',{a:'end',i:1})}${lab(30,cy-tpo/2-10,'t<tspan font-size="10" dy="3">o</tspan><tspan dy="-3"> '+vv(v,'to','','mm')+'</tspan>',{fs:13,a:'start'})}
+  ${dim(W-70,cy-tpf/2,W-70,cy+tpf/2)}${lab(W-60,cy+5,'t<tspan font-size="10" dy="3">f</tspan>',{a:'start',i:1})}${lab(W-30,cy-tpf/2-10,'t<tspan font-size="10" dy="3">f</tspan><tspan dy="-3"> '+vv(v,'tf','','mm')+'</tspan>',{fs:13,a:'end'})}
+  <g class="nudge" style="color:var(--ink)"><line x1="130" y1="${cy+tpo/2+26}" x2="200" y2="${cy+tpo/2+26}" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></g>${lab(165,cy+tpo/2+48,'v<tspan font-size="10" dy="3">o</tspan> '+(v.vo!=null?'= '+nf(v.vo)+' m/s':''),{fs:14})}
+  <g class="nudge" style="color:var(--ink)"><line x1="${W-140}" y1="${cy+tpf/2+26}" x2="${W-60}" y2="${cy+tpf/2+26}" stroke="currentColor" stroke-width="2" marker-end="url(#ah)"/></g>${lab(W-100,cy+tpf/2+48,'v<tspan font-size="10" dy="3">f</tspan> '+(v.vf!=null?'= '+nf(v.vf)+' m/s':''),{fs:14})}
+  <path d="M${cx+Rp+14} ${yT-30} A${Rp+18} ${Rp+18} 0 0 1 ${cx+Rp+18} ${yT+20}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)" style="color:var(--ink)"/>${lab(cx+Rp+26,yT-4,'N '+(v.N!=null?'= '+nf(v.N)+' rpm':''),{fs:14,a:'start'})}
+  <path d="M${cx+Rp+18} ${yB-20} A${Rp+18} ${Rp+18} 0 0 1 ${cx+Rp+14} ${yB+30}" fill="none" stroke="var(--ink)" stroke-width="2" marker-end="url(#ah)" style="color:var(--ink)"/>
+  <line x1="${xin}" y1="${cy}" x2="${cx}" y2="${cy}" stroke="#E6B85C" stroke-width="2.5" marker-start="url(#ahg)" marker-end="url(#ahg)"/><line x1="${cx}" y1="${cy-tpf/2}" x2="${cx}" y2="${cy+tpf/2}" stroke="#E6B85C" stroke-dasharray="3 3"/>${lab(xin-6,cy+5,'L '+vv(v,'L','','mm'),{fs:13,c:'#8a5a00',a:'end'})}
+  ${v.F!=null?lab(cx,yT-Rp-4,'',{}):''}
+  ${lab(cx-Rp-8,cy-tpo/2-12,'',{})}
+  ${lab(26,H-12,hot?'Hot rolling':'Flat rolling',{fs:13,a:'start',c:'var(--steel)'})}${v.F!=null?lab(W-24,H-12,'F = '+forceTxt(v.F),{fs:14,a:'end',c:'var(--ink)'}):''}
+  </svg>`}
+
+function figForging(v){
+  const W=640,H=370,base=290,cx=320;
+  const Do=v.Do||50,ho=v.ho||75;let h=v.h!=null?v.h:ho*0.55,D=v.D!=null?v.D:Do*sqrt(ho/h);
+  const s=Math.min(230/Math.max(Do,D,1),200/Math.max(ho,h,1));
+  const w0=Do*s,h0=ho*s,w1=D*s,h1=h*s;const bul=v.mu?clamp(v.mu*0.6,0.04,.18):0.08;
+  const top=base-h1;const we=w1*(1-bul/2),wm=w1*(1+bul/2);
+  const barrel=`M${cx-we/2} ${top} L${cx+we/2} ${top} Q${cx+wm/2+wm*0.04} ${top+h1/2} ${cx+we/2} ${base} L${cx-we/2} ${base} Q${cx-wm/2-wm*0.04} ${top+h1/2} ${cx-we/2} ${top}Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="رسم الحدادة المفتوحة (Upsetting)">${arrowDefs}
+  <rect x="${cx-190}" y="${base}" width="380" height="26" fill="url(#hatch)" stroke="var(--ink)"/>
+  <rect x="${cx-w0/2}" y="${base-h0}" width="${w0}" height="${h0}" fill="none" stroke="var(--steel)" stroke-dasharray="6 5" stroke-width="1.6"/>
+  <path d="${barrel}" fill="${v.n===0?'var(--hot)':'var(--work)'}" stroke="var(--ink)" stroke-width="1.5"/>
+  <g class="press"><rect x="${cx-190}" y="${top-26}" width="380" height="26" fill="url(#hatch)" stroke="var(--ink)"/>
+  <g style="color:var(--ink)">${[-110,0,110].map(o=>`<line x1="${cx+o}" y1="${top-80}" x2="${cx+o}" y2="${top-32}" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/>`).join('')}</g></g>
+  ${lab(cx+125,top-58,'F '+(v.F!=null?'= '+forceTxt(v.F):''),{fs:15,a:'start'})}
+  ${dim(cx-w0/2-26,base-h0,cx-w0/2-26,base)}${lab(cx-w0/2-34,base-h0/2,'h<tspan font-size="10" dy="3">o</tspan>',{a:'end',i:1})}${lab(cx-w0/2-34,base-h0/2+20,vv(v,'ho','','mm'),{a:'end',fs:12})}
+  ${dim(cx+wm/2+22,top,cx+wm/2+22,base,'var(--ink)')}${lab(cx+wm/2+30,top+h1/2,'h',{a:'start',i:1})}${lab(cx+wm/2+30,top+h1/2+20,vv(v,'h','','mm'),{a:'start',fs:12})}
+  ${dim(cx-w0/2,base-h0-10,cx+w0/2,base-h0-10)}${lab(cx,base-h0-16,'D<tspan font-size="10" dy="3">o</tspan> '+vv(v,'Do','','mm'),{fs:13})}
+  ${dim(cx-w1/2,base+44,cx+w1/2,base+44,'var(--ink)')}${lab(cx,base+40,'',{})}
+  ${lab(cx,H-2,'',{})}
+  ${lab(cx+w1/2+8,base+50,'D '+vv(v,'D','','mm'),{fs:13,a:'start'})}
+  ${lab(20,22,'Before (dashed) → After: barreling from friction',{fs:12,a:'start',c:'var(--steel)'})}
+  </svg>`}
+
+function figExtrusion(v,mode){
+  const W=640,H=300,cy=150,bh=120,ind=mode.type==='indirect',tube=mode.shape==='tube';
+  const rx=v.rx||4;const hf=clamp(bh/sqrt(rx),22,96);const cR=470;const frac=(v.L!=null&&v.Lo)?clamp(v.L/v.Lo,0,1):.75;
+  const bl=260*frac;const prod=(y0,h,x1,x2)=>tube?`<rect x="${x1}" y="${y0}" width="${x2-x1}" height="${h}" fill="var(--work)" stroke="var(--ink)"/><rect x="${x1}" y="${y0+h*0.22}" width="${x2-x1}" height="${h*0.56}" fill="var(--paper)" stroke="var(--ink)" stroke-dasharray="4 3"/>`:`<rect x="${x1}" y="${y0}" width="${x2-x1}" height="${h}" fill="var(--work)" stroke="var(--ink)"/>`;
+  let g='';
+  if(!ind){
+    g+=`<rect x="150" y="${cy-bh/2-28}" width="${cR-150}" height="28" fill="url(#hatch)" stroke="var(--ink)"/><rect x="150" y="${cy+bh/2}" width="${cR-150}" height="28" fill="url(#hatch)" stroke="var(--ink)"/>`;
+    g+=`<path d="M${cR} ${cy-bh/2-28} h22 v${28+bh/2-hf/2} h-22z M${cR} ${cy+bh/2+28} h22 v${-(28+bh/2-hf/2)} h-22z" fill="var(--metal-2)" stroke="var(--ink)"/>`;
+    const xb=cR-bl;g+=`<rect x="${xb}" y="${cy-bh/2}" width="${bl}" height="${bh}" fill="var(--work)" stroke="var(--ink)"/>`;
+    g+=`<g class="nudge"><rect x="20" y="${cy-bh/2+6}" width="${xb-34}" height="${bh-12}" fill="url(#gm)" stroke="var(--ink)"/><rect x="${xb-14}" y="${cy-bh/2+2}" width="14" height="${bh-4}" fill="var(--steel)" stroke="var(--ink)"/></g>`;
+    g+=prod(cy-hf/2,hf,cR+22,W-16);
+    g+=`<line x1="${cR+30}" y1="${cy}" x2="${W-24}" y2="${cy}" stroke="var(--paper)" class="flow" stroke-width="2"/>`;
+    g+=`<g style="color:var(--ink)"><line x1="30" y1="${cy-bh/2-40}" x2="110" y2="${cy-bh/2-40}" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/></g>`+lab(70,cy-bh/2-50,'F, p '+(v.p!=null?'= '+nf(v.p)+' MPa':''),{fs:14});
+    g+=dim(xb,cy+bh/2+44,cR,cy+bh/2+44,'var(--ink)')+lab((xb+cR)/2,cy+bh/2+62,'L '+vv(v,'L','(remaining)','mm'),{fs:13});
+    g+=lab(cR-50,cy-bh/2-36,'container',{fs:12,c:'var(--steel)'})+lab(cR+11,cy+bh/2+48,'die',{fs:12,c:'var(--steel)'});
+  }else{
+    g+=`<rect x="160" y="${cy-bh/2-28}" width="${cR-160+28}" height="28" fill="url(#hatch)" stroke="var(--ink)"/><rect x="160" y="${cy+bh/2}" width="${cR-160+28}" height="28" fill="url(#hatch)" stroke="var(--ink)"/><rect x="${cR}" y="${cy-bh/2}" width="28" height="${bh}" fill="url(#hatch)" stroke="var(--ink)"/>`;
+    const xd=cR-bl;g+=`<rect x="${xd}" y="${cy-bh/2}" width="${bl}" height="${bh}" fill="var(--work)" stroke="var(--ink)"/>`;
+    g+=`<g class="nudge-l"><rect x="20" y="${cy-bh/2+6}" width="${xd-20}" height="${(bh-hf)/2-6}" fill="url(#gm)" stroke="var(--ink)"/><rect x="20" y="${cy+hf/2}" width="${xd-20}" height="${(bh-hf)/2-6}" fill="url(#gm)" stroke="var(--ink)"/><rect x="${xd-12}" y="${cy-bh/2+2}" width="12" height="${(bh-hf)/2-2}" fill="var(--metal-2)" stroke="var(--ink)"/><rect x="${xd-12}" y="${cy+hf/2}" width="12" height="${(bh-hf)/2-2}" fill="var(--metal-2)" stroke="var(--ink)"/></g>`;
+    g+=prod(cy-hf/2,hf,30,xd-12);
+    g+=`<line x1="${xd-20}" y1="${cy}" x2="36" y2="${cy}" stroke="var(--paper)" class="flow" stroke-width="2"/>`;
+    g+=`<g style="color:var(--ink)"><line x1="40" y1="${cy-bh/2-40}" x2="120" y2="${cy-bh/2-40}" stroke="currentColor" stroke-width="2.5" marker-end="url(#ah)"/></g>`+lab(80,cy-bh/2-50,'F (hollow ram + die)',{fs:13});
+    g+=lab(330,cy+bh/2+58,'billet is stationary → no container friction',{fs:12,c:'var(--steel)'});
+  }
+  g+=dim(cR-bl+8,cy-bh/2+8,cR-bl+8,cy+bh/2-8)+lab(cR-bl+16,cy+4,'D<tspan font-size="10" dy="3">o</tspan>',{a:'start',i:1});
+  return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="رسم البثق">${arrowDefs}${g}
+  ${lab(W-16,24,(ind?'Indirect':'Direct')+' extrusion'+(tube?' · tube':''),{fs:13,a:'end',c:'var(--steel)'})}${v.rx!=null?lab(W-16,44,'r<tspan font-size="10" dy="3">x</tspan> = '+nf(v.rx),{fs:13,a:'end'}):''}</svg>`}
+
+function figDrawing(v){
+  const W=640,H=300,cy=140;const al=clamp(v.al||15,5,30);const Dp=92;const ratio=(v.Do&&v.Df)?clamp(v.Df/v.Do,.35,.95):.8;const Df=Dp*ratio;
+  const x1=250;const Lcx=((Dp-Df)/2)/Math.tan(rad(al));const x2=x1+Lcx;const land=26;
+  const dieT=`M${x1-30} ${cy-110} L${x1-30} ${cy-Dp/2-24} L${x1} ${cy-Dp/2} L${x2} ${cy-Df/2} L${x2+land} ${cy-Df/2} L${x2+land+30} ${cy-Df/2-24} L${x2+land+30} ${cy-110}Z`;
+  const dieB=`M${x1-30} ${cy+110} L${x1-30} ${cy+Dp/2+24} L${x1} ${cy+Dp/2} L${x2} ${cy+Df/2} L${x2+land} ${cy+Df/2} L${x2+land+30} ${cy+Df/2+24} L${x2+land+30} ${cy+110}Z`;
+  const wire=`M20 ${cy-Dp/2} L${x1} ${cy-Dp/2} L${x2} ${cy-Df/2} L${W-20} ${cy-Df/2} L${W-20} ${cy+Df/2} L${x2} ${cy+Df/2} L${x1} ${cy+Dp/2} L20 ${cy+Dp/2}Z`;
+  return `<svg viewBox="0 0 ${W} ${H}" direction="ltr" role="img" aria-label="رسم سحب السلك">${arrowDefs}
+  <path d="${wire}" fill="var(--work)" stroke="var(--ink)" stroke-width="1.5"/>
+  <line x1="24" y1="${cy}" x2="${W-24}" y2="${cy}" stroke="var(--paper)" stroke-width="2" class="flow"/>
+  <path d="${dieT}" fill="url(#hatch)" stroke="var(--ink)"/><path d="${dieB}" fill="url(#hatch)" stroke="var(--ink)"/>
+  <line x1="${x1-40}" y1="${cy-Dp/2}" x2="${x2+30}" y2="${cy-Dp/2}" stroke="var(--steel)" stroke-dasharray="3 3"/>
+  <path d="M${x1+44} ${cy-Dp/2} A44 44 0 0 1 ${x1+44*Math.cos(rad(al))} ${cy-Dp/2+44*Math.sin(rad(al))}" fill="none" stroke="#C7891F" stroke-width="2"/>${lab(x1-40,cy-Dp/2-8,'α '+(v.al!=null?'= '+nf(v.al)+'°':''),{fs:14,a:'end',c:'#8a5a00'})}
+  ${dim(60,cy-Dp/2,60,cy+Dp/2,'var(--ink)')}${lab(52,cy+5,'D<tspan font-size="10" dy="3">o</tspan>',{a:'end',i:1})}${lab(30,cy-Dp/2-10,'D<tspan font-size="10" dy="3">o</tspan><tspan dy="-3"> '+vv(v,'Do','','mm')+'</tspan>',{fs:13,a:'start'})}
+  ${dim(W-180,cy-Df/2,W-180,cy+Df/2,'var(--ink)')}${lab(W-172,cy+5,'D<tspan font-size="10" dy="3">f</tspan>',{a:'start',i:1})}${lab(W-170,cy-Df/2-10,'D<tspan font-size="10" dy="3">f</tspan><tspan dy="-3"> '+vv(v,'Df','','mm')+'</tspan>',{fs:13,a:'start'})}
+  <line x1="${x1}" y1="${cy+124}" x2="${x2}" y2="${cy+124}" stroke="#E6B85C" stroke-width="2" marker-start="url(#ahg)" marker-end="url(#ahg)"/><line x1="${x1}" y1="${cy+Dp/2}" x2="${x1}" y2="${cy+128}" stroke="#E6B85C" stroke-dasharray="3 3"/><line x1="${x2}" y1="${cy+Df/2}" x2="${x2}" y2="${cy+128}" stroke="#E6B85C" stroke-dasharray="3 3"/>${lab(x2+10,cy+129,'L<tspan font-size="10" dy="3">c</tspan> '+vv(v,'Lc','','mm'),{fs:13,c:'#8a5a00',a:'start'})}
+  <g class="nudge" style="color:var(--ink)"><line x1="${W-100}" y1="${cy}" x2="${W-24}" y2="${cy}" stroke="currentColor" stroke-width="3" marker-end="url(#ah)"/></g>
+  ${lab(W-24,cy+Df/2+30,'F '+(v.F!=null?'= '+forceTxt(v.F):'(pull)'),{fs:14,a:'end'})}${v.v!=null?lab(W-24,cy+Df/2+50,'v = '+nf(v.v)+' m/s',{fs:13,a:'end'}):''}
+  ${lab(x1-30,cy-118,'draw die (approach · land)',{fs:12,a:'start',c:'var(--steel)'})}
+  </svg>`}
+
+const FIG={rolling:figRolling,forging:figForging,extrusion:figExtrusion,drawing:figDrawing};
+
+/* =================================================================
+   PANELS
+   ================================================================= */
+const INFO={
+ rolling:{h:'الدرفلة المسطحة <span class="en">Flat Rolling</span>',p:'تقليل سماكة الشريحة بتمريرها بين درفيلين يدوران. اكتب المعطيات وخل المجهول فاضي: القوة، العزم، القدرة، أقصى سحبة، عدد الأشواط، السرعات والانزلاق.',
+  tip:'لمسائل <b>أقصى سحبة من حدود المكينة</b> (F<sub>max</sub> و P<sub>max</sub>): اكتب t<sub>o</sub> و w و R و K و n وحدود المكينة، وخل t<sub>f</sub> فاضي. الموقع يطلع d بالتجربة، وبعدها أقصى N و μ.'},
+ forging:{h:'الحدادة المفتوحة <span class="en">Upsetting</span>',p:'ضغط أسطوانة بين قالبين مسطحين. يحسب الانفعال، إجهاد السريان، معامل الشكل والقوة عند أي ارتفاع، ويرسم منحنى القوة مع الشوط لو كتبت أكثر من ارتفاع.',
+  tip:'لمسائل <b>الرأس (Heading)</b> مثل المسمار: D<sub>o</sub> = قطر السلك، D = قطر الرأس، h = سماكة الرأس، وخل h<sub>o</sub> فاضي فيطلع الطول البارز اللازم.'},
+ extrusion:{h:'البثق <span class="en">Extrusion</span>',p:'دفع البليت خلال فتحة القالب. يحسب نسبة البثق، انفعال جونسون، ضغط وقوة الكبّاس (مباشر أو غير مباشر)، القدرة، وطول المنتج.',
+  tip:'في البثق المباشر اكتب أكثر من قيمة للطول المتبقي L (مثل <span class="en">75, 50, 25, 0</span>) يطلع لك جدول ورسم للضغط مع الشوط.'},
+ drawing:{h:'سحب الأسلاك والقضبان <span class="en">Wire & Bar Drawing</span>',p:'سحب السلك خلال قالب مخروطي. يحسب نسبة التخفيض، إجهاد السحب بمعادلة Schey، القوة والقدرة، ويتحقق إن السحب ممكن.',
+  tip:'تبغى تقارن زاويتين للقالب؟ اكتب في α قيمتين مثل <span class="en">10, 20</span>.'}
+};
+const STATE={};
+function velSel(k){return `<select data-vu="${k}" aria-label="وحدة السرعة"><option value="s">m/s</option><option value="min">m/min</option></select>`}
+function buildPanel(id){
+  const p=P[id],I=INFO[id];const sec=document.createElement('section');sec.className='panel';sec.id='p-'+id;sec.setAttribute('role','tabpanel');
+  STATE[id]={mode:{type:'direct',shape:'solid'}};
+  const modes=p.modes?`<div class="modes">${Object.entries(p.modes).map(([g,opts])=>opts.map(([val,t])=>`<button type="button" class="chip" data-mg="${g}" data-mv="${val}" aria-pressed="${STATE[id].mode[g]===val}">${t}</button>`).join('')).join('<span style="width:8px"></span>')}</div>`:'';
+  const fields=p.inputs.map(([gt,fs])=>`<div class="grp"><h4>${gt}</h4><div class="fields">${fs.map(([k,sy,ar,u,multi,only])=>`<div class="f${multi?' wide':''}" data-k="${k}" ${only?`data-only="${only}"`:''}><label for="${id}-${k}"><span>${ar}</span><span class="sy">${sy}</span></label><div class="in"><input id="${id}-${k}" data-k="${k}" ${multi?'inputmode="text"':'inputmode="decimal"'} autocomplete="off" placeholder="${multi?'مثال: 62, 49, 36':'—'}">${u==='vel'?velSel(k):(u?`<span class="u">${u}</span>`:'')}</div></div>`).join('')}</div></div>`).join('');
+  sec.innerHTML=`<div class="ph"><div><h2>${I.h}</h2><p>${I.p}</p></div></div>
+  <div class="calc">
+    <div class="card"><h3>المعطيات</h3>${modes}${fields}${p.extra||''}
+      <div class="acts"><button class="btn gold" type="button" data-act="solve">احسب</button><button class="btn ghost" type="button" data-act="clear">مسح</button><button class="btn ghost" type="button" data-act="ex">مثال من السلايدات</button></div>
+      <div class="tip">💡 ${I.tip}</div></div>
+    <div>
+      <figure class="fig" style="margin:0"><div class="svgbox"></div><figcaption>الرسم يتغير حسب معطياتك. الألوان: برتقالي = قطعة العمل، رمادي = الأدوات.</figcaption></figure>
+      <div class="sum"></div>
+    </div>
+  </div>
+  <div class="solution"><div class="ph" style="margin:22px 0 0"><div><h2>الحل خطوة بخطوة</h2></div><div class="ctl"><button class="btn ghost" type="button" data-act="one">خطوة خطوة</button><button class="btn ghost" type="button" data-act="all">إظهار الكل</button></div></div>
+  <div class="steps"></div><div class="sweep"></div></div>
+  <details class="fx"><summary>قوانين الدكتور لهذه العملية</summary><div class="legend"><i></i>الأخضر = معادلة تنعطى في الاختبار (موجودة في ورقة القوانين في الكويزات والميدات، أو معادلة تجريبية Empirical)</div><div class="fxgrid">${p.fx.map(([t,f,g])=>`<div class="${g?'gv':''}"><small class="en">${t}</small><div data-tex="${f.replace(/"/g,'&quot;')}" data-disp="1"></div></div>`).join('')}</div></details>`;
+  $('#panels').appendChild(sec);
+  sec.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.mg){STATE[id].mode[b.dataset.mg]=b.dataset.mv;$$(`[data-mg="${b.dataset.mg}"]`,sec).forEach(x=>x.setAttribute('aria-pressed',x===b));applyOnly(id);run(id);return}
+    const a=b.dataset.act;if(a==='solve')run(id,true);if(a==='clear'){$$('input[data-k]',sec).forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});run(id)}
+    if(a==='ex')loadInputs(id,EX[id],false);
+    if(a==='all')$$('.step.hid',sec).forEach(s=>s.classList.remove('hid'));
+    if(a==='one'){const st=$$('.steps .step',sec);st.forEach(s=>s.classList.add('hid'));showNext(sec)}});
+  sec.addEventListener('input',e=>{if(e.target.matches('input'))debounce(id)});
+  sec.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))run(id)});
+  applyOnly(id);
+}
+function showNext(sec){const n=$('.steps .step.hid',sec);if(n){n.classList.remove('hid');let btn=$('.nextbtn',sec);if(!btn){btn=document.createElement('button');btn.className='btn gold nextbtn';btn.type='button';btn.textContent='الخطوة التالية';btn.style.marginTop='10px';btn.onclick=()=>showNext(sec);$('.steps',sec).after(btn)}if(!$('.steps .step.hid',sec))btn.remove()}}
+function applyOnly(id){const sec=$('#p-'+id);$$('[data-only]',sec).forEach(f=>{f.style.display=f.dataset.only===STATE[id].mode.shape?'':'none'})}
+const timers={};function debounce(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>run(id),350)}
+
+function readInputs(id){const sec=$('#p-'+id),p=P[id];const g={};let sweep=null,flags={};
+  $$('input[data-k]',sec).forEach(i=>{const k=i.dataset.k;const f=i.closest('.f');
+    if(i.type==='checkbox'){flags[k]=i.checked;return}
+    if(f&&f.style.display==='none'){f.classList.remove('has');return}
+    const raw=i.value.trim().replace(/،/g,',');f&&f.classList.toggle('has',raw!=='');if(raw==='')return;
+    const parts=raw.split(/[,\s]+/).filter(Boolean).map(Number).filter(x=>isFinite(x));if(!parts.length)return;
+    let mul=1;const sel=$(`select[data-vu="${k}"]`,sec);if(sel&&sel.value==='min')mul=1/60;
+    if(['F','P'].includes(k)&&id==='rolling')mul=1000;
+    if(p.sweep&&k===p.sweep.k&&parts.length>1)sweep=parts.map(x=>x*mul);
+    g[k]=(p.sweep&&k===p.sweep.k&&parts.length>1?(p.sweep.main==='last'?parts[parts.length-1]:parts[0]):parts[0])*mul});
+  if(p.modes){Object.assign(g,STATE[id].mode)}
+  return{g,sweep,flags}}
+
+function loadInputs(id,obj,scroll=true){const sec=$('#p-'+id);
+  $$('input[data-k]',sec).forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$$('select[data-vu]',sec).forEach(s=>s.value='s');
+  if(obj.mode){Object.assign(STATE[id].mode,obj.mode);$$('[data-mg]',sec).forEach(b=>b.setAttribute('aria-pressed',STATE[id].mode[b.dataset.mg]===b.dataset.mv));applyOnly(id)}
+  for(const[k,val]of Object.entries(obj.in)){const i=$(`input[data-k="${k}"]`,sec);if(!i)continue;if(i.type==='checkbox')i.checked=!!val;else i.value=val}
+  for(const[k,u]of Object.entries(obj.vu||{})){const s=$(`select[data-vu="${k}"]`,sec);if(s)s.value=u}
+  run(id,scroll)}
+
+function run(id,scroll){
+  const p=P[id],sec=$('#p-'+id);const{g,sweep,flags}=readInputs(id);
+  const given={...g};delete given.type;delete given.shape;
+  const res=solve(p,g);
+  $('.svgbox',sec).innerHTML=FIG[id](res.v,STATE[id].mode);
+  renderSummary(p,res,$('.sum',sec),given);
+  renderSteps(p,res,$('.steps',sec));
+  const nb=$('.nextbtn',sec);nb&&nb.remove();
+  // yield point (forging)
+  const sw=$('.sweep',sec);sw.innerHTML='';
+  if(id==='forging'&&flags.yield&&g.Do!=null&&g.ho!=null){const y=solve(p,{...g,h:g.ho,D:g.Do,eps:0.002});
+    const box=document.createElement('div');box.innerHTML=`<div class="ph" style="margin:18px 0 0"><div><h2 style="font-size:1.3rem">عند بداية الخضوع <span class="en">(ε = 0.002)</span></h2><p>أول ما يلمس القالب ويبدأ الخضوع: الارتفاع تقريباً h<sub>o</sub> والقطر تقريباً D<sub>o</sub>.</p></div></div><div class="steps"></div>`;
+    renderSteps(p,{steps:y.steps.filter(s=>s.kind||['Ao','A','Yf','kf','F','V'].includes(s.r.o))},$('.steps',box));sw.appendChild(box);res.yieldRow=y.v}
+  if(sweep||res.yieldRow){buildSweep(id,g,sweep||[g[p.sweep.k]],sw,res.yieldRow)}
+  if(scroll&&window.innerWidth<900&&res.steps.length){$('.solution',sec).scrollIntoView({behavior:'smooth'})}
+}
+function buildSweep(id,g,vals,box,yrow){
+  const p=P[id],S=p.sweep;const rows=vals.map(x=>solve(p,{...g,[S.k]:x}).v);if(yrow)rows.unshift({...yrow,_y:1});
+  const head=S.cols.map(k=>`<th>${p.vars[k].h}${p.vars[k].u&&!['N','W'].includes(p.vars[k].u)?` (${p.vars[k].u.replace('^2','²').replace('^3','³')})`:''}</th>`).join('');
+  const body=rows.map(v=>`<tr>${S.cols.map(k=>`<td>${k===S.k&&v._y?'yield (ε=0.002)':(v[k]==null?'—':(['N','W'].includes(p.vars[k].u)?valTxt(p.vars[k],v[k]):nf(v[k])))}</td>`).join('')}</tr>`).join('');
+  const d=document.createElement('div');d.innerHTML=`<h4 style="margin-top:16px">جدول المقارنة</h4><div class="tblw"><table class="trial"><tr>${head}</tr>${body}</table></div>`;
+  if(S.chart&&rows.length>1){const[xk,yk,tt]=S.chart;const pts=rows.map(v=>[v._y?v.ho:v[xk],v[yk]]).filter(q=>q[0]!=null&&q[1]!=null);d.innerHTML+=chart(pts,p.vars[xk].h+' (mm)',p.vars[yk].h+(p.vars[yk].u==='N'?' (kN)':' (MPa)'),tt,p.vars[yk].u==='N'?1000:1)}
+  box.appendChild(d)}
+function chart(pts,xl,yl,tt,div){
+  if(pts.length<2)return'';const W=560,H=260,L=60,B=40,T=20,Rr=16;pts=[...pts].sort((a,b)=>a[0]-b[0]);
+  const xa=Math.min(...pts.map(q=>q[0])),xb=Math.max(...pts.map(q=>q[0])),yb=Math.max(...pts.map(q=>q[1]/div))*1.1;
+  const X=x=>L+(x-xa)/((xb-xa)||1)*(W-L-Rr),Y=y=>H-B-(y/yb)*(H-B-T);
+  let g=`<line x1="${L}" y1="${H-B}" x2="${W-Rr}" y2="${H-B}" stroke="var(--line)"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="var(--line)"/>`;
+  for(let i=0;i<=4;i++){const y=yb*i/4;g+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(y)}" y2="${Y(y)}" stroke="var(--line)" opacity=".5"/>`+lab(L-6,Y(y)+4,nf(y,3),{fs:11,a:'end',c:'var(--steel)',w:400})}
+  g+=`<polyline points="${pts.map(q=>X(q[0])+','+Y(q[1]/div)).join(' ')}" fill="none" stroke="#E6B85C" stroke-width="3"/>`;
+  g+=pts.map(q=>`<circle cx="${X(q[0])}" cy="${Y(q[1]/div)}" r="5" fill="var(--ink)"/>`+lab(X(q[0]),H-B+16,nf(q[0],3),{fs:11,c:'var(--steel)',w:400})).join('');
+  g+=lab((W+L)/2,H-6,xl,{fs:12,c:'var(--steel)'})+lab(14,T+4,yl,{fs:12,a:'start',c:'var(--steel)'});
+  return `<div class="fig chart"><svg viewBox="0 0 ${W} ${H}" direction="ltr">${g}</svg><figcaption class="en">${tt}</figcaption></div>`}
+
+/* slide examples for each calculator */
+const EX={
+ rolling:{in:{w:300,to:25,tf:22,R:250,N:50,K:275,n:0.15,mu:0.12}},
+ forging:{in:{Do:50,ho:75,h:'62, 49, 36',K:350,n:0.17,mu:0.1,yield:1}},
+ extrusion:{mode:{type:'direct',shape:'solid'},in:{Do:25,Lo:75,rx:4,a:0.8,b:1.5,K:415,n:0.18,L:'75, 50, 25, 0'}},
+ drawing:{in:{Do:2.5,Df:2,al:15,mu:0.07,K:205,n:0.2}}
+};
+
+/* =================================================================
+   PROBLEMS BANK
+   ================================================================= */
+const PN={rolling:'Rolling',forging:'Forging',extrusion:'Extrusion',drawing:'Drawing'};
+const PR=[
+/* ---- ROLLING ---- */
+{p:'rolling',src:'Quiz 2 · FALL 26',k:'quiz',q:`A plate 250 mm wide and 25 mm thick is reduced in a two-high rolling mill to a final thickness of 20 mm in one pass. The rolls have a radius of 500 mm and rotate at 30 rev/min. The work material has a strength coefficient K = 240 MPa and a strain-hardening exponent n = 0.2. The coefficient of friction between the rolls and the plate is μ = 0.13. Determine: (a) the roll force, (b) the roll torque, (c) the power required for this rolling operation, (d) the final velocity of operation if forward slip = 0.25, and (e) classify this rolling operation as cold, warm, or hot rolling. Give your reason.`,
+ in:{w:250,to:25,tf:20,R:500,N:30,K:240,n:0.2,mu:0.13,s:0.25},ask:['F','T','P','vf']},
+{p:'rolling',src:'Quiz 2 · SPRING 25',k:'quiz',q:`A hot rolling mill has rolls of diameter = 600 mm. It can exert a maximum force, F = 1900 kN. The mill has a maximum power, P = 80 kW. It is desired to reduce a 40 mm thick plate by the maximum possible draft in one pass. The starting plate is 260 mm wide. The work material has a strength coefficient, K = 220 MPa and a strain hardening exponent, n = 0.2. Determine: (a) maximum possible draft, (b) associated true strain, (c) maximum speed of the rolls for the operation, and (d) coefficient of friction.`,
+ in:{D:600,F:1900,P:80,to:40,w:260,K:220,n:0.2},ask:['d','eps','N','mumin']},
+{p:'rolling',src:'Quiz 2 · FALL 24',k:'quiz',q:`A hot rolling mill has rolls of diameter = 420 mm. It can exert a maximum force = 1920 kN. The mill has a maximum power = 130 kW. It is desired to reduce a 52 mm thick plate by the maximum possible draft in one pass. The starting plate is 180 mm wide. The work material has a strength coefficient = 124 MPa. Determine: (a) maximum possible draft, (b) associated true strain, (c) maximum speed of the rolls for the operation, (d) coefficient of friction, and (e) if forward slip = 0.25, find the final velocity of operation.`,
+ in:{D:420,F:1920,P:130,to:52,w:180,K:124,s:0.25},ask:['d','eps','N','mumin','vf'],note:'n غير معطى لأنها درفلة ساخنة، فنعتبر n = 0 و Ȳf = K = 124 MPa.'},
+{p:'rolling',src:'Slides · Example',k:'ex',q:`A 300-mm-wide strip 25 mm thick is fed through a rolling mill with two powered rolls each of radius = 250 mm. The work thickness is to be reduced to 22 mm in one pass at a roll speed of 50 rev/min. The work material has a flow curve defined by K = 275 MPa and n = 0.15, and the coefficient of friction between the rolls and the work is assumed to be 0.12. Determine whether the friction is sufficient to permit the rolling operation to be accomplished. If so, calculate the roll force, torque, and power.`,
+ in:{w:300,to:25,tf:22,R:250,N:50,K:275,n:0.15,mu:0.12},ask:['d','dmax','F','T','P'],note:'في السلايدات: F = 1,444,786 N و T = 19,786 N·m و P = 207.2 kW (الفرق البسيط من تقريب L = 27.4 mm).'},
+{p:'rolling',src:'Slides · Example (Tandem mill)',k:'ex',q:`Calculate the individual drafts in each of the stands in the tandem-rolling operation shown (thicknesses from entry to exit: 2.25 → 1.45 → 0.90 → 0.56 → 0.34 → 0.26 mm). For stand 1 (exit velocity 30 m/s), find the roll speed for forward slip s = 0 and s = 10%.`,
+ static:`<div class="cans"><p>لكل ستاند: <span class="en">d = t<sub>o</sub> − t<sub>f</sub></span> و <span class="en">r = d / t<sub>o</sub></span> (الترقيم من آخر ستاند للأول كما في السلايد):</p><div class="tblw"><table class="trial"><tr><th>Stand</th><th>t<sub>o</sub> → t<sub>f</sub> (mm)</th><th>d (mm)</th><th>r</th></tr><tr><td>1</td><td>0.34 → 0.26</td><td>0.08</td><td>24%</td></tr><tr><td>2</td><td>0.56 → 0.34</td><td>0.22</td><td>39%</td></tr><tr><td>3</td><td>0.90 → 0.56</td><td>0.34</td><td>38%</td></tr><tr><td>4</td><td>1.45 → 0.90</td><td>0.55</td><td>38%</td></tr><tr><td>5</td><td>2.25 → 1.45</td><td>0.80</td><td>36%</td></tr></table></div><p>ستاند 1 مع <span class="en">v<sub>f</sub> = 30 m/s</span>:</p><div data-tex="s=\\frac{v_f-v_r}{v_r}:\\quad s=0\\Rightarrow v_r=30\\ \\mathrm{m/s}\\qquad s=0.1\\Rightarrow 1.1v_r=30\\Rightarrow v_r=27.3\\ \\mathrm{m/s}" data-disp="1"></div><p>💡 كل ما تقدمنا في الستاندات تزيد سرعة الشريحة لأن السماكة تقل والحجم ثابت.</p></div>`},
+{p:'rolling',src:'Chapter 5 · Review 13',k:'rev',q:`A 42.0-mm-thick plate made of low carbon steel is to be reduced to 34.0 mm in one pass in a rolling operation. As the thickness is reduced, the plate widens by 4%. The yield strength of the steel plate is 174 MPa and the tensile strength is 290 MPa. The entrance speed of the plate is 15.0 m/min. The roll radius is 325 mm and the rotational speed is 49.0 rev/min. Determine (a) the minimum required coefficient of friction that would make this rolling operation possible, (b) exit velocity of the plate, and (c) forward slip.`,
+ in:{to:42,tf:34,w:100,sp:4,vo:15,R:325,N:49},vu:{vo:'min'},ask:['mumin','vf','s'],note:'العرض الفعلي ما يأثر (يختصر)، فاستخدمنا w = 100 mm. الـ Y و TS مو مطلوبين في هذه الأسئلة.'},
+{p:'rolling',src:'Chapter 5 · Review 14',k:'rev',q:`A series of cold rolling operations are to be used to reduce the thickness of a plate from 50 mm down to 25 mm in a reversing two-high mill. Roll diameter = 700 mm and coefficient of friction between rolls and work = 0.15. The specification is that the draft is to be equal on each pass. Determine (a) minimum number of passes required, and (b) draft for each pass.`,
+ in:{to:50,tf:25,D:700,mu:0.15},ask:['dmax','passes','dpp']},
+{p:'rolling',src:'Chapter 5 · Review 15 – 17',k:'rev',q:`A plate that is 250 mm wide and 25 mm thick is to be reduced in a single pass in a two-high rolling mill to a thickness of 20 mm. The roll has a radius = 500 mm, and its speed = 30 m/min. The work material has a strength coefficient = 240 MPa and a strain hardening exponent = 0.2. Determine (a) roll force, (b) roll torque, and (c) power. 16: Solve using a roll radius = 250 mm. 17: Solve assuming a cluster mill with working rolls of radius = 50 mm, and compare.`,
+ in:{w:250,to:25,tf:20,R:'500, 250, 50',vr:30,K:240,n:0.2},vu:{vr:'min'},ask:['F','T','P'],note:'جدول المقارنة تحت الحل: كل ما صغر نصف القطر قلت القوة (∝ √R) والعزم (∝ R). القدرة ثابتة هنا لأن سرعة السطح ثابتة 30 m/min.'},
+{p:'rolling',src:'Chapter 5 · Review 18',k:'rev',q:`A single-pass rolling operation reduces a 20 mm thick plate to 18 mm. The starting plate is 200 mm wide. Roll radius = 250 mm and rotational speed = 12 rev/min. The work material has a strength coefficient = 600 MPa and a strain hardening exponent = 0.22. Determine (a) roll force, (b) roll torque, and (c) power required for this operation.`,
+ in:{to:20,tf:18,w:200,R:250,N:12,K:600,n:0.22},ask:['F','T','P']},
+{p:'rolling',src:'Chapter 5 · Review 19',k:'rev',q:`A hot rolling mill has rolls of diameter = 610 mm. It can exert a maximum force = 1780 kN. The mill has a maximum horsepower = 75 kW. It is desired to reduce a 38 mm thick plate by the maximum possible draft in one pass. The starting plate is 254 mm wide. In the heated condition, the work material has a strength coefficient 138 MPa and a strain hardening exponent = zero. Determine (a) maximum possible draft, (b) associated true strain, and (c) maximum speed of the rolls for the operation.`,
+ in:{D:610,F:1780,P:75,to:38,w:254,K:138,n:0},ask:['d','eps','N']},
+{p:'forging',src:'Slides · Example 1',k:'ex',q:`A cylindrical workpiece is subjected to a cold upset forging operation. The starting piece is 75 mm in height and 50 mm in diameter. It is reduced in the operation to a height of 36 mm. The work material has a flow curve defined by K = 350 MPa and n = 0.17. Assume a coefficient of friction of 0.1. Determine the force as the process begins, at intermediate heights of 62 mm, 49 mm, and at the final height of 36 mm.`,
+ in:{Do:50,ho:75,h:'62, 49, 36',K:350,n:0.17,mu:0.1,yield:1},ask:['F'],note:'من السلايدات: F = 245,410 N (بداية الخضوع)، 649,303 N عند 62 mm، 955,642 N عند 49 mm، و 1,467,422 N عند 36 mm. الحل المفصل تحت للارتفاع النهائي 36 mm، والباقي في الجدول.'},
+{p:'forging',src:'Chapter 6 · Review 16',k:'rev',q:`A cylindrical specimen made of annealed 4135 steel has a diameter of 150 mm and is 100 mm high. It is upset, at room temperature, by open-die forging with flat dies to a height of 50 mm. Assuming that the coefficient of friction is 0.2 and taking the values of strength coefficient (K) = 1015 MPa and strain hardening exponent (n) = 0.17, calculate the upsetting force required at the end of the forging stroke.`,
+ in:{Do:150,ho:100,h:50,K:1015,n:0.17,mu:0.2},ask:['F']},
+{p:'forging',src:'Chapter 6 · Review 17',k:'rev',q:`A cylindrical part is warm upset forged in an open die. Do = 50 mm and ho = 40 mm. Final height = 20 mm. Coefficient of friction at the die-work interface = 0.20. The work material has a flow curve defined by: K = 600 MPa and n = 0.12. Determine the force in the operation (a) just as the yield point is reached (yield at strain = 0.002), (b) at h = 30 mm, and (c) at h = 20 mm. Ans: (a) F = 614,693 N; (b) F = 1,560,557 N; (c) F = 2,892,661 N.`,
+ in:{Do:50,ho:40,h:'30, 20',K:600,n:0.12,mu:0.2,yield:1},ask:['F']},
+{p:'forging',src:'Chapter 6 · Review 18',k:'rev',q:`A cold heading operation is performed to produce the head on a steel nail. The strength coefficient for this steel is K = 550 MPa, and the strain hardening exponent n = 0.24. Coefficient of friction at the die-work interface = 0.10. The wire stock out of which the nail is made is 4.75 mm in diameter. The head is to have a diameter = 9.5 mm and a thickness = 1.5 mm. (a) What length of stock must project out of the die in order to provide sufficient volume of material for this upsetting operation? (b) Compute the maximum force that the punch must apply to form the head in this open-die operation. Ans: (a) ho = 6 mm; (b) F = 52,872 N`,
+ in:{Do:4.75,D:9.5,h:1.5,K:550,n:0.24,mu:0.1},ask:['ho','F']},
+{p:'forging',src:'Chapter 6 · Review 19',k:'rev',q:`A hot upset forging operation is performed in an open die. The initial size of the workpiece is: Do = 25 mm, and ho = 50 mm. The part is upset to a diameter = 50 mm. The work metal at this elevated temperature yields at 85 MPa (n = 0). Coefficient of friction at the die-work interface = 0.40. Determine: (a) final height of the part, and (b) maximum force in the operation. Ans: (a) hf = 12.5 mm; F = 273,712 N.`,
+ in:{Do:25,ho:50,D:50,K:85,n:0,mu:0.4},ask:['h','F']},
+{p:'extrusion',src:'Slides · Example 1',k:'ex',q:`A billet 75 mm long and 25 mm in diameter is to be extruded in a direct extrusion operation with extrusion ratio rx = 4. The extrudate has a round cross section. The die angle (half-angle) = 90°. The work metal has a strength coefficient = 415 MPa, and strain hardening exponent = 0.18. Use the Johnson formula with a = 0.8 and b = 1.5 to estimate extrusion strain. Determine the pressure applied to the end of the billet as the ram moves forward.`,
+ mode:{type:'direct',shape:'solid'},in:{Do:25,Lo:75,rx:4,a:0.8,b:1.5,K:415,n:0.18,L:'75, 50, 25, 0'},ask:['p','pi'],note:'من السلايدات: p = 3312, 2566, 1820, 1074 MPa عند L = 75, 50, 25, 0. والـ 1074 MPa هو نفس ضغط البثق غير المباشر.'},
+{p:'extrusion',src:'Chapter 7 · Review 14',k:'rev',q:`A billet that is 75 mm long with diameter = 35 mm is direct extruded to a diameter of 20 mm. For the work metal, K = 600 MPa and n = 0.25. In the Johnson extrusion strain equation, a = 0.8 and b = 1.4. Determine (a) extrusion ratio, (b) true strain (homogeneous deformation), (c) extrusion strain (Johnson strain), (d) ram pressure and force at L = 70, 60, 50, 40, 30, 20, and 10 mm, (e) make a graph between ram pressure and billet length during extrusion, and (f) ram pressure in case of indirect extrusion. Ans: (a) rx = 3.0625, (b) ε = 1.119, (c) εx = 2.367, (d) L = 70 mm: p = 3143.4 MPa, F = 3,024,321 N.`,
+ mode:{type:'direct',shape:'solid'},in:{Do:35,Lo:75,Df:20,a:0.8,b:1.4,K:600,n:0.25,L:'70, 60, 50, 40, 30, 20, 10'},ask:['rx','eps','ex','p','F','pi']},
+{p:'extrusion',src:'Chapter 7 · Review 15',k:'rev',q:`A tube is backward extruded from an aluminum slug that is 50 mm in diameter. The final dimensions of the tube: De (external diameter) = 50 mm, Di (internal diameter) = 40 mm, and length = 100 mm. Determine (a) extrusion ratio, (b) length of starting slug required to achieve the final dimensions, (c) If the metal has flow curve parameters K = 400 MPa and n = 0.25, and the constants in the Johnson extrusion strain equation are: a = 0.8 and b = 1.5, determine the extrusion force.`,
+ mode:{type:'indirect',shape:'tube'},in:{Do:50,De:50,Di:40,Lp:100,K:400,n:0.25,a:0.8,b:1.5},ask:['rx','Lo','F'],note:'Backward = Indirect، فما في حد 2L/Do. طول الـ slug المحسوب هو لجدار الأنبوب فقط.'},
+{p:'extrusion',src:'Chapter 7 · Review 16',k:'rev',q:`A direct extrusion operation produces from a brass billet whose diameter = 125 mm and length = 350 mm a tube with the following dimensions: De = 125 mm, and Di = 115 mm. The flow curve parameters of the brass are K = 700 MPa and n = 0.35. In the Johnson strain equation, a = 0.7 and b = 1.4. Determine (a) the extrusion ratio, (b) the force required to drive the ram forward during extrusion at the point in the process when the billet length remaining in the container = 300 mm, and (c) the length of the extruded section at the end of the operation if the volume of the butt left in the container is 600,000 mm³.`,
+ mode:{type:'direct',shape:'tube'},in:{Do:125,Lo:350,De:125,Di:115,K:700,n:0.35,a:0.7,b:1.4,L:300,Vb:600000},ask:['rx','F','Lp']},
+{p:'drawing',src:'Quiz 3 · FALL 26',k:'quiz',q:`A bar of initial diameter 90 mm is drawn with a draft of 12 mm. The draw die has an entrance angle of 10°, and the coefficient of friction at the work–die interface is 0.08. The metal has a strength coefficient K = 130 MPa and a strain-hardening exponent n = 0.1. Determine: 1. the area reduction, 2. the draw stress, 3. the draw force required, 4. the power required, if the exit velocity is 3 m/min, 5. the draw force, if the die entrance angle is changed to 20°.`,
+ in:{Do:90,d:12,al:'10, 20',mu:0.08,K:130,n:0.1,v:3},vu:{v:'min'},ask:['r','sd','F','P'],note:'الحل المفصل لـ α = 10°، والجزء (5) لـ α = 20° في جدول المقارنة تحت.'},
+{p:'drawing',src:'Quiz 3 · SPRING 25',k:'quiz',q:`A spool of copper wire has a starting diameter of 2.6 mm. It is drawn through a die with an opening that is 2.0 mm. The entrance angle of the die = 17°. Coefficient of friction at the work-die interface is 0.1. The pure copper has a strength coefficient = 320 MPa and a strain hardening coefficient = 0.4. The operation is performed at room temperature. Determine (a) area reduction, (b) draw stress and draw force, and (c) power to perform the operation if exit velocity = 15 m/s.`,
+ in:{Do:2.6,Df:2,al:17,mu:0.1,K:320,n:0.4,v:15},ask:['r','sd','F','P']},
+{p:'drawing',src:'Quiz 3 · FALL 24',k:'quiz',q:`A spool of copper wire has a starting diameter of 2.5 mm. It is drawn through a die with an opening that is 2.0 mm. The entrance angle of the die = 15°. Coefficient of friction at the work-die interface is 0.08. The pure copper has a strength coefficient = 310 MPa and a strain hardening coefficient = 0.4. The operation is performed at room temperature. Determine (a) area reduction, (b) draw stress and draw force, and (c) power to perform the operation if exit velocity = 18 m/s.`,
+ in:{Do:2.5,Df:2,al:15,mu:0.08,K:310,n:0.4,v:18},ask:['r','sd','F','P']},
+{p:'drawing',src:'Slides · Example 1',k:'ex',q:`Wire is drawn through a draw die with entrance angle = 15°. Starting diameter is 2.5 mm and final diameter = 2.0 mm. The coefficient of friction at the work-die interface = 0.07. The metal has a strength coefficient K = 205 MPa and a strain hardening exponent n = 0.20. Determine the draw force in this operation.`,
+ in:{Do:2.5,Df:2,al:15,mu:0.07,K:205,n:0.2},ask:['sd','F'],note:'جواب السلايدات: F = 298 N.'},
+{p:'drawing',src:'Chapter 8 · Review 16',k:'rev',q:`A spool of copper wire has a starting diameter of 2.5 mm. It is drawn through a die with an opening that is 2.1 mm. The entrance angle of the die = 18°. Coefficient of friction at the work-die interface is 0.08. The pure copper has a strength coefficient = 300 MPa and a strain hardening coefficient = 0.50. The operation is performed at room temperature. Determine (a) area reduction, (b) draw stress, and (c) draw force required for the operation.`,
+ in:{Do:2.5,Df:2.1,al:18,mu:0.08,K:300,n:0.5},ask:['r','sd','F']},
+{p:'drawing',src:'Chapter 8 · Review 17',k:'rev',q:`Bar stock of initial diameter = 90 mm is drawn with a draft = 15 mm. The draw die has an entrance angle = 18°, and the coefficient of friction at the work–die interface = 0.08. The metal behaves as a perfectly plastic material with yield stress = 105 MPa. Determine (a) area reduction, (b) draw stress, (c) draw force required for the operation, and (d) power to perform the operation if exit velocity = 1.0 m/min.`,
+ in:{Do:90,d:15,al:18,mu:0.08,K:105,n:0,v:1},vu:{v:'min'},ask:['r','sd','F','P']},];
+
+function buildProblems(){
+  const sec=document.createElement('section');sec.className='panel';sec.id='p-problems';sec.setAttribute('role','tabpanel');
+  sec.innerHTML=`<div class="ph"><div><h2><span class="en">Problems</span> · بنك المسائل</h2><p>أسئلة التصميم من الكويزات، الميدات، أمثلة السلايدات، ومسائل نهاية الشابتر. حاول تحلها بنفسك أول، بعدين اضغط «عرض الإجابة».</p></div></div>
+  <div class="pf" id="fp">${[['all','الكل'],['rolling','Rolling'],['forging','Forging'],['extrusion','Extrusion'],['drawing','Drawing']].map(([k,t],i)=>`<button class="chip" type="button" data-fp="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
+  <div class="pf" id="fk">${[['all','كل المصادر'],['quiz','الكويزات'],['mid','الميدات'],['ex','أمثلة السلايدات'],['rev','نهاية الشابتر']].map(([k,t],i)=>`<button class="chip" type="button" data-fk="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
+  <div class="pcount" id="pcount"></div><div class="plist" id="plist"></div>`;
+  $('#panels').appendChild(sec);
+  const list=$('#plist',sec);
+  PR.forEach((q,i)=>{const c=document.createElement('article');c.className='card pc';c.dataset.p=q.p;c.dataset.k=q.k;c.dataset.num=q.static?0:1;
+    c.innerHTML=`<div class="meta"><span class="bd p">${PN[q.p]}</span><span class="bd ${q.k==='quiz'?'q':q.k==='ex'?'ex':''}">${q.src}</span><span class="bd">#${i+1}</span></div>
+    <div class="qt">${q.q}</div>
+    <div class="acts"><button class="btn gold" type="button" data-a="show">عرض الإجابة</button>${q.static?'':'<button class="btn ghost" type="button" data-a="calc">افتحها في الحاسبة</button>'}</div>
+    <div class="ans"></div>`;
+    c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.a==='show'){const open=c.classList.toggle('open');b.textContent=open?'إخفاء الإجابة':'عرض الإجابة';if(open&&!c._done){answer(q,$('.ans',c));c._done=1}}
+      if(b.dataset.a==='calc'){go(q.p);loadInputs(q.p,q);window.scrollTo({top:0,behavior:'smooth'})}});
+    list.appendChild(c)});
+  const filt=()=>{const fp=$('[data-fp][aria-pressed=true]',sec).dataset.fp,fk=$('[data-fk][aria-pressed=true]',sec).dataset.fk;let n=0;
+    $$('.pc',sec).forEach(c=>{const ok=(fp==='all'||c.dataset.p===fp)&&(fk==='all'||c.dataset.k===fk);c.style.display=ok?'':'none';n+=ok});$('#pcount').textContent=n?`${n} سؤال`:(fk==='mid'?'الميدات في هذي المادة تغطي الشابترات 1 إلى 4 (السباكة والأساسيات)، فما جت فيها أسئلة تصميم للعمليات الأربع.':'ما في أسئلة هنا.')};
+  sec.addEventListener('click',e=>{const b=e.target.closest('[data-fp],[data-fk]');if(!b)return;const at=b.dataset.fp?'data-fp':'data-fk';$$(`[${at}]`,sec).forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
+  filt()}
+
+function parseIn(q){const g={};let sweep=null;const p=P[q.p];
+  for(const[k,val]of Object.entries(q.in)){if(k==='yield')continue;let mul=1;if(q.vu&&q.vu[k]==='min')mul=1/60;if(q.p==='rolling'&&['F','P'].includes(k))mul=1000;
+    const parts=String(val).split(/[,\s]+/).filter(Boolean).map(Number);if(parts.length>1&&p.sweep&&k===p.sweep.k){sweep=parts.map(x=>x*mul);g[k]=(p.sweep.main==='last'?parts[parts.length-1]:parts[0])*mul}else g[k]=parts[0]*mul}
+  if(q.mode)Object.assign(g,q.mode);return{g,sweep}}
+function answer(q,box){
+  if(q.static){box.innerHTML=q.static;retex(box);return}
+  const p=P[q.p];const{g,sweep}=parseIn(q);const res=solve(p,g);
+  box.innerHTML=`${q.note?`<div class="tip">📝 ${q.note}</div>`:''}<div class="fig" style="margin-top:10px">${FIG[q.p](res.v,q.mode||{})}</div><div class="steps"></div><div class="sw"></div><div class="final"><h4>الأجوبة النهائية</h4><div class="fa">${q.ask.filter(k=>res.v[k]!=null).map(k=>`<div><span>${p.vars[k].a}</span><bdi dir="ltr">${p.vars[k].h} = ${valTxt(p.vars[k],res.v[k])}</bdi></div>`).join('')}</div></div>`;
+  renderSteps(p,res,$('.steps',box));
+  let yrow=null;if(q.in.yield){const y=solve(p,{...g,h:g.ho,D:g.Do,eps:0.002});yrow=y.v;
+    const d=document.createElement('div');d.innerHTML='<h4 style="margin-top:14px">عند بداية الخضوع (ε = 0.002)</h4><div class="steps"></div>';renderSteps(p,{steps:y.steps.filter(s=>s.kind||['Ao','A','Yf','kf','F','V'].includes(s.r.o))},$('.steps',d));$('.sw',box).appendChild(d)}
+  if(sweep||yrow)buildSweep(q.p,g,sweep||[g[p.sweep.k]],$('.sw',box),yrow)}
+
+/* =================================================================
+   BOOT
+   ================================================================= */
+['rolling','forging','extrusion','drawing'].forEach(buildPanel);buildProblems();
+function go(id){if(!document.getElementById('p-'+id))id='rolling';$$('.panel').forEach(s=>s.classList.toggle('on',s.id==='p-'+id));$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.p===id));
+  const t=$(`.tab[data-p="${id}"]`);if(t){const bar=$('#tabs');bar.scrollLeft=t.offsetLeft-(bar.clientWidth-t.offsetWidth)/2}if(location.hash!=='#'+id)history.replaceState(null,'','#'+id)}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)go(t.dataset.p)});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+go(location.hash.slice(1)||'rolling');
+['rolling','forging','extrusion','drawing'].forEach(id=>loadInputs(id,EX[id],false));
+function boot(){if(!window.katex)return setTimeout(boot,80);retex();['rolling','forging','extrusion','drawing'].forEach(id=>run(id));$$('.pc.open .ans').forEach(a=>retex(a))}
+boot();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
