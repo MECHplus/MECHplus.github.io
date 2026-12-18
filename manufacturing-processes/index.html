@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>حاسبات Manufacturing Processes MEIE4162 | ميكانيك بلس</title>
-<meta name="claude:search" content="حاسبة تفاعلية بثيم ميكانيك بلس لتصميم عمليات التشكيل في مادة Manufacturing Processes MEIE4162: الدرفلة والحدادة والبثق والسحب. يكتب الطالب المعطيات فيحسب الموقع القوة والعزم والقدرة والضغط بحل خطوة بخطوة ورسم متحرك للعملية. فيه بنك مسائل من الكويزات وأمثلة السلايدات ومسائل نهاية الشابتر مع زر عرض الإجابة.">
+<meta name="claude:search" content="حاسبة تفاعلية بثيم ميكانيك بلس لتصميم عمليات التشكيل في مادة Manufacturing Processes MEIE4162: الدرفلة والحدادة والبثق والسحب. يُدخل الطالب المعطيات فيحسب الموقع القوة والعزم والقدرة والضغط بحل خطوة بخطوة ورسم متحرك للعملية، إضافةً إلى بنك مسائل من الكويزات وأمثلة السلايدات ومسائل نهاية الشابتر مع زر عرض الإجابة.">
 <meta name="description" content="حاسبة تصميم عمليات التشكيل لمادة Manufacturing Processes (MEIE4162): الدرفلة Rolling والحدادة Forging والبثق Extrusion والسحب Drawing، بحل خطوة بخطوة ورسم للعملية، مع بنك مسائل الكويزات وأمثلة ومسائل نهاية الشابتر. من ميكانيك بلس.">
 <link rel="icon" href="../assets/gear.png">
 <link rel="preload" href="../assets/Doran-Bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -216,7 +216,7 @@ footer h3{font-size:1.05rem;margin-bottom:8px;color:var(--glow)}
     <div>
       <div class="fb"><img src="../assets/gear.png" alt=""><b>ميكانيك بلس · <bdi dir="ltr">MECH +</bdi></b></div>
       <p>منصة طلابية لطلاب الهندسة الميكانيكية والصناعية في جامعة السلطان قابوس: ملخصات، بنك اختبارات، وحاسبات هندسية تفاعلية.</p>
-      <p style="color:var(--glow)">خليك بلس مع ميكانيك بلس</p>
+      <p style="color:var(--glow)">كن بلس مع ميكانيك بلس</p>
     </div>
     <div>
       <h3>روابط ميكانيك بلس</h3>
@@ -296,7 +296,7 @@ function renderSteps(P,res,box,opts={}){
     if(r.s){const s=r.s(v);if(s)tex($('.sub',d),s)}
     tex($('.res',d),resTex(meta,v[r.o]));
     box.appendChild(d)}
-  if(!res.steps.length){box.innerHTML='<div class="empty">اكتب المعطيات اللي عندك، والحل بيطلع هنا خطوة بخطوة.</div>'}
+  if(!res.steps.length){box.innerHTML='<div class="empty">أدخل المعطيات المتوفرة لديك، وسيظهر الحل هنا خطوة بخطوة.</div>'}
 }
 function renderSummary(P,res,box,given){
   const keys=P.order.filter(k=>res.v[k]!=null&&typeof res.v[k]==='number'&&given[k]==null&&P.vars[k]);
@@ -328,12 +328,12 @@ P.rolling={
  inputs:[
   ['السماكة والعرض',[['to','t<sub>o</sub>','السماكة الابتدائية','mm'],['tf','t<sub>f</sub>','السماكة النهائية','mm'],['d','d','السحبة Draft','mm'],['w','w','عرض الشريحة','mm'],['sp','spread','نسبة الاتساع','%']]],
   ['الدرافيل والاحتكاك',[['R','R','نصف قطر الدرفيل (أو قيم متعددة: 500, 250)','mm',1],['D','D','قطر الدرفيل','mm'],['mu','μ','معامل الاحتكاك',''],['N','N','سرعة الدوران','rev/min']]],
-  ['المادة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)','']]],
+  ['المادة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فارغ = 0)','']]],
   ['السرعات',[['vr','v<sub>r</sub>','سرعة سطح الدرفيل','vel'],['vo','v<sub>o</sub>','سرعة الدخول','vel'],['vf','v<sub>f</sub>','سرعة الخروج','vel'],['s','s','الانزلاق الأمامي','']]],
-  ['حدود المكينة (لمسائل أقصى سحبة)',[['F','F<sub>max</sub>','أقصى قوة','kN'],['P','P<sub>max</sub>','أقصى قدرة','kW']]]
+  ['حدود الماكينة (لمسائل أقصى سحبة)',[['F','F<sub>max</sub>','أقصى قوة','kN'],['P','P<sub>max</sub>','أقصى قدرة','kW']]]
  ],
  sweep:{k:'R',main:'first',cols:['R','L','F','T','N','P']},
- pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى، فنعتبر المادة <b>perfectly plastic</b> (n = 0)، يعني <span class="en">Ȳf = K = Y</span>. هذا الحال في الدرفلة الساخنة.'})}
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى، فنعتبر المادة <b>perfectly plastic</b> (n = 0)، أي <span class="en">Ȳf = K = Y</span>. وهذه هي الحال في الدرفلة الساخنة.'})}
    if(v.sp!=null)v.sp=v.sp/100},
  rels:[
   {o:'R',n:['D'],t:'نصف قطر الدرفيل',g:R`R=\frac{D}{2}`,s:v=>R`R=\frac{${tn(v.D)}}{2}`,f:v=>v.D/2},
@@ -341,13 +341,13 @@ P.rolling={
   {o:'tf',n:['to','d'],t:'السماكة النهائية',g:R`t_f=t_o-d`,s:v=>R`t_f=${tn(v.to)}-${tn(v.d)}`,f:v=>v.to-v.d},
   {o:'to',n:['tf','d'],t:'السماكة الابتدائية',g:R`t_o=t_f+d`,s:v=>R`t_o=${tn(v.tf)}+${tn(v.d)}`,f:v=>v.tf+v.d},
   {o:'r',n:['d','to'],t:'نسبة التخفيض',te:'Reduction',g:R`r=\frac{d}{t_o}`,s:v=>R`r=\frac{${tn(v.d)}}{${tn(v.to)}}`,f:v=>v.d/v.to},
-  {o:'dmax',n:['mu','R'],t:'أقصى سحبة يسمح فيها الاحتكاك',te:'Maximum draft',g:R`d_{max}=\mu^2R`,s:v=>R`d_{max}=(${tn(v.mu)})^2(${tn(v.R)})`,f:v=>v.mu*v.mu*v.R},
-  {o:'mumin',n:['d','R'],c:v=>v.mu==null,t:'أقل معامل احتكاك يخلّي العملية ممكنة',te:'Coefficient of friction',g:R`d=\mu^2R\ \Rightarrow\ \mu=\sqrt{\frac{d}{R}}`,s:v=>R`\mu=\sqrt{\frac{${tn(v.d)}}{${tn(v.R)}}}`,f:v=>sqrt(v.d/v.R)},
+  {o:'dmax',n:['mu','R'],t:'أقصى سحبة يسمح بها الاحتكاك',te:'Maximum draft',g:R`d_{max}=\mu^2R`,s:v=>R`d_{max}=(${tn(v.mu)})^2(${tn(v.R)})`,f:v=>v.mu*v.mu*v.R},
+  {o:'mumin',n:['d','R'],c:v=>v.mu==null,t:'أقل معامل احتكاك يجعل العملية ممكنة',te:'Coefficient of friction',g:R`d=\mu^2R\ \Rightarrow\ \mu=\sqrt{\frac{d}{R}}`,s:v=>R`\mu=\sqrt{\frac{${tn(v.d)}}{${tn(v.R)}}}`,f:v=>sqrt(v.d/v.R)},
   {o:'eps',n:['to','tf'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{t_o}{t_f}`,s:v=>R`\varepsilon=\ln\frac{${tn(v.to)}}{${tn(v.tf)}}`,f:v=>ln(v.to/v.tf)},
   {o:'Yf',n:['K','n','eps'],t:'متوسط إجهاد السريان',te:'Average flow stress',g:R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,s:v=>R`\bar{Y}_f=\frac{${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}}{1+${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)/(1+v.n)},
   {o:'L',n:['R','d'],t:'طول التلامس بين الدرفيل والشريحة',te:'Contact length',g:R`L=\sqrt{R\,(t_o-t_f)}`,s:v=>R`L=\sqrt{${tn(v.R)}\times${tn(v.d)}}`,f:v=>sqrt(v.R*v.d)},
   {o:'F',n:['Yf','w','L'],t:'قوة الدرفلة',te:'Roll force',g:R`F=\bar{Y}_f\,w\,L`,s:v=>R`F=${tn(v.Yf)}\times${tn(v.w)}\times${tn(v.L)}`,f:v=>v.Yf*v.w*v.L,nt:'الوحدات: MPa × mm × mm = N'},
-  {o:'d',n:['F','K','n','w','R','to'],c:v=>v.tf==null,t:'أقصى سحبة تتحملها المكينة (من حد القوة)',te:'Max draft from F_max',
+  {o:'d',n:['F','K','n','w','R','to'],c:v=>v.tf==null,t:'أقصى سحبة تتحملها الماكينة (من حد القوة)',te:'Max draft from F_max',
    g:R`F_{max}=\bar{Y}_f\,w\,\sqrt{R\,d}\quad,\quad \bar{Y}_f=\frac{K\left[\ln\frac{t_o}{t_o-d}\right]^n}{1+n}`,
    s:v=>v.n===0?R`\sqrt{R\,d}=\frac{F_{max}}{K\,w}=\frac{${tn(v.F)}}{${tn(v.K)}\times${tn(v.w)}}=${tn(v.F/(v.K*v.w))}\ \Rightarrow\ d=\frac{(${tn(v.F/(v.K*v.w))})^2}{${tn(v.R)}}`:'',
    f:v=>{const g=d=>{const e=ln(v.to/(v.to-d));const Y=v.n===0?v.K:v.K*Math.pow(e,v.n)/(1+v.n);return Y*v.w*sqrt(v.R*d)-v.F};
@@ -355,8 +355,8 @@ P.rolling={
      let lo=1e-6,hi=v.to*0.95;if(g(hi)<0)return null;for(let i=0;i<200;i++){const m=(lo+hi)/2;g(m)>0?hi=m:lo=m}return(lo+hi)/2},
    x:v=>{if(v.n===0)return'';const rows=[];const dd=v.d;const cand=[Math.floor(dd)-1,Math.floor(dd),dd].filter(x=>x>0);
      const one=d=>{const e=ln(v.to/(v.to-d)),Y=v.K*Math.pow(e,v.n)/(1+v.n),L=sqrt(v.R*d),F=Y*v.w*L;return[d,e,Y,L,F]};
-     return `<div class="hint">بما إن <span class="en">Ȳf</span> يعتمد على <span class="en">d</span>، نحلها بالتجربة (trial) لين القوة تساوي F<sub>max</sub>:</div><div class="tblw"><table class="trial"><tr><th>d (mm)</th><th>ε</th><th>Ȳf (MPa)</th><th>L (mm)</th><th>F (kN)</th></tr>${cand.map((c,i)=>{const r=one(c);return`<tr class="${i==cand.length-1?'hl':''}"><td>${nf(r[0])}</td><td>${nf(r[1])}</td><td>${nf(r[2])}</td><td>${nf(r[3])}</td><td>${nf(r[4]/1000)}${i==cand.length-1?' ✓':(r[4]<v.F?' (أقل)':' (أكثر)')}</td></tr>`}).join('')}</table></div>`}},
-  {o:'T',n:['F','L'],t:'العزم لكل درفيل',te:'Torque',g:R`T=0.5\,F\,L`,s:v=>R`T=0.5\times${tn(v.F)}\times\frac{${tn(v.L)}}{1000}`,f:v=>0.5*v.F*v.L/1000,nt:'نحوّل L من mm إلى m عشان يطلع العزم N·m.'},
+     return `<div class="hint">بما أن <span class="en">Ȳf</span> يعتمد على <span class="en">d</span>، نحلها بالتجربة (trial) حتى تساوي القوة F<sub>max</sub>:</div><div class="tblw"><table class="trial"><tr><th>d (mm)</th><th>ε</th><th>Ȳf (MPa)</th><th>L (mm)</th><th>F (kN)</th></tr>${cand.map((c,i)=>{const r=one(c);return`<tr class="${i==cand.length-1?'hl':''}"><td>${nf(r[0])}</td><td>${nf(r[1])}</td><td>${nf(r[2])}</td><td>${nf(r[3])}</td><td>${nf(r[4]/1000)}${i==cand.length-1?' ✓':(r[4]<v.F?' (أقل)':' (أكثر)')}</td></tr>`}).join('')}</table></div>`}},
+  {o:'T',n:['F','L'],t:'العزم لكل درفيل',te:'Torque',g:R`T=0.5\,F\,L`,s:v=>R`T=0.5\times${tn(v.F)}\times\frac{${tn(v.L)}}{1000}`,f:v=>0.5*v.F*v.L/1000,nt:'نحوّل L من mm إلى m ليكون العزم بوحدة N·m.'},
   {o:'N',n:['vr','R'],t:'سرعة دوران الدرفيل من سرعة السطح',g:R`v_r=2\pi RN\ \Rightarrow\ N=\frac{v_r}{2\pi R}`,s:v=>R`N=\frac{${tn(v.vr)}}{2\pi(${tn(v.R/1000)})}=${tn(v.vr/(2*PI*v.R/1000))}\ \mathrm{rev/s}\times60`,f:v=>v.vr/(2*PI*v.R/1000)*60},
   {o:'vr',n:['N','R'],t:'سرعة سطح الدرفيل',te:'Roll surface speed',g:R`v_r=2\pi R N`,s:v=>R`v_r=2\pi(${tn(v.R/1000)}\ \mathrm{m})\left(\frac{${tn(v.N)}}{60}\ \mathrm{rev/s}\right)`,f:v=>2*PI*(v.R/1000)*(v.N/60)},
   {o:'N',n:['P','F','L'],t:'أقصى سرعة دوران من حد القدرة',te:'Max roll speed',g:R`P=2\pi NFL\ \Rightarrow\ N=\frac{P}{2\pi FL}`,s:v=>R`N=\frac{${tn(v.P)}}{2\pi(${tn(v.F)})(${tn(v.L/1000)})}=${tn(v.P/(2*PI*v.F*v.L/1000))}\ \mathrm{rev/s}\times60`,f:v=>v.P/(2*PI*v.F*v.L/1000)*60},
@@ -371,15 +371,15 @@ P.rolling={
  ],
  post(v,st){
   if(v.d!=null&&v.dmax!=null){
-   if(v.d<=v.dmax+1e-9)st.push({kind:'ok',html:`✅ <b>العملية ممكنة:</b> السحبة المطلوبة <span class="en">d = ${nf(v.d)} mm</span> أقل من أو تساوي <span class="en">d<sub>max</sub> = ${nf(v.dmax)} mm</span>، فالاحتكاك كافي يسحب الشريحة بين الدرافيل.`});
+   if(v.d<=v.dmax+1e-9)st.push({kind:'ok',html:`✅ <b>العملية ممكنة:</b> السحبة المطلوبة <span class="en">d = ${nf(v.d)} mm</span> أقل من أو تساوي <span class="en">d<sub>max</sub> = ${nf(v.dmax)} mm</span>، فالاحتكاك كافٍ لسحب الشريحة بين الدرافيل.`});
    else{const n=Math.ceil(v.d/v.dmax-1e-9);v.passes=n;v.dpp=v.d/n;
-    st.push({kind:'warn',html:`⚠️ <b>ما تنفع بشوط واحد:</b> <span class="en">d = ${nf(v.d)} mm &gt; d<sub>max</sub> = ${nf(v.dmax)} mm</span>. نحسب أقل عدد أشواط (بسحبات متساوية):`,tex:R`n_{passes}=\frac{t_o-t_f}{\mu^2R}=\frac{${tn(v.d)}}{${tn(v.dmax)}}=${tn(v.d/v.dmax)}\ \Rightarrow\ ${n}\ \text{passes}\quad,\quad d_{pass}=\frac{${tn(v.d)}}{${n}}=${tn(v.d/n)}\ \mathrm{mm}`})}}
-  if(v.s!=null&&v.s<0)st.push({kind:'warn',html:'⚠️ الانزلاق طلع <b>سالب</b>، وهذا مستحيل فيزيائياً لأن سرعة الخروج لازم تكون أكبر من سرعة الدرفيل <span class="en">(v<sub>o</sub> &lt; v<sub>r</sub> &lt; v<sub>f</sub>)</span>. يعني المعطيات (السرعة أو الـ N) غير متناسقة، بس طريقة الحل صحيحة.'});
+    st.push({kind:'warn',html:`⚠️ <b>لا تكفي بشوط واحد:</b> <span class="en">d = ${nf(v.d)} mm &gt; d<sub>max</sub> = ${nf(v.dmax)} mm</span>. نحسب أقل عدد أشواط (بسحبات متساوية):`,tex:R`n_{passes}=\frac{t_o-t_f}{\mu^2R}=\frac{${tn(v.d)}}{${tn(v.dmax)}}=${tn(v.d/v.dmax)}\ \Rightarrow\ ${n}\ \text{passes}\quad,\quad d_{pass}=\frac{${tn(v.d)}}{${n}}=${tn(v.d/n)}\ \mathrm{mm}`})}}
+  if(v.s!=null&&v.s<0)st.push({kind:'warn',html:'⚠️ الانزلاق الناتج <b>سالب</b>، وهذا مستحيل فيزيائياً لأن سرعة الخروج يجب أن تكون أكبر من سرعة الدرفيل <span class="en">(v<sub>o</sub> &lt; v<sub>r</sub> &lt; v<sub>f</sub>)</span>. أي أن المعطيات (السرعة أو N) غير متناسقة، لكن طريقة الحل صحيحة.'});
   if(v.mu!=null||v.n!=null){let c='',why=[];
    if(v.mu!=null){if(v.mu<=0.15){c='cold';why.push(`μ = ${nf(v.mu)} قريب من 0.1 (قيمة الدرفلة الباردة)`)}else if(v.mu<0.3){c='warm';why.push(`μ = ${nf(v.mu)} قريب من 0.2 (الدافئة)`)}else{c='hot';why.push(`μ = ${nf(v.mu)} قريب من 0.4 أو أكثر (الساخنة)`)}}
-   if(v.n!=null){if(v.n>0){why.push(`المادة تتصلد بالتشكيل (n = ${nf(v.n)} &gt; 0)، وهذا يصير تحت درجة إعادة التبلور`);if(!c)c='cold'}else{why.push('n = 0 يعني ما في تصلد (perfectly plastic) وهذا سلوك المعدن فوق درجة إعادة التبلور');if(!c)c='hot'}}
+   if(v.n!=null){if(v.n>0){why.push(`المادة تتصلد بالتشكيل (n = ${nf(v.n)} &gt; 0)، ويحدث ذلك تحت درجة إعادة التبلور`);if(!c)c='cold'}else{why.push('n = 0 أي لا يوجد تصلد (perfectly plastic)، وهذا سلوك المعدن فوق درجة إعادة التبلور');if(!c)c='hot'}}
    const name={cold:'درفلة باردة · Cold rolling',warm:'درفلة دافئة · Warm rolling',hot:'درفلة ساخنة · Hot rolling'}[c];
-   st.push({kind:'note',html:`🔥❄️ <b>تصنيف العملية:</b> ${name}. السبب: ${why.join('، و')}.<br><small>μ ≈ 0.1 ← بارد (cold)<br>μ ≈ 0.2 ← دافئ (warm)<br>μ ≈ 0.4 ← ساخن (hot)، ويوصل 0.7 مع الـ sticking</small>`})}
+   st.push({kind:'note',html:`🔥❄️ <b>تصنيف العملية:</b> ${name}. السبب: ${why.join('، و')}.<br><small>μ ≈ 0.1 ← بارد (cold)<br>μ ≈ 0.2 ← دافئ (warm)<br>μ ≈ 0.4 ← ساخن (hot)، ويصل إلى 0.7 مع sticking</small>`})}
  },
  fx:[['Draft',R`d=t_o-t_f`],['Reduction',R`r=\frac{d}{t_o}`],['Volume constancy',R`t_ow_oL_o=t_fw_fL_f`],['Flow rate',R`t_ow_ov_o=t_fw_fv_f`],['Forward slip',R`s=\frac{v_f-v_r}{v_r}`,1],['True strain',R`\varepsilon=\ln\frac{t_o}{t_f}`],['Avg. flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['Max draft',R`d_{max}=\mu^2R`,1],['Min passes',R`\frac{t_o-t_f}{\mu^2R}\to\text{integer}`],['Roll force',R`F=\bar{Y}_f\,w\,L`],['Contact length',R`L=\sqrt{R(t_o-t_f)}`,1],['Torque / roll',R`T=0.5\,F\,L`],['Power (2 rolls)',R`P=2\pi NFL`,1]]
 };
@@ -396,7 +396,7 @@ P.forging={
  order:['ho','h','D','V','Ao','A','eps','Yf','kf','F'],key:['F','ho','h'],
  inputs:[
   ['الأبعاد',[['Do','D<sub>o</sub>','القطر الابتدائي (أو قطر السلك)','mm'],['ho','h<sub>o</sub>','الارتفاع الابتدائي','mm'],['h','h','الارتفاع (أو قيم: 62, 49, 36)','mm',1],['D','D','القطر النهائي (للرأس أو المنتج)','mm']]],
-  ['المادة والاحتكاك',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['mu','μ','معامل الاحتكاك','']]]
+  ['المادة والاحتكاك',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فارغ = 0)',''],['mu','μ','معامل الاحتكاك','']]]
  ],
  extra:'<label class="hint" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-k="yield" style="width:20px;height:20px"> احسب القوة عند بداية الخضوع (ε = 0.002)</label>',
  sweep:{k:'h',main:'last',cols:['h','eps','Yf','A','D','kf','F'],chart:['h','F','Load–stroke: F vs h']},
@@ -411,7 +411,7 @@ P.forging={
   {o:'A',n:['D'],t:'المساحة',g:R`A=\frac{\pi}{4}D^2`,s:v=>R`A=\frac{\pi}{4}(${tn(v.D)})^2`,f:v=>PI/4*v.D*v.D},
   {o:'D',n:['A'],t:'القطر عند الارتفاع h',g:R`D=\sqrt{\frac{4A}{\pi}}`,s:v=>R`D=\sqrt{\frac{4\times${tn(v.A)}}{\pi}}`,f:v=>sqrt(4*v.A/PI)},
   {o:'eps',n:['ho','h'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{h_o}{h}`,s:v=>R`\varepsilon=\ln\frac{${tn(v.ho)}}{${tn(v.h)}}`,f:v=>ln(v.ho/v.h)},
-  {o:'Yf',n:['K','n','eps'],t:'إجهاد السريان عند هذا الانفعال',te:'Flow stress',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n),nt:'في الحدادة نستخدم Yf اللحظي (وليس المتوسط) لأن القوة القصوى تصير في نهاية الشوط.'},
+  {o:'Yf',n:['K','n','eps'],t:'إجهاد السريان عند هذا الانفعال',te:'Flow stress',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n),nt:'في الحدادة نستخدم Yf اللحظي (وليس المتوسط) لأن القوة القصوى تحدث في نهاية الشوط.'},
   {o:'kf',n:['mu','D','h'],t:'معامل الشكل (الاحتكاك والتبرميل)',te:'Shape factor',g:R`k_f=1+\frac{0.4\,\mu\,D}{h}`,s:v=>R`k_f=1+\frac{0.4(${tn(v.mu)})(${tn(v.D)})}{${tn(v.h)}}`,f:v=>1+0.4*v.mu*v.D/v.h},
   {o:'F',n:['kf','Yf','A'],t:'قوة الحدادة',te:'Forging force',g:R`F=k_f\,Y_f\,A`,s:v=>R`F=${tn(v.kf)}\times${tn(v.Yf)}\times${tn(v.A)}`,f:v=>v.kf*v.Yf*v.A},
   {o:'F',n:['Yf','A'],c:v=>v.mu==null,t:'قوة الحدادة (مثالية بدون احتكاك)',g:R`F=Y_f\,A`,s:v=>R`F=${tn(v.Yf)}\times${tn(v.A)}`,f:v=>v.Yf*v.A}
@@ -433,12 +433,12 @@ P.extrusion={
  order:['Ao','Af','Df','rx','eps','ex','Yf','L','p','pi','F','P','Lo','Lp'],key:['rx','p','F','P','Lp','Lo'],
  modes:{type:[['direct','مباشر Direct'],['indirect','غير مباشر Indirect']],shape:[['solid','مقطع مصمت'],['tube','أنبوب Tube']]},
  inputs:[
-  ['البليت والمنتج',[['Do','D<sub>o</sub>','قطر البليت','mm'],['Lo','L<sub>o</sub>','طول البليت','mm'],['Df','D<sub>f</sub>','قطر المنتج','mm','','shape:solid'],['De','D<sub>e</sub>','القطر الخارجي للأنبوب','mm','','shape:tube'],['Di','D<sub>i</sub>','القطر الداخلي للأنبوب','mm','','shape:tube'],['rx','r<sub>x</sub>','نسبة البثق (لو معطاة)',''],['L','L','الطول المتبقي (أو قيم: 75, 50, 25, 0)','mm',1],['Lp','L<sub>p</sub>','طول المنتج','mm'],['Vb','V<sub>butt</sub>','حجم البقية','mm³']]],
-  ['المادة وجونسون',[['K','K','معامل المقاومة','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['a','a','ثابت جونسون (عادة 0.8)',''],['b','b','ثابت جونسون (1.2 – 1.5)','']]],
+  ['البليت والمنتج',[['Do','D<sub>o</sub>','قطر البليت','mm'],['Lo','L<sub>o</sub>','طول البليت','mm'],['Df','D<sub>f</sub>','قطر المنتج','mm','','shape:solid'],['De','D<sub>e</sub>','القطر الخارجي للأنبوب','mm','','shape:tube'],['Di','D<sub>i</sub>','القطر الداخلي للأنبوب','mm','','shape:tube'],['rx','r<sub>x</sub>','نسبة البثق (إن كانت معطاة)',''],['L','L','الطول المتبقي (أو قيم: 75, 50, 25, 0)','mm',1],['Lp','L<sub>p</sub>','طول المنتج','mm'],['Vb','V<sub>butt</sub>','حجم البقية','mm³']]],
+  ['المادة وجونسون',[['K','K','معامل المقاومة','MPa'],['n','n','أس التصلد (فارغ = 0)',''],['a','a','ثابت جونسون (عادة 0.8)',''],['b','b','ثابت جونسون (1.2 – 1.5)','']]],
   ['القدرة',[['v','v','سرعة الكبّاس','vel']]]
  ],
  sweep:{k:'L',main:'first',cols:['L','p','F'],chart:['L','p','Ram pressure p vs remaining billet length L']},
- pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى فنعتبره 0، يعني <span class="en">Ȳf = K</span>.'})}},
+ pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى فنعتبره 0، أي <span class="en">Ȳf = K</span>.'})}},
  rels:[
   {o:'Ao',n:['Do'],t:'مساحة مقطع البليت',g:R`A_o=\frac{\pi}{4}D_o^2`,s:v=>R`A_o=\frac{\pi}{4}(${tn(v.Do)})^2`,f:v=>PI/4*v.Do*v.Do},
   {o:'Af',n:['Df'],c:v=>v.shape!=='tube',t:'مساحة مقطع المنتج',g:R`A_f=\frac{\pi}{4}D_f^2`,s:v=>R`A_f=\frac{\pi}{4}(${tn(v.Df)})^2`,f:v=>PI/4*v.Df*v.Df},
@@ -452,8 +452,8 @@ P.extrusion={
   {o:'Lo',n:['Lp','Af','Ao'],t:'طول البليت اللازم (ثبات الحجم)',g:R`A_oL_o=A_fL_p+V_{butt}`,s:v=>R`L_o=\frac{${tn(v.Af)}\times${tn(v.Lp)}${v.Vb?'+'+tn(v.Vb):''}}{${tn(v.Ao)}}`,f:v=>(v.Af*v.Lp+(v.Vb||0))/v.Ao},
   {o:'L',n:['Lo'],c:v=>v.type!=='indirect',t:'بداية الشوط: الطول المتبقي = طول البليت كامل',g:R`L=L_o`,s:v=>'',f:v=>v.Lo},
   {o:'pi',n:['Yf','ex'],t:v=>'',tt:1,g:R`p=\bar{Y}_f\,\varepsilon_x`,s:v=>R`p=${tn(v.Yf)}\times${tn(v.ex)}`,f:v=>v.Yf*v.ex},
-  {o:'p',n:['Yf','ex','L','Do'],c:v=>v.type!=='indirect',t:'ضغط الكبّاس في البثق المباشر',te:'Direct extrusion',g:R`p=\bar{Y}_f\left(\varepsilon_x+\frac{2L}{D_o}\right)`,s:v=>R`p=${tn(v.Yf)}\left(${tn(v.ex)}+\frac{2(${tn(v.L)})}{${tn(v.Do)}}\right)`,f:v=>v.Yf*(v.ex+2*v.L/v.Do),nt:'الحد 2L/Do هو أثر الاحتكاك بين البليت وجدار الحاوية، ويقل كل ما قصر الطول المتبقي.'},
-  {o:'p',n:['Yf','ex'],c:v=>v.type==='indirect',t:'ضغط الكبّاس في البثق غير المباشر',te:'Indirect extrusion',g:R`p=\bar{Y}_f\,\varepsilon_x`,s:v=>R`p=${tn(v.Yf)}\times${tn(v.ex)}`,f:v=>v.Yf*v.ex,nt:'ما في احتكاك مع جدار الحاوية لأن البليت ما يتحرك، فالضغط ثابت طول الشوط.'},
+  {o:'p',n:['Yf','ex','L','Do'],c:v=>v.type!=='indirect',t:'ضغط الكبّاس في البثق المباشر',te:'Direct extrusion',g:R`p=\bar{Y}_f\left(\varepsilon_x+\frac{2L}{D_o}\right)`,s:v=>R`p=${tn(v.Yf)}\left(${tn(v.ex)}+\frac{2(${tn(v.L)})}{${tn(v.Do)}}\right)`,f:v=>v.Yf*(v.ex+2*v.L/v.Do),nt:'الحد 2L/Do هو أثر الاحتكاك بين البليت وجدار الحاوية، ويقل كلما قصر الطول المتبقي.'},
+  {o:'p',n:['Yf','ex'],c:v=>v.type==='indirect',t:'ضغط الكبّاس في البثق غير المباشر',te:'Indirect extrusion',g:R`p=\bar{Y}_f\,\varepsilon_x`,s:v=>R`p=${tn(v.Yf)}\times${tn(v.ex)}`,f:v=>v.Yf*v.ex,nt:'لا يوجد احتكاك مع جدار الحاوية لأن البليت لا يتحرك، فالضغط ثابت طوال الشوط.'},
   {o:'F',n:['p','Ao'],t:'قوة الكبّاس',te:'Ram force',g:R`F=p\,A_o`,s:v=>R`F=${tn(v.p)}\times${tn(v.Ao)}`,f:v=>v.p*v.Ao},
   {o:'P',n:['F','v'],t:'القدرة',te:'Power',g:R`P=F\,v`,s:v=>R`P=${tn(v.F)}\times${tn(v.v)}`,f:v=>v.F*v.v},
   {o:'Lp',n:['Ao','Lo','Af'],t:'طول المنتج المبثوق (ثبات الحجم)',g:R`A_oL_o-V_{butt}=A_fL_p`,s:v=>R`L_p=\frac{${tn(v.Ao)}\times${tn(v.Lo)}${v.Vb?'-'+tn(v.Vb):''}}{${tn(v.Af)}}`,f:v=>(v.Ao*v.Lo-(v.Vb||0))/v.Af}
@@ -478,7 +478,7 @@ P.drawing={
  inputs:[
   ['الأقطار',[['Do','D<sub>o</sub>','القطر الابتدائي','mm'],['Df','D<sub>f</sub>','القطر النهائي','mm'],['d','d','السحبة Draft','mm'],['r','r','نسبة تخفيض المساحة','%']]],
   ['القالب والاحتكاك',[['al','α','زاوية القالب (أو قيم: 10, 20)','°',1],['mu','μ','معامل الاحتكاك','']]],
-  ['المادة والسرعة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فاضي = 0)',''],['v','v','سرعة الخروج','vel']]]
+  ['المادة والسرعة',[['K','K','معامل المقاومة (أو Y)','MPa'],['n','n','أس التصلد (فارغ = 0)',''],['v','v','سرعة الخروج','vel']]]
  ],
  sweep:{k:'al',main:'first',cols:['al','Lc','phi','c1','sd','F']},
  pre(v,st){if(v.K!=null&&v.n==null){v.n=0;st.push({kind:'note',html:'💡 <b>n</b> غير معطى، فالمادة <b>perfectly plastic</b>: <span class="en">Ȳf = Y</span>.'})}if(v.r!=null)v.r=v.r/100},
@@ -502,8 +502,8 @@ P.drawing={
   {o:'Ye',n:['K','n','eps'],t:'إجهاد سريان السلك الخارج (للتحقق)',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.n===0?v.K:v.K*Math.pow(v.eps,v.n)}
  ],
  post(v,st){
-  if(v.sd!=null&&v.Ye!=null){if(v.sd<v.Ye)st.push({kind:'ok',html:`✅ <b>السحب ممكن:</b> إجهاد السحب <span class="en">σd = ${nf(v.sd)} MPa</span> أقل من إجهاد سريان السلك الخارج <span class="en">${nf(v.Ye)} MPa</span>، فالسلك ما بيتمدد أو ينقطع.`});
-   else st.push({kind:'warn',html:`⚠️ <b>السحب ما ينفع بخطوة وحدة:</b> <span class="en">σd = ${nf(v.sd)} MPa ≥ ${nf(v.Ye)} MPa</span>، فالسلك بيتمدد وينقطع بدل ما يمر من القالب. قلل التخفيض لكل خطوة.`})}
+  if(v.sd!=null&&v.Ye!=null){if(v.sd<v.Ye)st.push({kind:'ok',html:`✅ <b>السحب ممكن:</b> إجهاد السحب <span class="en">σd = ${nf(v.sd)} MPa</span> أقل من إجهاد سريان السلك الخارج <span class="en">${nf(v.Ye)} MPa</span>، فلن يتمدد السلك أو ينقطع.`});
+   else st.push({kind:'warn',html:`⚠️ <b>السحب غير ممكن بخطوة واحدة:</b> <span class="en">σd = ${nf(v.sd)} MPa ≥ ${nf(v.Ye)} MPa</span>، فسيتمدد السلك وينقطع بدلاً من أن يمر عبر القالب. قلّل التخفيض في كل خطوة.`})}
   if(v.r!=null&&v.r>0.63)st.push({kind:'warn',html:`⚠️ التخفيض <span class="en">${nf(v.r*100,3)}%</span> أكبر من الحد النظري <span class="en">r<sub>max</sub> = 1 − 1/e = 63%</span>.`})},
  fx:[['Area reduction',R`r=\frac{A_o-A_f}{A_o}`],['Draft',R`d=D_o-D_f`],['True strain',R`\varepsilon=\ln\frac{A_o}{A_f}`],['Avg. flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['Ideal draw stress',R`\sigma=\bar{Y}_f\varepsilon`],['Schey',R`\sigma_d=\bar{Y}_f\varepsilon\left(1+\frac{\mu}{\tan\alpha}\right)\phi`,1],['Inhomogeneity',R`\phi=0.88+0.12\frac{\bar{D}}{L_c}`,1],['Contact length',R`L_c=\frac{D_o-D_f}{2\sin\alpha}`,1],['Force / Power',R`F=\sigma_dA_f\ ,\ P=Fv`],['Max reduction',R`r_{max}=1-\frac{1}{e}=0.63`]]
 };
@@ -531,11 +531,11 @@ P.tol={
  order:['Hmax','Hmin','Smax','Smin','Th','Ts','Cmax','Cmin','fit'],key:['Cmax','Cmin','fit'],
  inputs:[
   ['الثقب Hole',[['Hb','basic','المقاس الأساسي للثقب','mm'],['Hu','upper','الانحراف العلوي (مثل ‎+0.013)','mm'],['Hl','lower','الانحراف السفلي (مثل ‎-0.02)','mm'],['Hmax','H<sub>max</sub>','أو أكبر مقاس مباشرة','mm'],['Hmin','H<sub>min</sub>','أو أصغر مقاس مباشرة','mm']]],
-  ['العمود Shaft',[['Sb','basic','المقاس الأساسي للعمود (فاضي = نفس الثقب)','mm'],['Su','upper','الانحراف العلوي','mm'],['Sl','lower','الانحراف السفلي','mm'],['Smax','S<sub>max</sub>','أو أكبر مقاس مباشرة','mm'],['Smin','S<sub>min</sub>','أو أصغر مقاس مباشرة','mm']]]],
+  ['العمود Shaft',[['Sb','basic','المقاس الأساسي للعمود (فارغ = نفس الثقب)','mm'],['Su','upper','الانحراف العلوي','mm'],['Sl','lower','الانحراف السفلي','mm'],['Smax','S<sub>max</sub>','أو أكبر مقاس مباشرة','mm'],['Smin','S<sub>min</sub>','أو أصغر مقاس مباشرة','mm']]]],
  rels:[
   {o:'Hmax',n:['Hb','Hu'],t:'أكبر مقاس للثقب',te:'Max hole size',g:R`H_{max}=\text{basic}+\text{upper deviation}`,s:v=>R`H_{max}=${tn(v.Hb)}+(${tn(v.Hu)})`,f:v=>v.Hb+v.Hu},
   {o:'Hmin',n:['Hb','Hl'],t:'أصغر مقاس للثقب',te:'Min hole size',g:R`H_{min}=\text{basic}+\text{lower deviation}`,s:v=>R`H_{min}=${tn(v.Hb)}+(${tn(v.Hl)})`,f:v=>v.Hb+v.Hl},
-  {o:'Sb',n:['Hb'],c:v=>v.Su!=null||v.Sl!=null,t:'المقاس الأساسي للعمود',g:R`S_{basic}=H_{basic}`,s:v=>'',f:v=>v.Hb,nt:'ما انكتب مقاس أساسي للعمود، فنعتبره نفس مقاس الثقب.'},
+  {o:'Sb',n:['Hb'],c:v=>v.Su!=null||v.Sl!=null,t:'المقاس الأساسي للعمود',g:R`S_{basic}=H_{basic}`,s:v=>'',f:v=>v.Hb,nt:'لم يُكتب مقاس أساسي للعمود، فنعتبره مساوياً لمقاس الثقب.'},
   {o:'Smax',n:['Sb','Su'],t:'أكبر مقاس للعمود',te:'Max shaft size',g:R`S_{max}=\text{basic}+\text{upper deviation}`,s:v=>R`S_{max}=${tn(v.Sb)}+(${tn(v.Su)})`,f:v=>v.Sb+v.Su},
   {o:'Smin',n:['Sb','Sl'],t:'أصغر مقاس للعمود',te:'Min shaft size',g:R`S_{min}=\text{basic}+\text{lower deviation}`,s:v=>R`S_{min}=${tn(v.Sb)}+(${tn(v.Sl)})`,f:v=>v.Sb+v.Sl},
   {o:'Th',n:['Hmax','Hmin'],t:'تفاوت الثقب',te:'Hole tolerance',g:R`T=H_{max}-H_{min}`,s:v=>R`T=${tn(v.Hmax)}-${tn(v.Hmin)}`,f:v=>v.Hmax-v.Hmin},
@@ -543,9 +543,9 @@ P.tol={
   {o:'Cmax',n:['Hmax','Smin'],t:'أكبر خلوص',te:'Maximum clearance',g:R`C_{max}=H_{max}-S_{min}`,s:v=>R`C_{max}=${tn(v.Hmax)}-${tn(v.Smin)}`,f:v=>v.Hmax-v.Smin},
   {o:'Cmin',n:['Hmin','Smax'],t:'أصغر خلوص',te:'Minimum clearance',g:R`C_{min}=H_{min}-S_{max}`,s:v=>R`C_{min}=${tn(v.Hmin)}-${tn(v.Smax)}`,f:v=>v.Hmin-v.Smax}],
  post(v,st){if(v.Cmax==null||v.Cmin==null)return;const e=1e-9;
-  if(v.Cmin>=-e){v.fit=1;st.push({kind:'ok',html:`✅ <b>${FITN[1]}</b><br>الخلوصين موجبين أو صفر، يعني العمود دايماً أصغر من الثقب.`})}
-  else if(v.Cmax<=e){v.fit=3;st.push({kind:'ok',html:`✅ <b>${FITN[3]}</b><br>الخلوصين سالبين، يعني العمود دايماً أكبر من الثقب. أكبر تداخل = <span class="en">${nf(-v.Cmin)} mm</span> وأصغر تداخل = <span class="en">${nf(-v.Cmax)} mm</span>.`})}
-  else{v.fit=2;st.push({kind:'ok',html:`✅ <b>${FITN[2]}</b><br>أكبر خلوص موجب وأصغر خلوص سالب، يعني ممكن يطلع خلوص صغير أو تداخل صغير حسب القطعة.`})}},
+  if(v.Cmin>=-e){v.fit=1;st.push({kind:'ok',html:`✅ <b>${FITN[1]}</b><br>الخلوصان موجبان أو صفر، أي أن العمود دائماً أصغر من الثقب.`})}
+  else if(v.Cmax<=e){v.fit=3;st.push({kind:'ok',html:`✅ <b>${FITN[3]}</b><br>الخلوصان سالبان، أي أن العمود دائماً أكبر من الثقب. أكبر تداخل = <span class="en">${nf(-v.Cmin)} mm</span> وأصغر تداخل = <span class="en">${nf(-v.Cmax)} mm</span>.`})}
+  else{v.fit=2;st.push({kind:'ok',html:`✅ <b>${FITN[2]}</b><br>أكبر خلوص موجب وأصغر خلوص سالب، أي قد ينتج خلوص صغير أو تداخل صغير حسب القطعة.`})}},
  fx:[['Max clearance',R`C_{max}=H_{max}-S_{min}`],['Min clearance',R`C_{min}=H_{min}-S_{max}`],['Tolerance',R`T=\text{max limit}-\text{min limit}`],['Clearance fit',R`C_{min}\ge0`],['Interference fit',R`C_{max}\le0`],['Transition fit',R`C_{max}>0>C_{min}`]]
 };
 
@@ -553,14 +553,14 @@ P.tol={
 P.rough={
  vars:{n:{s:'n',h:'n',a:'عدد القراءات'},Ra:{s:'R_a',h:'Ra',a:'متوسط الخشونة',u:'µm'},Rq:{s:'R_q',h:'Rq',a:'الخشونة RMS',u:'µm'},Rt:{s:'R_t',h:'Rt',a:'أقصى ارتفاع (قمة لقاع)',u:'µm'},Lm:{s:'L_m',h:'Lm',a:'طول القياس',u:'mm'}},
  order:['n','Ra','Rq','Rt','Lm'],key:['Ra','Rq','Rt'],
- inputs:[['الانحرافات عن الخط المتوسط',[['y','y<sub>i</sub>','الانحرافات y (موجب فوق الخط، سالب تحته)','µm',2,'','مثال: 2, -1.5, 3, -2.5'],['lc','cutoff','طول القطع Cutoff (فاضي = 0.8)','mm']]]],
+ inputs:[['الانحرافات عن الخط المتوسط',[['y','y<sub>i</sub>','الانحرافات y (موجب فوق الخط، سالب تحته)','µm',2,'','مثال: 2, -1.5, 3, -2.5'],['lc','cutoff','طول القطع Cutoff (فارغ = 0.8)','mm']]]],
  custom(g){const v={...g},st=[];if(!g.y||!g.y.length)return{v,steps:st};const y=g.y,n=y.length;v.n=n;
   const sa=sum(y.map(Math.abs)),sq=sum(y.map(x=>x*x));v.Ra=sa/n;v.Rq=sqrt(sq/n);v.Rt=Math.max(...y)-Math.min(...y);
   st.push(RS('متوسط الخشونة الحسابي','Arithmetic average',R`R_a=\frac{1}{n}\sum_{i=1}^{n}|y_i|`,R`R_a=\frac{${y.map(x=>tn(Math.abs(x))).join('+')}}{${n}}=\frac{${tn(sa)}}{${n}}`,R`R_a=${tn(v.Ra)}\ \mathrm{\mu m}`,{gv:1}));
-  st.push(RS('الخشونة RMS','Root-mean-square',R`R_q=\sqrt{\frac{1}{n}\sum_{i=1}^{n}y_i^2}`,R`R_q=\sqrt{\frac{${tn(sq)}}{${n}}}`,R`R_q=${tn(v.Rq)}\ \mathrm{\mu m}`,{gv:1,nt:'Rq دايماً أكبر من أو تساوي Ra لأنه يتأثر أكثر بالقمم والقيعان الكبيرة.'}));
+  st.push(RS('الخشونة RMS','Root-mean-square',R`R_q=\sqrt{\frac{1}{n}\sum_{i=1}^{n}y_i^2}`,R`R_q=\sqrt{\frac{${tn(sq)}}{${n}}}`,R`R_q=${tn(v.Rq)}\ \mathrm{\mu m}`,{gv:1,nt:'Rq دائماً أكبر من Ra أو يساويه لأنه يتأثر أكثر بالقمم والقيعان الكبيرة.'}));
   st.push(RS('أقصى ارتفاع للخشونة (من أعمق قاع لأعلى قمة)','Maximum roughness height',R`R_t=y_{max}-y_{min}`,R`R_t=${tn(Math.max(...y))}-(${tn(Math.min(...y))})`,R`R_t=${tn(v.Rt)}\ \mathrm{\mu m}`));
-  const lc=g.lc||0.8;v.Lm=5*lc;st.push(RS('طول القياس','Measuring length',R`L_m\approx5\times\text{cutoff}`,R`L_m=5\times${tn(lc)}`,R`L_m=${tn(v.Lm)}\ \mathrm{mm}`,{nt:g.lc?'':'ما انكتب cutoff، فنستخدم القيمة الافتراضية 0.8 mm.'}));
-  const m=mean(y);if(Math.abs(m)>0.05*v.Ra)st.push({kind:'note',html:`💡 متوسط القراءات = <span class="en">${nf(m)}</span> ليس صفراً، يعني القراءات ليست مقاسة من الخط المتوسط بالضبط.`});
+  const lc=g.lc||0.8;v.Lm=5*lc;st.push(RS('طول القياس','Measuring length',R`L_m\approx5\times\text{cutoff}`,R`L_m=5\times${tn(lc)}`,R`L_m=${tn(v.Lm)}\ \mathrm{mm}`,{nt:g.lc?'':'لم يُكتب cutoff، فنستخدم القيمة الافتراضية 0.8 mm.'}));
+  const m=mean(y);if(Math.abs(m)>0.05*v.Ra)st.push({kind:'note',html:`💡 متوسط القراءات = <span class="en">${nf(m)}</span> ليس صفراً، أي أن القراءات ليست مقاسة من الخط المتوسط بالضبط.`});
   return{v,steps:st}},
  fx:[['Ra',R`R_a=\sum_{i=1}^{n}\frac{|y_i|}{n}`,1],['Rq',R`R_q=\sqrt{\frac{1}{n}\sum_{i=1}^{n}y_i^2}`,1],['Rt',R`R_t=y_{max}-y_{min}`],['Measuring length',R`L_m\approx5\times\text{cutoff}\ (0.8\ \mathrm{mm})`]]
 };
@@ -576,7 +576,7 @@ P.xr={
  custom(g){const v={...g},st=[];const n=g.n;
   if(g.xs&&g.xs.length){v.m=g.xs.length;v.xbb=mean(g.xs);st.push(RS('المتوسط الكلي (المتوسط الأوسط لمخطط x̄)','Grand mean',R`\bar{\bar{x}}=\frac{1}{m}\sum\bar{x}_i`,R`\bar{\bar{x}}=\frac{${listTex(g.xs)}}{${v.m}}`,R`\bar{\bar{x}}=${tn(v.xbb,6)}`))}
   if(g.Rs&&g.Rs.length){v.Rb=mean(g.Rs);st.push(RS('متوسط المدى (الخط الأوسط لمخطط R)','Mean range',R`\bar{R}=\frac{1}{m}\sum R_i`,R`\bar{R}=\frac{${listTex(g.Rs)}}{${g.Rs.length}}`,R`\bar{R}=${tn(v.Rb,5)}`))}
-  if(!n||!SPCT[n]){if(v.xbb!=null||v.Rb!=null)st.push({kind:'warn',html:'⚠️ اكتب حجم العينة n (من 2 إلى 10) عشان نجيب الثوابت من الجدول.'});return{v,steps:st}}
+  if(!n||!SPCT[n]){if(v.xbb!=null||v.Rb!=null)st.push({kind:'warn',html:'⚠️ اكتب حجم العينة n (من 2 إلى 10) لنأخذ الثوابت من الجدول.'});return{v,steps:st}}
   [v.A2,v.D3,v.D4]=SPCT[n];const d2=SPCT[n][3];
   st.push({kind:'note',html:`📋 من جدول الثوابت (Table 2) عند <span class="en">n = ${n}</span>: <span class="en">A<sub>2</sub> = ${v.A2}، D<sub>3</sub> = ${v.D3}، D<sub>4</sub> = ${v.D4}</span>`});
   if(v.xbb!=null&&v.Rb!=null){v.LCLx=v.xbb-v.A2*v.Rb;v.UCLx=v.xbb+v.A2*v.Rb;
@@ -586,7 +586,7 @@ P.xr={
    v.sig=v.Rb/d2;st.push(RS('تقدير الانحراف المعياري للعملية','Process σ estimate',R`\hat{\sigma}=\frac{\bar{R}}{d_2}`,R`\hat{\sigma}=\frac{${tn(v.Rb,5)}}{${d2}}`,R`\hat{\sigma}=${tn(v.sig)}`,{nt:`d<sub>2</sub> = ${d2} لـ n = ${n}. (ونفس النتيجة من 3σ/√n = A<sub>2</sub>R̄).`}))}
   if(g.xs&&v.UCLx!=null){const o=outPts(g.xs,v.LCLx,v.UCLx),o2=g.Rs?outPts(g.Rs,v.LCLr,v.UCLr):[];
    if(!o.length&&!o2.length)st.push({kind:'ok',html:'✅ كل النقاط داخل حدود المخططين، فالعملية <b>تحت السيطرة الإحصائية</b> (in statistical control).'});
-   else st.push({kind:'warn',html:`⚠️ نقاط برا الحدود: ${o.length?`مخطط x̄: العينات ${o.join('، ')}`:''} ${o2.length?`مخطط R: العينات ${o2.join('، ')}`:''}. العملية <b>خارج السيطرة</b>.`})}
+   else st.push({kind:'warn',html:`⚠️ نقاط خارج الحدود: ${o.length?`مخطط x̄: العينات ${o.join('، ')}`:''} ${o2.length?`مخطط R: العينات ${o2.join('، ')}`:''}. العملية <b>خارج السيطرة</b>.`})}
   return{v,steps:st}},
  fx:[['x̄ chart',R`LCL=\bar{\bar{x}}-A_2\bar{R},\ UCL=\bar{\bar{x}}+A_2\bar{R}`,1],['R chart',R`LCL=D_3\bar{R},\ UCL=D_4\bar{R}`,1],['Grand mean',R`\bar{\bar{x}}=\frac{1}{m}\sum\bar{x}_i`],['σ estimate',R`\hat{\sigma}=\frac{\bar{R}}{d_2}`]]
 };
@@ -601,8 +601,8 @@ P.pch={
   else if(g.db!=null&&n){v.pb=g.db/n;st.push(RS('متوسط نسبة المعيب','Mean fraction defective',R`\bar{p}=\frac{\bar{d}}{n}`,R`\bar{p}=\frac{${tn(g.db)}}{${n}}`,R`\bar{p}=${tn(v.pb)}`,{gv:1}))}
   if(v.pb==null||!n)return{v,steps:st};
   v.sg=sqrt(v.pb*(1-v.pb)/n);const lo=v.pb-3*v.sg;v.LCL=Math.max(0,lo);v.UCL=v.pb+3*v.sg;
-  st.push(RS('حدود مخطط p (توزيع ثنائي Binomial)','p chart limits',R`LCL,UCL=\bar{p}\mp3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`,R`${tn(v.pb)}\mp3\sqrt{\frac{${tn(v.pb)}(1-${tn(v.pb)})}{${n}}}=${tn(v.pb)}\mp${tn(3*v.sg)}`,R`CL=${tn(v.pb)},\ LCL=${tn(v.LCL)},\ UCL=${tn(v.UCL)}`,{gv:1,nt:lo<0?`LCL طلع سالب (${nf(lo)})، ونسبة المعيب ما تكون أقل من صفر، فنخليه 0.`:''}));
-  if(pi){const o=outPts(pi,v.LCL,v.UCL);st.push(o.length?{kind:'warn',html:`⚠️ العينات ${o.join('، ')} برا الحدود، فالعملية خارج السيطرة.`}:{kind:'ok',html:'✅ كل العينات داخل الحدود، فالعملية تحت السيطرة.'});v.pi=pi}
+  st.push(RS('حدود مخطط p (توزيع ثنائي Binomial)','p chart limits',R`LCL,UCL=\bar{p}\mp3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`,R`${tn(v.pb)}\mp3\sqrt{\frac{${tn(v.pb)}(1-${tn(v.pb)})}{${n}}}=${tn(v.pb)}\mp${tn(3*v.sg)}`,R`CL=${tn(v.pb)},\ LCL=${tn(v.LCL)},\ UCL=${tn(v.UCL)}`,{gv:1,nt:lo<0?`LCL نتج سالباً (${nf(lo)})، ونسبة المعيب لا تقل عن الصفر، فنجعله 0.`:''}));
+  if(pi){const o=outPts(pi,v.LCL,v.UCL);st.push(o.length?{kind:'warn',html:`⚠️ العينات ${o.join('، ')} خارج الحدود، فالعملية خارج السيطرة.`}:{kind:'ok',html:'✅ كل العينات داخل الحدود، فالعملية تحت السيطرة.'});v.pi=pi}
   return{v,steps:st}},
  fx:[['Center',R`\bar{p}=\frac{1}{m}\sum p_i`,1],['Limits',R`\bar{p}\mp3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`,1],['Negative LCL',R`LCL<0\Rightarrow LCL=0`]]
 };
@@ -612,8 +612,8 @@ P.cch={
  inputs:[['العيوب',[['c','c<sub>i</sub>','عدد العيوب في كل عينة','',2],['cb','c̄','أو متوسط عدد العيوب','']]]],
  custom(g){const v={...g},st=[];if(g.c&&g.c.length){v.cb=mean(g.c);st.push(RS('متوسط عدد العيوب','Mean defects',R`\bar{c}=\frac{1}{m}\sum c_i`,R`\bar{c}=\frac{${listTex(g.c)}}{${g.c.length}}`,R`\bar{c}=${tn(v.cb)}`,{gv:1}))}
   if(v.cb==null)return{v,steps:st};const lo=v.cb-3*sqrt(v.cb);v.LCL=Math.max(0,lo);v.UCL=v.cb+3*sqrt(v.cb);
-  st.push(RS('حدود مخطط c (توزيع بواسون Poisson)','c chart limits',R`LCL,UCL=\bar{c}\mp3\sqrt{\bar{c}}`,R`${tn(v.cb)}\mp3\sqrt{${tn(v.cb)}}=${tn(v.cb)}\mp${tn(3*sqrt(v.cb))}`,R`CL=${tn(v.cb)},\ LCL=${tn(v.LCL)},\ UCL=${tn(v.UCL)}`,{gv:1,nt:lo<0?'LCL سالب فنخليه 0.':''}));
-  if(g.c){const o=outPts(g.c,v.LCL,v.UCL);st.push(o.length?{kind:'warn',html:`⚠️ العينات ${o.join('، ')} برا الحدود.`}:{kind:'ok',html:'✅ كل العينات داخل الحدود.'})}
+  st.push(RS('حدود مخطط c (توزيع بواسون Poisson)','c chart limits',R`LCL,UCL=\bar{c}\mp3\sqrt{\bar{c}}`,R`${tn(v.cb)}\mp3\sqrt{${tn(v.cb)}}=${tn(v.cb)}\mp${tn(3*sqrt(v.cb))}`,R`CL=${tn(v.cb)},\ LCL=${tn(v.LCL)},\ UCL=${tn(v.UCL)}`,{gv:1,nt:lo<0?'LCL سالب فنجعله 0.':''}));
+  if(g.c){const o=outPts(g.c,v.LCL,v.UCL);st.push(o.length?{kind:'warn',html:`⚠️ العينات ${o.join('، ')} خارج الحدود.`}:{kind:'ok',html:'✅ كل العينات داخل الحدود.'})}
   return{v,steps:st}},
  fx:[['Center',R`\bar{c}=\frac{1}{m}\sum c_i`,1],['Limits',R`\bar{c}\mp3\sqrt{\bar{c}}`,1]]
 };
@@ -624,12 +624,12 @@ P.pci={
  inputs:[['العملية',[['mu','μ','متوسط العملية',''],['sig','σ','الانحراف المعياري','']]],['حدود التصميم (للـ PCI)',[['tol','±tol','تفاوت ثنائي ±',''],['USL','UCL','أو الحد الأعلى',''],['LSL','LCL','أو الحد الأدنى','']]]],
  rels:[
   {o:'lo',n:['mu','sig'],t:'قدرة العملية (الحد الأدنى)',te:'Process capability',g:R`PC=\mu\pm3\sigma`,s:v=>R`PC=${tn(v.mu,6)}-3(${tn(v.sig)})`,f:v=>v.mu-3*v.sig,gv:1},
-  {o:'hi',n:['mu','sig'],t:'قدرة العملية (الحد الأعلى)',te:'Process capability',g:R`PC=\mu\pm3\sigma`,s:v=>R`PC=${tn(v.mu,6)}+3(${tn(v.sig)})`,f:v=>v.mu+3*v.sig,gv:1,nt:'يعني 99.73% من القطع بتطلع بين هذين الحدين.'},
+  {o:'hi',n:['mu','sig'],t:'قدرة العملية (الحد الأعلى)',te:'Process capability',g:R`PC=\mu\pm3\sigma`,s:v=>R`PC=${tn(v.mu,6)}+3(${tn(v.sig)})`,f:v=>v.mu+3*v.sig,gv:1,nt:'أي أن 99.73% من القطع ستقع بين هذين الحدين.'},
   {o:'USL',n:['mu','tol'],t:'حد التصميم الأعلى',g:R`UCL=\mu+tol`,s:v=>R`UCL=${tn(v.mu,6)}+${tn(v.tol)}`,f:v=>v.mu+v.tol},
   {o:'LSL',n:['mu','tol'],t:'حد التصميم الأدنى',g:R`LCL=\mu-tol`,s:v=>R`LCL=${tn(v.mu,6)}-${tn(v.tol)}`,f:v=>v.mu-v.tol},
   {o:'PCI',n:['USL','LSL','sig'],t:'مؤشر قدرة العملية',te:'Process capability index',g:R`PCI=\frac{UCL-LCL}{6\sigma}`,s:v=>R`PCI=\frac{${tn(v.USL,6)}-${tn(v.LSL,6)}}{6(${tn(v.sig)})}`,f:v=>(v.USL-v.LSL)/(6*v.sig),gv:1},
   {o:'yi',n:['PCI'],t:'نسبة القطع داخل التفاوت (عملية في المنتصف)',g:R`\text{within}=\operatorname{erf}\!\left(\frac{3\,PCI}{\sqrt{2}}\right)`,s:v=>R`\pm${tn(3*v.PCI)}\sigma`,f:v=>erf(3*v.PCI/Math.SQRT2)}],
- post(v,st){if(v.PCI!=null)st.push(v.PCI>=1.33?{kind:'ok',html:`✅ <span class="en">PCI = ${nf(v.PCI)} ≥ 1.33</span>، فالعملية قادرة تحقق المواصفات بشكل جيد.`}:{kind:'warn',html:`⚠️ <span class="en">PCI = ${nf(v.PCI)} &lt; 1.33</span>، العملية ما تعتبر جيدة بما يكفي.`})},
+ post(v,st){if(v.PCI!=null)st.push(v.PCI>=1.33?{kind:'ok',html:`✅ <span class="en">PCI = ${nf(v.PCI)} ≥ 1.33</span>، فالعملية قادرة على تحقيق المواصفات بشكل جيد.`}:{kind:'warn',html:`⚠️ <span class="en">PCI = ${nf(v.PCI)} &lt; 1.33</span>، فالعملية لا تُعد جيدة بما يكفي.`})},
  fx:[['Process capability',R`PC=\mu\pm3\sigma`,1],['PCI',R`PCI=\frac{UCL-LCL}{6\sigma}`,1],['Good process',R`PCI\ge1.33`],['PCI = 1',R`\pm3\sigma\Rightarrow99.73\%`]]
 };
 
@@ -639,29 +639,29 @@ P.heat={
   Hf:{s:'H_f',h:'Hf',a:'',u:'J/g'},Cl:{s:'C_l',h:'Cl',a:'',u:'J/g°C'},Tp:{s:'T_p',h:'Tp',a:'درجة حرارة الصب',u:'°C'},dT:{s:'\\Delta T',h:'ΔT',a:'',u:'°C'},m:{s:'m',h:'m',a:'الكتلة',u:'g'},H:{s:'H',h:'H',a:'طاقة التسخين الكلية',u:'J'}},
  order:['To','Tp','m','H'],key:['H'],
  inputs:[['المعدن',[['V','V','حجم المعدن','sel:vol'],['rho','ρ','الكثافة','g/cm³'],['Tm','T<sub>m</sub>','درجة الانصهار','°C'],['Hf','H<sub>f</sub>','حرارة الانصهار','J/g']]],
-  ['الحرارة النوعية والصب',[['Cs','C<sub>s</sub>','الحرارة النوعية (صلب)','J/g°C'],['Cl','C<sub>l</sub>','الحرارة النوعية (سائل)','J/g°C'],['Tp','T<sub>p</sub>','درجة حرارة الصب','°C'],['dT','ΔT','أو كم درجة فوق الانصهار','°C'],['To','T<sub>o</sub>','درجة الحرارة الابتدائية (فاضي = 25)','°C']]]],
+  ['الحرارة النوعية والصب',[['Cs','C<sub>s</sub>','الحرارة النوعية (صلب)','J/g°C'],['Cl','C<sub>l</sub>','الحرارة النوعية (سائل)','J/g°C'],['Tp','T<sub>p</sub>','درجة حرارة الصب','°C'],['dT','ΔT','أو عدد الدرجات فوق الانصهار','°C'],['To','T<sub>o</sub>','درجة الحرارة الابتدائية (فارغ = 25)','°C']]]],
  rels:[
-  {o:'To',n:['Tm'],c:v=>v.To==null,t:'درجة الحرارة الابتدائية',g:R`T_o\approx25^\circ C`,s:v=>'',f:v=>25,nt:'ما انكتبت، فنفرض حرارة الورشة 25°C زي مثال السلايدات.'},
+  {o:'To',n:['Tm'],c:v=>v.To==null,t:'درجة الحرارة الابتدائية',g:R`T_o\approx25^\circ C`,s:v=>'',f:v=>25,nt:'لم تُكتب، فنفرض حرارة الورشة 25°C كما في مثال السلايدات.'},
   {o:'Tp',n:['Tm','dT'],t:'درجة حرارة الصب',g:R`T_p=T_m+\Delta T`,s:v=>R`T_p=${tn(v.Tm)}+${tn(v.dT)}`,f:v=>v.Tm+v.dT},
   {o:'m',n:['rho','V'],t:'كتلة المعدن',g:R`m=\rho V`,s:v=>R`m=${tn(v.rho)}\times${tn(v.V)}`,f:v=>v.rho*v.V},
   {o:'H',n:['rho','V','Cs','Tm','To','Hf','Cl','Tp'],t:'الطاقة اللازمة للتسخين والصب',te:'Heating energy',g:R`H=\rho V\{C_s(T_m-T_o)+H_f+C_l(T_p-T_m)\}`,s:v=>R`H=${tn(v.rho)}\times${tn(v.V)}\{${tn(v.Cs)}(${tn(v.Tm)}-${tn(v.To)})+${tn(v.Hf)}+${tn(v.Cl)}(${tn(v.Tp)}-${tn(v.Tm)})\}`,f:v=>v.rho*v.V*(v.Cs*(v.Tm-v.To)+v.Hf+v.Cl*(v.Tp-v.Tm)),gv:1,
    x:v=>{const a=v.Cs*(v.Tm-v.To),b=v.Hf,c=v.Cl*(v.Tp-v.Tm),t=a+b+c;return`<div class="hint">لكل جرام: تسخين الصلب ${nf(a)} J (${nf(a/t*100,3)}%) + الانصهار ${nf(b)} J (${nf(b/t*100,3)}%) + تسخين السائل ${nf(c)} J (${nf(c/t*100,3)}%) = ${nf(t)} J/g</div>`}}],
  fx:[['Heating energy',R`H=\rho V\{C_s(T_m-T_o)+H_f+C_l(T_p-T_m)\}`,1]]
 };
-const flowState=Re=>Re<2000?['laminar','سريان طبقي (Laminar)']:Re<=20000?['mixed','خليط طبقي ومضطرب، ومقبول في أنظمة الصب']:['turbulent','سريان مضطرب شديد (Turbulent): يحبس هواء ويكوّن خبث dross'];
+const flowState=Re=>Re<2000?['laminar','سريان طبقي (Laminar)']:Re<=20000?['mixed','خليط طبقي ومضطرب، ومقبول في أنظمة الصب']:['turbulent','سريان مضطرب شديد (Turbulent): يحبس الهواء ويكوّن الخبث dross'];
 P.sprue={
  vars:{Q:{s:'Q',h:'Q',a:'معدل التدفق',u:'cm^3/s'},h:{s:'h',h:'h',a:'طول المصب',u:'cm'},D1:{s:'D_1',h:'D1',a:'',u:'cm'},A1:{s:'A_1',h:'A1',a:'مساحة القمة',u:'cm^2'},v1:{s:'v_1',h:'v1',a:'السرعة عند القمة',u:'cm/s'},
   v2:{s:'v_2',h:'v2',a:'السرعة عند قاعدة المصب',u:'cm/s',x:x=>R`\;(=${tn(x/100)}\ \mathrm{m/s})`},A2:{s:'A_2',h:'A2',a:'مساحة القاعدة',u:'cm^2',x:x=>R`\;(=${tn(x*100)}\ \mathrm{mm^2})`},D2:{s:'D_2',h:'D2',a:'قطر القاعدة',u:'cm',x:x=>R`\;(=${tn(x*10)}\ \mathrm{mm})`},
   V:{s:'V',h:'V',a:'',u:'cm^3'},MFT:{s:'T_{MF}',h:'TMF',a:'زمن ملء القالب',u:'s'},rho:{s:'\\rho',h:'ρ',a:'',u:'g/cm^3'},eta:{s:'\\eta',h:'η',a:'',u:'g/(cm·s)'},Re:{s:'R_e',h:'Re',a:'رقم رينولدز'}},
  order:['A1','v1','v2','Q','A2','D2','MFT','Re'],key:['v2','D2','A2','Q','MFT','Re'],
- inputs:[['المصب Sprue',[['Q','Q','معدل التدفق','sel:Q'],['h','h','طول المصب','sel:len'],['D1','D<sub>1</sub>','قطر القمة','sel:len'],['A1','A<sub>1</sub>','أو مساحة القمة','sel:area'],['D2','D<sub>2</sub>','قطر القاعدة (لو معطى)','sel:len'],['A2','A<sub>2</sub>','أو مساحة القاعدة','sel:area'],['V','V','حجم تجويف القالب (لزمن الملء)','sel:vol']]],
+ inputs:[['المصب Sprue',[['Q','Q','معدل التدفق','sel:Q'],['h','h','طول المصب','sel:len'],['D1','D<sub>1</sub>','قطر القمة','sel:len'],['A1','A<sub>1</sub>','أو مساحة القمة','sel:area'],['D2','D<sub>2</sub>','قطر القاعدة (إن كان معطى)','sel:len'],['A2','A<sub>2</sub>','أو مساحة القاعدة','sel:area'],['V','V','حجم تجويف القالب (لزمن الملء)','sel:vol']]],
   ['المعدن المنصهر (لرقم رينولدز)',[['rho','ρ','الكثافة','g/cm³'],['eta','η','اللزوجة','sel:visc']]]],
  extra:'<label class="hint" style="display:flex;gap:8px;align-items:center;cursor:pointer"><input type="checkbox" data-k="z1" style="width:20px;height:20px"> اعتبر سرعة القمة v<sub>1</sub> = 0 (المعدن ينزل من حوض الصب)</label>',
  rels:[
   {o:'A1',n:['D1'],t:'مساحة قمة المصب',g:R`A_1=\frac{\pi}{4}D_1^2`,s:v=>R`A_1=\frac{\pi}{4}(${tn(v.D1)})^2`,f:v=>PI/4*v.D1*v.D1},
   {o:'v1',n:['Q','A1'],c:v=>!v.z1,t:'السرعة عند قمة المصب (الاستمرارية)',te:'Continuity',g:R`Q=A_1v_1\Rightarrow v_1=\frac{Q}{A_1}`,s:v=>R`v_1=\frac{${tn(v.Q)}}{${tn(v.A1)}}`,f:v=>v.Q/v.A1},
-  {o:'v1',n:['h'],c:v=>v.z1||(v.A1==null&&v.D1==null),t:'السرعة عند قمة المصب',g:R`v_1\approx0`,s:v=>'',f:v=>0,nt:'المعدن يفيض من حوض الصب وينزل في المصب، فسرعته عند القمة تقريباً صفر.'},
-  {o:'v2',n:['h','v1'],t:'السرعة عند قاعدة المصب (برنولي)',te:'Bernoulli',g:R`h_1+\frac{v_1^2}{2g}=h_2+\frac{v_2^2}{2g}\Rightarrow v_2=\sqrt{2gh+v_1^2}`,s:v=>R`v_2=\sqrt{2(981)(${tn(v.h)})+(${tn(v.v1)})^2}`,f:v=>sqrt(2*981*v.h+v.v1*v.v1),gv:1,nt:'نهمل الاحتكاك والضغط جوي في النقطتين، و g = 981 cm/s².'},
+  {o:'v1',n:['h'],c:v=>v.z1||(v.A1==null&&v.D1==null),t:'السرعة عند قمة المصب',g:R`v_1\approx0`,s:v=>'',f:v=>0,nt:'يفيض المعدن من حوض الصب وينزل في المصب، فسرعته عند القمة صفر تقريباً.'},
+  {o:'v2',n:['h','v1'],t:'السرعة عند قاعدة المصب (برنولي)',te:'Bernoulli',g:R`h_1+\frac{v_1^2}{2g}=h_2+\frac{v_2^2}{2g}\Rightarrow v_2=\sqrt{2gh+v_1^2}`,s:v=>R`v_2=\sqrt{2(981)(${tn(v.h)})+(${tn(v.v1)})^2}`,f:v=>sqrt(2*981*v.h+v.v1*v.v1),gv:1,nt:'نهمل الاحتكاك، والضغط جوي في النقطتين، و g = 981 cm/s².'},
   {o:'A2',n:['D2'],t:'مساحة قاعدة المصب',g:R`A_2=\frac{\pi}{4}D_2^2`,s:v=>R`A_2=\frac{\pi}{4}(${tn(v.D2)})^2`,f:v=>PI/4*v.D2*v.D2},
   {o:'A2',n:['Q','v2'],t:'مساحة القاعدة لنفس التدفق (الاستمرارية)',te:'Continuity',g:R`Q=A_2v_2\Rightarrow A_2=\frac{Q}{v_2}`,s:v=>R`A_2=\frac{${tn(v.Q)}}{${tn(v.v2)}}`,f:v=>v.Q/v.v2},
   {o:'D2',n:['A2'],t:'قطر قاعدة المصب',g:R`D_2=\sqrt{\frac{4A_2}{\pi}}`,s:v=>R`D_2=\sqrt{\frac{4(${tn(v.A2)})}{\pi}}`,f:v=>sqrt(4*v.A2/PI)},
@@ -669,7 +669,7 @@ P.sprue={
   {o:'MFT',n:['V','Q'],t:'أقل زمن لملء القالب',te:'Mold filling time',g:R`T_{MF}=\frac{V}{Q}`,s:v=>R`T_{MF}=\frac{${tn(v.V)}}{${tn(v.Q)}}`,f:v=>v.V/v.Q},
   {o:'Re',n:['v2','D2','rho','eta'],t:'رقم رينولدز عند القاعدة',te:'Reynolds number',g:R`R_e=\frac{v\,d\,\rho}{\eta}`,s:v=>R`R_e=\frac{${tn(v.v2)}\times${tn(v.D2)}\times${tn(v.rho)}}{${tn(v.eta)}}`,f:v=>v.v2*v.D2*v.rho/v.eta,gv:1,nt:'كل الوحدات بنظام cm-g-s: η بـ g/(cm·s)، و 1 N·s/m² = 10 g/(cm·s).'}],
  post(v,st){if(v.Re!=null){const[k,t]=flowState(v.Re);st.push({kind:k==='turbulent'?'warn':'ok',html:`${k==='turbulent'?'⚠️':'✅'} <span class="en">Re = ${nf(v.Re)}</span>: ${t}.<br><small>Re &lt; 2000 ← طبقي (laminar)<br>2000 – 20000 ← خليط ومقبول (mixed)<br>Re &gt; 20000 ← مضطرب شديد (turbulent)</small>`})}
-  if(v.A1!=null&&v.A2!=null&&v.A2<v.A1)st.push({kind:'note',html:'💡 مساحة القاعدة أصغر من القمة، يعني المصب لازم يكون مسلوب (tapered) عشان ما يسحب هواء (aspiration).'})},
+  if(v.A1!=null&&v.A2!=null&&v.A2<v.A1)st.push({kind:'note',html:'💡 مساحة القاعدة أصغر من القمة، أي يجب أن يكون المصب مسلوباً (tapered) لئلا يسحب الهواء (aspiration).'})},
  fx:[['Bernoulli',R`h_1+\frac{p_1}{\rho}+\frac{v_1^2}{2g}+F_1=h_2+\frac{p_2}{\rho}+\frac{v_2^2}{2g}+F_2`,1],['Base velocity',R`v=\sqrt{2gh}\ (v_1=0)`],['Continuity',R`Q=A_1v_1=A_2v_2`],['Mold filling time',R`T_{MF}=\frac{V}{Q}`],['Reynolds',R`R_e=\frac{v\,d\,\rho}{\eta}`,1],['Flow state',R`<2000\ \text{lam.}\ ,\ >20000\ \text{turb.}`]]
 };
 const lu3=v=>LU(v)+'^3',lu2=v=>LU(v)+'^2';
@@ -680,8 +680,8 @@ P.solid={
  order:['V','A','VA','Cm','ts','tsr','VAr','Dr','Hr'],key:['ts','Cm','Dr','Hr'],
  modes:{shape:[['plate','لوح Plate'],['cyl','أسطوانة / قرص'],['sphere','كرة'],['cube','مكعب']],riser:[['none','بدون رايزر'],['cyl','رايزر أسطواني'],['sphere','رايزر كروي']],lu:[['mm','mm'],['cm','cm']],tu:[['min','min'],['s','s']]},
  inputs:[['أبعاد الصبة',[['L','L','الطول','dyn:lu','','shape:plate'],['W','W','العرض','dyn:lu','','shape:plate'],['t','t','السماكة','dyn:lu','','shape:plate'],['D','D','القطر','dyn:lu','','shape:cyl'],['H','H','الارتفاع / السماكة','dyn:lu','','shape:cyl'],['Ds','D','قطر الكرة','dyn:lu','','shape:sphere'],['a','a','طول الضلع','dyn:lu','','shape:cube']]],
-  ['قاعدة Chvorinov',[['ts','t<sub>s</sub>','زمن تصلب الصبة','dyn:tu'],['Cm','C<sub>m</sub>','ثابت القالب','dyn:cm'],['n','n','الأس (فاضي = 2)','']]],
-  ['الرايزر',[['fac','×','زمن الرايزر ÷ زمن الصبة (مثل 1.25)','','','riser:cyl|sphere'],['tsr','t<sub>s,r</sub>','أو زمن الرايزر مباشرة','dyn:tu','','riser:cyl|sphere'],['k','D/H','نسبة القطر للارتفاع (فاضي = 1)','','','riser:cyl']]]],
+  ['قاعدة Chvorinov',[['ts','t<sub>s</sub>','زمن تصلب الصبة','dyn:tu'],['Cm','C<sub>m</sub>','ثابت القالب','dyn:cm'],['n','n','الأس (فارغ = 2)','']]],
+  ['الرايزر',[['fac','×','زمن الرايزر ÷ زمن الصبة (مثل 1.25)','','','riser:cyl|sphere'],['tsr','t<sub>s,r</sub>','أو زمن الرايزر مباشرة','dyn:tu','','riser:cyl|sphere'],['k','D/H','نسبة القطر للارتفاع (فارغ = 1)','','','riser:cyl']]]],
  pre(v,st){if(v.n==null){v.n=2;if(v.ts!=null||v.Cm!=null)st.push({kind:'note',html:'💡 n غير معطى، فنستخدم القيمة المعتادة <span class="en">n = 2</span>.'})}if(v.riser==='cyl'&&v.k==null&&(v.fac!=null||v.tsr!=null)){v.k=1;st.push({kind:'note',html:'💡 نسبة D/H للرايزر غير معطاة، فنعتبرها 1.'})}},
  rels:[
   {o:'V',n:['L','W','t'],c:v=>v.shape==='plate',t:'حجم اللوح',g:R`V=L\,W\,t`,s:v=>R`V=${tn(v.L)}\times${tn(v.W)}\times${tn(v.t)}`,f:v=>v.L*v.W*v.t},
@@ -695,7 +695,7 @@ P.solid={
   {o:'VA',n:['V','A'],t:'نسبة الحجم إلى المساحة',g:R`\frac{V}{A}`,s:v=>R`\frac{V}{A}=\frac{${tn(v.V)}}{${tn(v.A)}}`,f:v=>v.V/v.A},
   {o:'Cm',n:['ts','VA','n'],t:'ثابت القالب من زمن التصلب',te:"Chvorinov's rule",g:R`t_s=C_m\left(\frac{V}{A}\right)^n\Rightarrow C_m=\frac{t_s}{(V/A)^n}`,s:v=>R`C_m=\frac{${tn(v.ts)}}{(${tn(v.VA)})^{${tn(v.n)}}}`,f:v=>v.ts/v.VA**v.n,gv:1},
   {o:'ts',n:['Cm','VA','n'],t:'زمن التصلب الكلي',te:"Chvorinov's rule",g:R`t_s=C_m\left(\frac{V}{A}\right)^n`,s:v=>R`t_s=${tn(v.Cm)}(${tn(v.VA)})^{${tn(v.n)}}`,f:v=>v.Cm*v.VA**v.n,gv:1},
-  {o:'tsr',n:['fac','ts'],c:v=>v.riser!=='none',t:'زمن تصلب الرايزر المطلوب',g:R`t_{s,riser}=k_t\,t_s`,s:v=>R`t_{s,riser}=${tn(v.fac)}\times${tn(v.ts)}`,f:v=>v.fac*v.ts,nt:'الرايزر لازم يتصلب بعد الصبة (عادة أطول بـ 25%) عشان يغذيها بالمعدن وقت الانكماش.'},
+  {o:'tsr',n:['fac','ts'],c:v=>v.riser!=='none',t:'زمن تصلب الرايزر المطلوب',g:R`t_{s,riser}=k_t\,t_s`,s:v=>R`t_{s,riser}=${tn(v.fac)}\times${tn(v.ts)}`,f:v=>v.fac*v.ts,nt:'يجب أن يتصلب الرايزر بعد الصبة (عادةً أطول بـ 25%) ليغذيها بالمعدن أثناء الانكماش.'},
   {o:'VAr',n:['tsr','Cm','n'],c:v=>v.riser!=='none',t:'V/A المطلوبة للرايزر (نفس C<sub>m</sub>)',g:R`\left(\frac{V}{A}\right)_{riser}=\left(\frac{t_{s,riser}}{C_m}\right)^{1/n}`,s:v=>R`\left(\frac{V}{A}\right)_{riser}=\left(\frac{${tn(v.tsr)}}{${tn(v.Cm)}}\right)^{1/${tn(v.n)}}`,f:v=>(v.tsr/v.Cm)**(1/v.n)},
   {o:'Dr',n:['VAr','k'],c:v=>v.riser==='cyl',t:'قطر الرايزر الأسطواني',g:R`\frac{V}{A}=\frac{\frac{\pi}{4}D^2H}{\frac{\pi}{2}D^2+\pi DH}=\frac{D}{2k+4}\ ,\ k=\frac{D}{H}\Rightarrow D=(2k+4)\left(\frac{V}{A}\right)_{riser}`,s:v=>R`D=(2(${tn(v.k)})+4)(${tn(v.VAr)})`,f:v=>(2*v.k+4)*v.VAr},
   {o:'Hr',n:['Dr','k'],c:v=>v.riser==='cyl',t:'ارتفاع الرايزر',g:R`H=\frac{D}{k}`,s:v=>R`H=\frac{${tn(v.Dr)}}{${tn(v.k)}}`,f:v=>v.Dr/v.k},
@@ -707,11 +707,11 @@ P.comp={
   tss:{s:'t_{sphere}',h:'ts sphere',a:'زمن تصلب الكرة',u:TU},tsc:{s:'t_{cube}',h:'ts cube',a:'زمن تصلب المكعب',u:TU},tsy:{s:'t_{cyl}',h:'ts cylinder',a:'زمن تصلب الأسطوانة',u:TU}},
  order:['VAs','VAc','VAy','tss','tsc','tsy'],key:['tss','tsc','tsy'],
  modes:{basis:[['vol','نفس الحجم'],['size','نفس البعد']],set:[['all','كرة + مكعب + أسطوانة'],['sc','كرة + أسطوانة']],lu:[['cm','cm'],['mm','mm']],tu:[['min','min'],['s','s']]},
- inputs:[['الأشكال: كرة، مكعب، أسطوانة',[['V','V','الحجم المشترك (فاضي = 1)','dyn:lu3','','basis:vol'],['d','d','البعد المشترك (قطر/ضلع)','dyn:lu','','basis:size'],['r','H/D','نسبة الارتفاع للقطر للأسطوانة (فاضي = 1)',''],['Cm','C<sub>m</sub>','ثابت القالب (اختياري)','dyn:cm'],['n','n','الأس (فاضي = 2)','']]]],
+ inputs:[['الأشكال: كرة، مكعب، أسطوانة',[['V','V','الحجم المشترك (فارغ = 1)','dyn:lu3','','basis:vol'],['d','d','البعد المشترك (قطر/ضلع)','dyn:lu','','basis:size'],['r','H/D','نسبة الارتفاع للقطر للأسطوانة (فارغ = 1)',''],['Cm','C<sub>m</sub>','ثابت القالب (اختياري)','dyn:cm'],['n','n','الأس (فارغ = 2)','']]]],
  custom(g){const v={...g},st=[];const n=g.n||2,k=g.r||1;const u=LU(g);let sh;
   if(g.basis==='size'){if(g.d==null)return{v,steps:st};const d=g.d;
    sh=[['sphere','الكرة',PI/6*d**3,PI*d*d,R`D=${tn(d)}`,R`\frac{V}{A}=\frac{D}{6}`],['cube','المكعب',d**3,6*d*d,R`a=${tn(d)}`,R`\frac{V}{A}=\frac{a}{6}`],['cyl','الأسطوانة',PI/4*d*d*k*d,PI/2*d*d+PI*d*k*d,R`D=${tn(d)},\ H=${tn(k*d)}`,R`\frac{V}{A}=\frac{\frac{\pi}{4}D^2H}{\frac{\pi}{2}D^2+\pi DH}`]]}
-  else{const V=g.V??1;if(g.V==null)st.push({kind:'note',html:'💡 الحجم غير معطى، وبما إن الأشكال لها نفس الحجم نفرض <span class="en">V = 1</span> (زي السلايدات).'});
+  else{const V=g.V??1;if(g.V==null)st.push({kind:'note',html:'💡 الحجم غير معطى، وبما أن للأشكال الحجم نفسه نفرض <span class="en">V = 1</span> (كما في السلايدات).'});
    const rs=(3*V/(4*PI))**(1/3),a=V**(1/3),D=(4*V/(PI*k))**(1/3);
    sh=[['sphere','الكرة',V,4*PI*rs*rs,R`V=\frac{4}{3}\pi r^3\Rightarrow r=\left(\frac{3V}{4\pi}\right)^{1/3}=${tn(rs)}`,R`A=4\pi r^2`],['cube','المكعب',V,6*a*a,R`V=a^3\Rightarrow a=${tn(a)}`,R`A=6a^2`],['cyl','الأسطوانة',V,PI/2*D*D+PI*D*k*D,R`V=\frac{\pi}{4}D^2(${tn(k)}D)\Rightarrow D=${tn(D)}`,R`A=\frac{\pi}{2}D^2+\pi D(${tn(k)}D)`]]}
   if(g.set==='sc')sh=sh.filter(x=>x[0]!=='cube');
@@ -722,7 +722,7 @@ P.comp={
   const t=sh.map(([id,nm,V,A])=>[nm,V/A]);const base=Math.min(...t.map(x=>x[1]));
   st.push(RS('زمن التصلب لكل شكل','Chvorinov',R`t_s=C_m\left(\frac{V}{A}\right)^{${n}}`,t.map(([nm,va])=>R`${tn(va)}^{${n}}=${tn(va**n)}`).join(R`\quad`),g.Cm!=null?sh.map(([id])=>R`t_{${id}}=${tn(v[key[id][1]])}`).join(R`\ ,\ `):R`t_s\propto(V/A)^{${n}}`,{gv:1}));
   const srt=[...t].sort((a,b)=>a[1]-b[1]);const same=Math.abs(srt[srt.length-1][1]-srt[0][1])<1e-9*srt[0][1];
-  st.push({kind:'ok',html:`✅ ${same?'كل الأشكال لها نفس V/A، فتتصلب بنفس الزمن.':`الأسرع تصلباً: <b>${srt[0][0]}</b> (أصغر V/A)، والأبطأ: <b>${srt[srt.length-1][0]}</b> (أكبر V/A).`}<br>نسب الأزمنة مقارنة بالأسرع: ${srt.map(([nm,va])=>`${nm} ${nf((va/base)**n,3)}`).join(' · ')}<br><small>الرايزر الأفضل هو الشكل اللي يتصلب أبطأ.</small>`});
+  st.push({kind:'ok',html:`✅ ${same?'لجميع الأشكال نفس V/A، فتتصلب في الزمن نفسه.':`الأسرع تصلباً: <b>${srt[0][0]}</b> (أصغر V/A)، والأبطأ: <b>${srt[srt.length-1][0]}</b> (أكبر V/A).`}<br>نسب الأزمنة مقارنة بالأسرع: ${srt.map(([nm,va])=>`${nm} ${nf((va/base)**n,3)}`).join(' · ')}<br><small>أفضل رايزر هو الشكل الذي يتصلب أبطأ.</small>`});
   v._sh=t;v._ids=sh.map(x=>x[0]);return{v,steps:st}},
  fx:[["Chvorinov's rule",R`t_s=C_m\left(\frac{V}{A}\right)^n`,1],['Equal volume',R`t_s\propto\frac{1}{A^2}`],['Sphere',R`\frac{V}{A}=\frac{r}{3}`]]
 };
@@ -733,15 +733,15 @@ P.flow={
  order:['n','K','eps','Yf','Yfa'],key:['n','K','Yf','Yfa'],
  inputs:[['نقطتين من اختبار الشد (لإيجاد K و n)',[['s1','σ<sub>1</sub>','الإجهاد الحقيقي 1','MPa'],['e1','ε<sub>1</sub>','الانفعال الحقيقي 1',''],['s2','σ<sub>2</sub>','الإجهاد الحقيقي 2','MPa'],['e2','ε<sub>2</sub>','الانفعال الحقيقي 2','']]],
   ['أو المادة معروفة',[['K','K','معامل المقاومة','MPa'],['n','n','أس التصلد','']]],
-  ['الانفعال',[['eps','ε','الانفعال النهائي',''],['Lo','L<sub>o</sub>','أو الطول الابتدائي','mm'],['L','L','والطول النهائي','mm'],['sig','σ','أو الإجهاد اللي وصله المعدن','MPa']]]],
+  ['الانفعال',[['eps','ε','الانفعال النهائي',''],['Lo','L<sub>o</sub>','أو الطول الابتدائي','mm'],['L','L','والطول النهائي','mm'],['sig','σ','أو الإجهاد الذي وصل إليه المعدن','MPa']]]],
  rels:[
   {o:'n',n:['s1','e1','s2','e2'],t:'أس التصلد من النقطتين',te:'Strain-hardening exponent',g:R`\sigma=K\varepsilon^n\Rightarrow\frac{\sigma_2}{\sigma_1}=\left(\frac{\varepsilon_2}{\varepsilon_1}\right)^n\Rightarrow n=\frac{\ln(\sigma_2/\sigma_1)}{\ln(\varepsilon_2/\varepsilon_1)}`,s:v=>R`n=\frac{\ln(${tn(v.s2)}/${tn(v.s1)})}{\ln(${tn(v.e2)}/${tn(v.e1)})}=\frac{${tn(ln(v.s2/v.s1))}}{${tn(ln(v.e2/v.e1))}}`,f:v=>ln(v.s2/v.s1)/ln(v.e2/v.e1)},
   {o:'K',n:['s1','e1','n'],t:'معامل المقاومة',te:'Strength coefficient',g:R`K=\frac{\sigma_1}{\varepsilon_1^{\,n}}`,s:v=>R`K=\frac{${tn(v.s1)}}{(${tn(v.e1)})^{${tn(v.n)}}}`,f:v=>v.s1/v.e1**v.n},
   {o:'eps',n:['Lo','L'],t:'الانفعال الحقيقي',te:'True strain',g:R`\varepsilon=\ln\frac{L}{L_o}`,s:v=>R`\varepsilon=\ln\frac{${tn(v.L)}}{${tn(v.Lo)}}`,f:v=>ln(v.L/v.Lo)},
-  {o:'eps',n:['sig','K','n'],t:'الانفعال اللي يوصل فيه الإجهاد لهذه القيمة',g:R`\sigma=K\varepsilon^n\Rightarrow\varepsilon=\left(\frac{\sigma}{K}\right)^{1/n}`,s:v=>R`\varepsilon=\left(\frac{${tn(v.sig)}}{${tn(v.K)}}\right)^{1/${tn(v.n)}}`,f:v=>(v.sig/v.K)**(1/v.n)},
+  {o:'eps',n:['sig','K','n'],t:'الانفعال الذي يصل عنده الإجهاد إلى هذه القيمة',g:R`\sigma=K\varepsilon^n\Rightarrow\varepsilon=\left(\frac{\sigma}{K}\right)^{1/n}`,s:v=>R`\varepsilon=\left(\frac{${tn(v.sig)}}{${tn(v.K)}}\right)^{1/${tn(v.n)}}`,f:v=>(v.sig/v.K)**(1/v.n)},
   {o:'Yf',n:['K','n','eps'],t:'إجهاد السريان عند هذا الانفعال',te:'Flow stress',g:R`Y_f=K\varepsilon^n`,s:v=>R`Y_f=${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}`,f:v=>v.K*v.eps**v.n,gv:1},
   {o:'Yfa',n:['K','n','eps'],t:'متوسط إجهاد السريان',te:'Average flow stress',g:R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,s:v=>R`\bar{Y}_f=\frac{${tn(v.K)}(${tn(v.eps)})^{${tn(v.n)}}}{1+${tn(v.n)}}`,f:v=>v.K*v.eps**v.n/(1+v.n),gv:1}],
- post(v,st){if(v.s1!=null&&v.n!=null)st.push({kind:'note',html:'🌡️ لو زادت درجة الحرارة: <b>K يقل و n يقل</b> (المعدن أطرى ويتصلد أقل). وفوق درجة إعادة التبلور n ≈ 0، يعني perfectly plastic و Yf = K = Y.'})},
+ post(v,st){if(v.s1!=null&&v.n!=null)st.push({kind:'note',html:'🌡️ إذا زادت درجة الحرارة: <b>K يقل و n يقل</b> (يصبح المعدن ألين ويتصلد أقل). وفوق درجة إعادة التبلور n ≈ 0، أي perfectly plastic و Yf = K = Y.'})},
  fx:[['Flow curve',R`Y_f=K\varepsilon^n`,1],['Average flow stress',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`,1],['True strain',R`\varepsilon=\ln\frac{L}{L_o}`],['n from 2 points',R`n=\frac{\ln(\sigma_2/\sigma_1)}{\ln(\varepsilon_2/\varepsilon_1)}`]]
 };
 P.rate={
@@ -752,11 +752,11 @@ P.rate={
   ['أو الثوابت معروفة',[['C','C','ثابت المقاومة','MPa'],['m','m','أس الحساسية','']]]],
  sweep:{k:'h',main:'first',cols:['h','er']},
  rels:[
-  {o:'er',n:['v','h'],t:'معدل الانفعال',te:'True strain rate',g:R`\dot{\varepsilon}=\frac{v}{h}`,s:v=>R`\dot{\varepsilon}=\frac{${tn(v.v)}}{${tn(v.h)}}`,f:v=>v.v/v.h,nt:'كل ما نقص الارتفاع والسرعة ثابتة، يزيد معدل الانفعال.'},
+  {o:'er',n:['v','h'],t:'معدل الانفعال',te:'True strain rate',g:R`\dot{\varepsilon}=\frac{v}{h}`,s:v=>R`\dot{\varepsilon}=\frac{${tn(v.v)}}{${tn(v.h)}}`,f:v=>v.v/v.h,nt:'كلما نقص الارتفاع مع ثبات السرعة، يزيد معدل الانفعال.'},
   {o:'m',n:['r1','s1','r2','s2'],t:'أس حساسية معدل الانفعال',te:'Strain-rate sensitivity',g:R`Y_f=C\dot{\varepsilon}^m\Rightarrow m=\frac{\ln(Y_{f2}/Y_{f1})}{\ln(\dot{\varepsilon}_2/\dot{\varepsilon}_1)}`,s:v=>R`m=\frac{\ln(${tn(v.s2)}/${tn(v.s1)})}{\ln(${tn(v.r2)}/${tn(v.r1)})}=\frac{${tn(ln(v.s2/v.s1))}}{${tn(ln(v.r2/v.r1))}}`,f:v=>ln(v.s2/v.s1)/ln(v.r2/v.r1)},
   {o:'C',n:['r1','s1','m'],t:'ثابت المقاومة (قيمة Yf عند ε̇ = 1)',te:'Strength constant',g:R`C=\frac{Y_{f1}}{\dot{\varepsilon}_1^{\,m}}`,s:v=>R`C=\frac{${tn(v.s1)}}{(${tn(v.r1)})^{${tn(v.m)}}}`,f:v=>v.s1/v.r1**v.m},
   {o:'Yf',n:['C','m','er'],t:'إجهاد السريان عند هذا المعدل',g:R`Y_f=C\dot{\varepsilon}^m`,s:v=>R`Y_f=${tn(v.C)}(${tn(v.er)})^{${tn(v.m)}}`,f:v=>v.C*v.er**v.m,gv:1}],
- post(v,st){if(v.m!=null&&v.r1!=null)st.push({kind:'note',html:'🌡️ <b>تأثير الحرارة:</b> لو زادت الحرارة C يقل و m يزيد (الخط ينزل ويصير أميل)، ولو قلت الحرارة C يزيد و m يقل (الخط يرتفع ويصير أفقي أكثر). على محاور log–log الخط مستقيم: C عند ε̇ = 1 و m هو الميل.'})},
+ post(v,st){if(v.m!=null&&v.r1!=null)st.push({kind:'note',html:'🌡️ <b>تأثير الحرارة:</b> إذا زادت الحرارة يقل C ويزيد m (ينخفض الخط ويصبح أكثر ميلاً)، وإذا قلت الحرارة يزيد C ويقل m (يرتفع الخط ويصبح أقرب إلى الأفقي). على محاور log–log الخط مستقيم: C عند ε̇ = 1 و m هو الميل.'})},
  fx:[['Strain rate',R`\dot{\varepsilon}=\frac{v}{h}`],['Strain-rate sensitivity',R`Y_f=C\dot{\varepsilon}^m`,1],['Log form',R`\log Y_f=\log C+m\log\dot{\varepsilon}`]]
 };
 
@@ -886,14 +886,14 @@ const FIG={rolling:figRolling,forging:figForging,extrusion:figExtrusion,drawing:
    PANELS
    ================================================================= */
 const INFO={
- rolling:{h:'الدرفلة المسطحة <span class="en">Flat Rolling</span>',p:'تقليل سماكة الشريحة بتمريرها بين درفيلين يدوران. اكتب المعطيات وخل المجهول فاضي: القوة، العزم، القدرة، أقصى سحبة، عدد الأشواط، السرعات والانزلاق.',
-  tip:'لمسائل <b>أقصى سحبة من حدود المكينة</b> (F<sub>max</sub> و P<sub>max</sub>): اكتب t<sub>o</sub> و w و R و K و n وحدود المكينة، وخل t<sub>f</sub> فاضي. الموقع يطلع d بالتجربة، وبعدها أقصى N و μ.'},
- forging:{h:'الحدادة المفتوحة <span class="en">Upsetting</span>',p:'ضغط أسطوانة بين قالبين مسطحين. يحسب الانفعال، إجهاد السريان، معامل الشكل والقوة عند أي ارتفاع، ويرسم منحنى القوة مع الشوط لو كتبت أكثر من ارتفاع.',
-  tip:'لمسائل <b>الرأس (Heading)</b> مثل المسمار: D<sub>o</sub> = قطر السلك، D = قطر الرأس، h = سماكة الرأس، وخل h<sub>o</sub> فاضي فيطلع الطول البارز اللازم.'},
+ rolling:{h:'الدرفلة المسطحة <span class="en">Flat Rolling</span>',p:'تقليل سماكة الشريحة بتمريرها بين درفيلين يدوران. اكتب المعطيات واترك المجهول فارغاً: القوة، العزم، القدرة، أقصى سحبة، عدد الأشواط، السرعات والانزلاق.',
+  tip:'لمسائل <b>أقصى سحبة من حدود الماكينة</b> (F<sub>max</sub> و P<sub>max</sub>): اكتب t<sub>o</sub> و w و R و K و n وحدود الماكينة، واترك t<sub>f</sub> فارغاً. يحسب الموقع d بالتجربة، ثم أقصى N و μ.'},
+ forging:{h:'الحدادة المفتوحة <span class="en">Upsetting</span>',p:'ضغط أسطوانة بين قالبين مسطحين. يحسب الانفعال، إجهاد السريان، معامل الشكل والقوة عند أي ارتفاع، ويرسم منحنى القوة مع الشوط إذا كتبت أكثر من ارتفاع.',
+  tip:'لمسائل <b>الرأس (Heading)</b> مثل المسمار: D<sub>o</sub> = قطر السلك، D = قطر الرأس، h = سماكة الرأس، واترك h<sub>o</sub> فارغاً ليُحسب الطول البارز اللازم.'},
  extrusion:{h:'البثق <span class="en">Extrusion</span>',p:'دفع البليت خلال فتحة القالب. يحسب نسبة البثق، انفعال جونسون، ضغط وقوة الكبّاس (مباشر أو غير مباشر)، القدرة، وطول المنتج.',
-  tip:'في البثق المباشر اكتب أكثر من قيمة للطول المتبقي L (مثل <span class="en">75, 50, 25, 0</span>) يطلع لك جدول ورسم للضغط مع الشوط.'},
- drawing:{h:'سحب الأسلاك والقضبان <span class="en">Wire & Bar Drawing</span>',p:'سحب السلك خلال قالب مخروطي. يحسب نسبة التخفيض، إجهاد السحب بمعادلة Schey، القوة والقدرة، ويتحقق إن السحب ممكن.',
-  tip:'تبغى تقارن زاويتين للقالب؟ اكتب في α قيمتين مثل <span class="en">10, 20</span>.'}
+  tip:'في البثق المباشر اكتب أكثر من قيمة للطول المتبقي L (مثل <span class="en">75, 50, 25, 0</span>) يظهر لك جدول ورسم للضغط مع الشوط.'},
+ drawing:{h:'سحب الأسلاك والقضبان <span class="en">Wire & Bar Drawing</span>',p:'سحب السلك خلال قالب مخروطي. يحسب نسبة التخفيض، إجهاد السحب بمعادلة Schey، القوة والقدرة، ويتحقق من إمكانية السحب.',
+  tip:'هل تريد المقارنة بين زاويتين للقالب؟ اكتب في α قيمتين مثل <span class="en">10, 20</span>.'}
 };
 const STATE={};
 const UNITS={vel:[['m/s',1],['m/min',1/60]],len:[['cm',1],['mm',0.1],['m',100]],area:[['cm²',1],['mm²',0.01],['m²',1e4]],Q:[['cm³/s',1],['L/s',1000],['m³/s',1e6],['m³/min',1e6/60]],vol:[['cm³',1],['mm³',1e-3],['m³',1e6],['L',1000]],visc:[['N·s/m²',10],['g/(cm·s)',1]],time:[['min',1],['s',1/60]],vmm:[['mm/s',1],['m/s',1000],['m/min',1000/60]]};
@@ -927,7 +927,7 @@ function buildPanel(id){
     if(b.dataset.go){go(b.dataset.go);return}
     if(b.dataset.mg){STATE[id].mode[b.dataset.mg]=b.dataset.mv;$$(`[data-mg="${b.dataset.mg}"]`,sec).forEach(x=>x.setAttribute('aria-pressed',x===b));applyOnly(id);run(id);return}
     const a=b.dataset.act;if(a==='solve')run(id,true);if(a==='clear'){$$('input[data-k]',sec).forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('.genq',sec).hidden=true;run(id)}
-    if(a==='gen'&&GEN[id]){const G=GEN[id]();const box=$('.genq',sec);box.hidden=false;box.innerHTML=`<b>مسألة جديدة</b><div class="qt">${G.q}</div><small>المعطيات انكتبت تحت، والحل تحت الرسم. اضغط مرة ثانية لمسألة ثانية.</small>`;loadInputs(id,G,false)}
+    if(a==='gen'&&GEN[id]){const G=GEN[id]();const box=$('.genq',sec);box.hidden=false;box.innerHTML=`<b>مسألة جديدة</b><div class="qt">${G.q}</div><small>كُتبت المعطيات في الأسفل، والحل تحت الرسم. اضغط مرة أخرى لمسألة جديدة.</small>`;loadInputs(id,G,false)}
     if(a==='all'){$$('.step.hid',sec).forEach(s=>{s.classList.remove('hid');s.classList.remove('rv')});$$('.nextbtn',sec).forEach(b=>b.remove())}
     if(a==='one'){const st=$$('.steps .step',sec);st.forEach(s=>s.classList.add('hid'));showNext(sec)}});
   sec.addEventListener('input',e=>{if(e.target.matches('input'))debounce(id)});
@@ -971,7 +971,7 @@ function run(id,scroll){
   // yield point (forging)
   const sw=$('.sweep',sec);sw.innerHTML='';
   if(id==='forging'&&flags.yield&&g.Do!=null&&g.ho!=null){const y=solve(p,{...g,h:g.ho,D:g.Do,eps:0.002});
-    const box=document.createElement('div');box.innerHTML=`<div class="ph" style="margin:18px 0 0"><div><h2 style="font-size:1.3rem">عند بداية الخضوع <span class="en">(ε = 0.002)</span></h2><p>أول ما يلمس القالب ويبدأ الخضوع: الارتفاع تقريباً h<sub>o</sub> والقطر تقريباً D<sub>o</sub>.</p></div></div><div class="steps"></div>`;
+    const box=document.createElement('div');box.innerHTML=`<div class="ph" style="margin:18px 0 0"><div><h2 style="font-size:1.3rem">عند بداية الخضوع <span class="en">(ε = 0.002)</span></h2><p>عند أول تلامس مع القالب وبداية الخضوع: الارتفاع تقريباً h<sub>o</sub> والقطر تقريباً D<sub>o</sub>.</p></div></div><div class="steps"></div>`;
     renderSteps(p,{steps:y.steps.filter(s=>s.kind||['Ao','A','Yf','kf','F','V'].includes(s.r.o))},$('.steps',box));sw.appendChild(box);res.yieldRow=y.v}
   if(sweep||res.yieldRow){buildSweep(id,g,sweep||[g[p.sweep.k]],sw,res.yieldRow)}
   if(scroll&&window.innerWidth<900&&res.steps.length){$('.solution',sec).scrollIntoView({behavior:'smooth'})}
@@ -1080,14 +1080,14 @@ Object.assign(FIG,{tol:figTol,rough:figRough,xr:figXR,pch:figP,cch:figC,pci:figP
 Object.assign(INFO,{
  tol:{h:'التفاوتات والتوافقات <span class="en">Tolerance & Fits</span>',p:'اكتب مقاس الثقب والعمود مع الانحرافات (أو الحدود مباشرة)، ويحسب أكبر وأصغر خلوص ويحدد نوع التوافق.',tip:'اكتب الانحراف السفلي بإشارته، مثل <span class="en">-0.013</span>.'},
  rough:{h:'خشونة السطح <span class="en">Surface Roughness</span>',p:'اكتب انحرافات السطح عن الخط المتوسط، ويحسب R<sub>a</sub> و R<sub>q</sub> و R<sub>t</sub> ويرسم ملف السطح.'},
- xr:{h:'مخططات x̄ و R <span class="en">Control Charts for Variables</span>',p:'اكتب حجم العينة ومتوسط ومدى كل عينة، ويحسب الحدود ويرسم المخططين ويحدد هل العملية تحت السيطرة.'},
+ xr:{h:'مخططات x̄ و R <span class="en">Control Charts for Variables</span>',p:'اكتب حجم العينة ومتوسط ومدى كل عينة، ويحسب الحدود ويرسم المخططين ويحدد ما إذا كانت العملية تحت السيطرة.'},
  pch:{h:'مخطط p <span class="en">p Chart</span>',p:'لنسبة القطع المعيبة في كل عينة.'},
  cch:{h:'مخطط c <span class="en">c Chart</span>',p:'لعدد العيوب في كل عينة.'},
  pci:{h:'قدرة العملية <span class="en">PC & PCI</span>',p:'من المتوسط والانحراف المعياري يحسب حدود قدرة العملية، ومع حدود التصميم يحسب PCI.'},
- heat:{h:'طاقة التسخين <span class="en">Heating the Metal</span>',p:'الطاقة اللازمة لتسخين المعدن من حرارة الغرفة لين حرارة الصب.'},
- sprue:{h:'تحليل الصب والمصب <span class="en">Pouring Analysis</span>',p:'سرعة المعدن عند قاعدة المصب، قطر القاعدة لنفس التدفق، زمن ملء القالب، ورقم رينولدز.',tip:'لو المساحة أو القطر عند القمة معطى نحسب v<sub>1</sub> = Q/A<sub>1</sub>، ولو لم يُعطَ نعتبر v<sub>1</sub> = 0.'},
- solid:{h:'زمن التصلب وتصميم الرايزر <span class="en">Chvorinov & Riser Design</span>',p:'اختر شكل الصبة، واكتب أبعادها، ويحسب V/A وثابت القالب أو زمن التصلب، ويصمم الرايزر.'},
- comp:{h:'مقارنة أشكال الصب <span class="en">Which shape solidifies faster?</span>',p:'يقارن الكرة والمكعب والأسطوانة بنفس الحجم أو بنفس البعد، ويحدد مين يتصلب أسرع.'},
+ heat:{h:'طاقة التسخين <span class="en">Heating the Metal</span>',p:'الطاقة اللازمة لتسخين المعدن من حرارة الغرفة حتى حرارة الصب.'},
+ sprue:{h:'تحليل الصب والمصب <span class="en">Pouring Analysis</span>',p:'سرعة المعدن عند قاعدة المصب، قطر القاعدة لنفس التدفق، زمن ملء القالب، ورقم رينولدز.',tip:'إذا كانت المساحة أو القطر عند القمة معطاة نحسب v<sub>1</sub> = Q/A<sub>1</sub>، ولو لم يُعطَ نعتبر v<sub>1</sub> = 0.'},
+ solid:{h:'زمن التصلب وتصميم الرايزر <span class="en">Chvorinov & Riser Design</span>',p:'اختر شكل الصبة، واكتب أبعادها، فيحسب V/A وثابت القالب أو زمن التصلب، ويصمم الرايزر.'},
+ comp:{h:'مقارنة أشكال الصب <span class="en">Which shape solidifies faster?</span>',p:'يقارن الكرة والمكعب والأسطوانة بنفس الحجم أو بنفس البعد، ويحدد أيها يتصلب أسرع.'},
  flow:{h:'منحنى السريان <span class="en">Flow Curve</span>',p:'يحسب K و n من نقطتين في اختبار الشد، وإجهاد السريان ومتوسطه عند أي انفعال.'},
  rate:{h:'معدل الانفعال وحساسيته <span class="en">Strain Rate Sensitivity</span>',p:'يحسب معدل الانفعال من سرعة الكبّاس، و C و m من نقطتين عند الحرارة العالية.'}
 });
@@ -1149,19 +1149,19 @@ const PR=[
 {p:'rolling',src:'Slides · Example',k:'ex',q:`A 300-mm-wide strip 25 mm thick is fed through a rolling mill with two powered rolls each of radius = 250 mm. The work thickness is to be reduced to 22 mm in one pass at a roll speed of 50 rev/min. The work material has a flow curve defined by K = 275 MPa and n = 0.15, and the coefficient of friction between the rolls and the work is assumed to be 0.12. Determine whether the friction is sufficient to permit the rolling operation to be accomplished. If so, calculate the roll force, torque, and power.`,
  in:{w:300,to:25,tf:22,R:250,N:50,K:275,n:0.15,mu:0.12},ask:['d','dmax','F','T','P'],note:'في السلايدات: F = 1,444,786 N و T = 19,786 N·m و P = 207.2 kW (الفرق البسيط من تقريب L = 27.4 mm).'},
 {p:'rolling',src:'Slides · Example (Tandem mill)',k:'ex',q:`Calculate the individual drafts in each of the stands in the tandem-rolling operation shown (thicknesses from entry to exit: 2.25 → 1.45 → 0.90 → 0.56 → 0.34 → 0.26 mm). For stand 1 (exit velocity 30 m/s), find the roll speed for forward slip s = 0 and s = 10%.`,
- static:`<div class="cans"><p>لكل ستاند: <span class="en">d = t<sub>o</sub> − t<sub>f</sub></span> و <span class="en">r = d / t<sub>o</sub></span> (الترقيم من آخر ستاند للأول كما في السلايد):</p><div class="tblw"><table class="trial"><tr><th>Stand</th><th>t<sub>o</sub> → t<sub>f</sub> (mm)</th><th>d (mm)</th><th>r</th></tr><tr><td>1</td><td>0.34 → 0.26</td><td>0.08</td><td>24%</td></tr><tr><td>2</td><td>0.56 → 0.34</td><td>0.22</td><td>39%</td></tr><tr><td>3</td><td>0.90 → 0.56</td><td>0.34</td><td>38%</td></tr><tr><td>4</td><td>1.45 → 0.90</td><td>0.55</td><td>38%</td></tr><tr><td>5</td><td>2.25 → 1.45</td><td>0.80</td><td>36%</td></tr></table></div><p>ستاند 1 مع <span class="en">v<sub>f</sub> = 30 m/s</span>:</p><div data-tex="s=\\frac{v_f-v_r}{v_r}:\\quad s=0\\Rightarrow v_r=30\\ \\mathrm{m/s}\\qquad s=0.1\\Rightarrow 1.1v_r=30\\Rightarrow v_r=27.3\\ \\mathrm{m/s}" data-disp="1"></div><p>💡 كل ما تقدمنا في الستاندات تزيد سرعة الشريحة لأن السماكة تقل والحجم ثابت.</p></div>`},
+ static:`<div class="cans"><p>لكل ستاند: <span class="en">d = t<sub>o</sub> − t<sub>f</sub></span> و <span class="en">r = d / t<sub>o</sub></span> (الترقيم من آخر ستاند للأول كما في السلايد):</p><div class="tblw"><table class="trial"><tr><th>Stand</th><th>t<sub>o</sub> → t<sub>f</sub> (mm)</th><th>d (mm)</th><th>r</th></tr><tr><td>1</td><td>0.34 → 0.26</td><td>0.08</td><td>24%</td></tr><tr><td>2</td><td>0.56 → 0.34</td><td>0.22</td><td>39%</td></tr><tr><td>3</td><td>0.90 → 0.56</td><td>0.34</td><td>38%</td></tr><tr><td>4</td><td>1.45 → 0.90</td><td>0.55</td><td>38%</td></tr><tr><td>5</td><td>2.25 → 1.45</td><td>0.80</td><td>36%</td></tr></table></div><p>ستاند 1 مع <span class="en">v<sub>f</sub> = 30 m/s</span>:</p><div data-tex="s=\\frac{v_f-v_r}{v_r}:\\quad s=0\\Rightarrow v_r=30\\ \\mathrm{m/s}\\qquad s=0.1\\Rightarrow 1.1v_r=30\\Rightarrow v_r=27.3\\ \\mathrm{m/s}" data-disp="1"></div><p>💡 كلما تقدمنا في الستاندات زادت سرعة الشريحة لأن السماكة تقل والحجم ثابت.</p></div>`},
 {p:'rolling',src:'Chapter 5 · Review 13',k:'rev',q:`A 42.0-mm-thick plate made of low carbon steel is to be reduced to 34.0 mm in one pass in a rolling operation. As the thickness is reduced, the plate widens by 4%. The yield strength of the steel plate is 174 MPa and the tensile strength is 290 MPa. The entrance speed of the plate is 15.0 m/min. The roll radius is 325 mm and the rotational speed is 49.0 rev/min. Determine (a) the minimum required coefficient of friction that would make this rolling operation possible, (b) exit velocity of the plate, and (c) forward slip.`,
- in:{to:42,tf:34,w:100,sp:4,vo:15,R:325,N:49},vu:{vo:'m/min'},ask:['mumin','vf','s'],note:'العرض الفعلي ما يأثر (يختصر)، فاستخدمنا w = 100 mm. الـ Y و TS غير مطلوبين في هذه الأسئلة.'},
+ in:{to:42,tf:34,w:100,sp:4,vo:15,R:325,N:49},vu:{vo:'m/min'},ask:['mumin','vf','s'],note:'العرض الفعلي لا يؤثر (يُختصر)، فاستخدمنا w = 100 mm. الـ Y و TS غير مطلوبين في هذه الأسئلة.'},
 {p:'rolling',src:'Chapter 5 · Review 14',k:'rev',q:`A series of cold rolling operations are to be used to reduce the thickness of a plate from 50 mm down to 25 mm in a reversing two-high mill. Roll diameter = 700 mm and coefficient of friction between rolls and work = 0.15. The specification is that the draft is to be equal on each pass. Determine (a) minimum number of passes required, and (b) draft for each pass.`,
  in:{to:50,tf:25,D:700,mu:0.15},ask:['dmax','passes','dpp']},
 {p:'rolling',src:'Chapter 5 · Review 15 – 17',k:'rev',q:`A plate that is 250 mm wide and 25 mm thick is to be reduced in a single pass in a two-high rolling mill to a thickness of 20 mm. The roll has a radius = 500 mm, and its speed = 30 m/min. The work material has a strength coefficient = 240 MPa and a strain hardening exponent = 0.2. Determine (a) roll force, (b) roll torque, and (c) power. 16: Solve using a roll radius = 250 mm. 17: Solve assuming a cluster mill with working rolls of radius = 50 mm, and compare.`,
- in:{w:250,to:25,tf:20,R:'500, 250, 50',vr:30,K:240,n:0.2},vu:{vr:'m/min'},ask:['F','T','P'],note:'جدول المقارنة تحت الحل: كل ما صغر نصف القطر قلت القوة (∝ √R) والعزم (∝ R). القدرة ثابتة هنا لأن سرعة السطح ثابتة 30 m/min.'},
+ in:{w:250,to:25,tf:20,R:'500, 250, 50',vr:30,K:240,n:0.2},vu:{vr:'m/min'},ask:['F','T','P'],note:'جدول المقارنة تحت الحل: كلما صغر نصف القطر قلت القوة (∝ √R) والعزم (∝ R). القدرة ثابتة هنا لأن سرعة السطح ثابتة 30 m/min.'},
 {p:'rolling',src:'Chapter 5 · Review 18',k:'rev',q:`A single-pass rolling operation reduces a 20 mm thick plate to 18 mm. The starting plate is 200 mm wide. Roll radius = 250 mm and rotational speed = 12 rev/min. The work material has a strength coefficient = 600 MPa and a strain hardening exponent = 0.22. Determine (a) roll force, (b) roll torque, and (c) power required for this operation.`,
  in:{to:20,tf:18,w:200,R:250,N:12,K:600,n:0.22},ask:['F','T','P']},
 {p:'rolling',src:'Chapter 5 · Review 19',k:'rev',q:`A hot rolling mill has rolls of diameter = 610 mm. It can exert a maximum force = 1780 kN. The mill has a maximum horsepower = 75 kW. It is desired to reduce a 38 mm thick plate by the maximum possible draft in one pass. The starting plate is 254 mm wide. In the heated condition, the work material has a strength coefficient 138 MPa and a strain hardening exponent = zero. Determine (a) maximum possible draft, (b) associated true strain, and (c) maximum speed of the rolls for the operation.`,
  in:{D:610,F:1780,P:75,to:38,w:254,K:138,n:0},ask:['d','eps','N']},
 {p:'forging',src:'Slides · Example 1',k:'ex',q:`A cylindrical workpiece is subjected to a cold upset forging operation. The starting piece is 75 mm in height and 50 mm in diameter. It is reduced in the operation to a height of 36 mm. The work material has a flow curve defined by K = 350 MPa and n = 0.17. Assume a coefficient of friction of 0.1. Determine the force as the process begins, at intermediate heights of 62 mm, 49 mm, and at the final height of 36 mm.`,
- in:{Do:50,ho:75,h:'62, 49, 36',K:350,n:0.17,mu:0.1,yield:1},ask:['F'],note:'من السلايدات: F = 245,410 N (بداية الخضوع)، 649,303 N عند 62 mm، 955,642 N عند 49 mm، و 1,467,422 N عند 36 mm. الحل المفصل تحت للارتفاع النهائي 36 mm، والباقي في الجدول.'},
+ in:{Do:50,ho:75,h:'62, 49, 36',K:350,n:0.17,mu:0.1,yield:1},ask:['F'],note:'من السلايدات: F = 245,410 N (بداية الخضوع)، 649,303 N عند 62 mm، 955,642 N عند 49 mm، و 1,467,422 N عند 36 mm. الحل المفصل في الأسفل للارتفاع النهائي 36 mm، والباقي في الجدول.'},
 {p:'forging',src:'Chapter 6 · Review 16',k:'rev',q:`A cylindrical specimen made of annealed 4135 steel has a diameter of 150 mm and is 100 mm high. It is upset, at room temperature, by open-die forging with flat dies to a height of 50 mm. Assuming that the coefficient of friction is 0.2 and taking the values of strength coefficient (K) = 1015 MPa and strain hardening exponent (n) = 0.17, calculate the upsetting force required at the end of the forging stroke.`,
  in:{Do:150,ho:100,h:50,K:1015,n:0.17,mu:0.2},ask:['F']},
 {p:'forging',src:'Chapter 6 · Review 17',k:'rev',q:`A cylindrical part is warm upset forged in an open die. Do = 50 mm and ho = 40 mm. Final height = 20 mm. Coefficient of friction at the die-work interface = 0.20. The work material has a flow curve defined by: K = 600 MPa and n = 0.12. Determine the force in the operation (a) just as the yield point is reached (yield at strain = 0.002), (b) at h = 30 mm, and (c) at h = 20 mm. Ans: (a) F = 614,693 N; (b) F = 1,560,557 N; (c) F = 2,892,661 N.`,
@@ -1175,11 +1175,11 @@ const PR=[
 {p:'extrusion',src:'Chapter 7 · Review 14',k:'rev',q:`A billet that is 75 mm long with diameter = 35 mm is direct extruded to a diameter of 20 mm. For the work metal, K = 600 MPa and n = 0.25. In the Johnson extrusion strain equation, a = 0.8 and b = 1.4. Determine (a) extrusion ratio, (b) true strain (homogeneous deformation), (c) extrusion strain (Johnson strain), (d) ram pressure and force at L = 70, 60, 50, 40, 30, 20, and 10 mm, (e) make a graph between ram pressure and billet length during extrusion, and (f) ram pressure in case of indirect extrusion. Ans: (a) rx = 3.0625, (b) ε = 1.119, (c) εx = 2.367, (d) L = 70 mm: p = 3143.4 MPa, F = 3,024,321 N.`,
  mode:{type:'direct',shape:'solid'},in:{Do:35,Lo:75,Df:20,a:0.8,b:1.4,K:600,n:0.25,L:'70, 60, 50, 40, 30, 20, 10'},ask:['rx','eps','ex','p','F','pi']},
 {p:'extrusion',src:'Chapter 7 · Review 15',k:'rev',q:`A tube is backward extruded from an aluminum slug that is 50 mm in diameter. The final dimensions of the tube: De (external diameter) = 50 mm, Di (internal diameter) = 40 mm, and length = 100 mm. Determine (a) extrusion ratio, (b) length of starting slug required to achieve the final dimensions, (c) If the metal has flow curve parameters K = 400 MPa and n = 0.25, and the constants in the Johnson extrusion strain equation are: a = 0.8 and b = 1.5, determine the extrusion force.`,
- mode:{type:'indirect',shape:'tube'},in:{Do:50,De:50,Di:40,Lp:100,K:400,n:0.25,a:0.8,b:1.5},ask:['rx','Lo','F'],note:'Backward = Indirect، فما في حد 2L/Do. طول الـ slug المحسوب هو لجدار الأنبوب فقط.'},
+ mode:{type:'indirect',shape:'tube'},in:{Do:50,De:50,Di:40,Lp:100,K:400,n:0.25,a:0.8,b:1.5},ask:['rx','Lo','F'],note:'Backward = Indirect، فلا يوجد حد 2L/Do. طول الـ slug المحسوب هو لجدار الأنبوب فقط.'},
 {p:'extrusion',src:'Chapter 7 · Review 16',k:'rev',q:`A direct extrusion operation produces from a brass billet whose diameter = 125 mm and length = 350 mm a tube with the following dimensions: De = 125 mm, and Di = 115 mm. The flow curve parameters of the brass are K = 700 MPa and n = 0.35. In the Johnson strain equation, a = 0.7 and b = 1.4. Determine (a) the extrusion ratio, (b) the force required to drive the ram forward during extrusion at the point in the process when the billet length remaining in the container = 300 mm, and (c) the length of the extruded section at the end of the operation if the volume of the butt left in the container is 600,000 mm³.`,
  mode:{type:'direct',shape:'tube'},in:{Do:125,Lo:350,De:125,Di:115,K:700,n:0.35,a:0.7,b:1.4,L:300,Vb:600000},ask:['rx','F','Lp']},
 {p:'drawing',src:'Quiz 3 · FALL 26',k:'quiz',q:`A bar of initial diameter 90 mm is drawn with a draft of 12 mm. The draw die has an entrance angle of 10°, and the coefficient of friction at the work–die interface is 0.08. The metal has a strength coefficient K = 130 MPa and a strain-hardening exponent n = 0.1. Determine: 1. the area reduction, 2. the draw stress, 3. the draw force required, 4. the power required, if the exit velocity is 3 m/min, 5. the draw force, if the die entrance angle is changed to 20°.`,
- in:{Do:90,d:12,al:'10, 20',mu:0.08,K:130,n:0.1,v:3},vu:{v:'m/min'},ask:['r','sd','F','P'],note:'الحل المفصل لـ α = 10°، والجزء (5) لـ α = 20° في جدول المقارنة تحت.'},
+ in:{Do:90,d:12,al:'10, 20',mu:0.08,K:130,n:0.1,v:3},vu:{v:'m/min'},ask:['r','sd','F','P'],note:'الحل المفصل لـ α = 10°، والجزء (5) لـ α = 20° في جدول المقارنة في الأسفل.'},
 {p:'drawing',src:'Quiz 3 · SPRING 25',k:'quiz',q:`A spool of copper wire has a starting diameter of 2.6 mm. It is drawn through a die with an opening that is 2.0 mm. The entrance angle of the die = 17°. Coefficient of friction at the work-die interface is 0.1. The pure copper has a strength coefficient = 320 MPa and a strain hardening coefficient = 0.4. The operation is performed at room temperature. Determine (a) area reduction, (b) draw stress and draw force, and (c) power to perform the operation if exit velocity = 15 m/s.`,
  in:{Do:2.6,Df:2,al:17,mu:0.1,K:320,n:0.4,v:15},ask:['r','sd','F','P']},
 {p:'drawing',src:'Quiz 3 · FALL 24',k:'quiz',q:`A spool of copper wire has a starting diameter of 2.5 mm. It is drawn through a die with an opening that is 2.0 mm. The entrance angle of the die = 15°. Coefficient of friction at the work-die interface is 0.08. The pure copper has a strength coefficient = 310 MPa and a strain hardening coefficient = 0.4. The operation is performed at room temperature. Determine (a) area reduction, (b) draw stress and draw force, and (c) power to perform the operation if exit velocity = 18 m/s.`,
@@ -1218,7 +1218,7 @@ PR.unshift(
 {p:'pci',src:'Chapter 2 · Review 35',k:'rev',q:`A plastic extrusion process produces tubes with a mean outside diameter = 25.5 mm and σ = 0.40 mm. Determine the process capability.`,in:{mu:25.5,sig:0.4},ask:['lo','hi']},
 /* ---- CASTING ---- */
 {p:'sprue',src:'Midterm · FALL 26 · FALL 24',k:'mid',q:`A molten metal is poured into the pouring cup of a sand mold at a steady rate of 250 cm³/s. The molten metal overflows the pouring cup and flows into the downsprue. The cross section of the sprue is round, with a diameter at the top = 2 cm. If the sprue is 15 cm long, determine: (a) the proper diameter at its base so as to maintain the same volume flow rate, and (b) indicate the flow state of the molten metal if its density = 7.14 g/cm³ and viscosity = 0.0075 N.s/m².`,
- in:{Q:250,D1:2,h:15,rho:7.14,eta:0.0075},ask:['v2','D2','Re'],note:'لو اعتبرنا سرعة القمة صفر (طريقة Groover): v₂ = 171.6 cm/s و D₂ = 1.36 cm. الطريقة المعتمدة هنا تستخدم v₁ = Q/A₁ لأن قطر القمة معطى.'},
+ in:{Q:250,D1:2,h:15,rho:7.14,eta:0.0075},ask:['v2','D2','Re'],note:'إذا اعتبرنا سرعة القمة صفراً (طريقة Groover): v₂ = 171.6 cm/s و D₂ = 1.36 cm. الطريقة المعتمدة هنا تستخدم v₁ = Q/A₁ لأن قطر القمة معطى.'},
 {p:'sprue',src:'Midterm · SPRING 26 · SPRING 24',k:'mid',q:`Molten metal is poured into the pouring cup of a sand mold at a steady rate of 1200 cm³/s. The molten metal overflows the pouring cup and flows into the sprue. The cross section of the sprue is round, with a diameter at the top = 4 cm. If the sprue is 25 cm long, determine: (1) the proper diameter at its base so as to maintain the same volume flow rate, and (2) indicate the flow state of the molten metal if its density = 2.72 g/cm³ and viscosity = 0.005 N.s/m².`,
  in:{Q:1200,D1:4,h:25,rho:2.72,eta:0.005},ask:['v2','D2','Re']},
 {p:'sprue',src:'Midterm · FALL 23',k:'mid',q:`The desired volume flow rate of molten metal into a mold is 0.015 m³/min. The top of the sprue has a diameter of 25 mm and its length is 180 mm. (i) What is the velocity and (ii) diameter at the bottom of the sprue? (iii) What is the Reynolds number if the metal is aluminum with viscosity 0.004 N.s/m² and density 2.7 g/cm³? (iv) Indicate the flow character.`,
@@ -1230,11 +1230,11 @@ PR.unshift(
 {p:'sprue',src:'Chapter 3 · Review 18 / 20',k:'rev',q:`The length of the sprue leading into the runner of a mold = 200 mm. The cross-sectional area at the base of the sprue = 400 mm². The volume of the mold cavity = 0.0012 m³. Determine (a) the velocity of the molten metal flowing through the base of the sprue, (b) volume rate of flow, and (c) time required to fill the mold cavity.`,
  in:{h:200,A2:400,V:0.0012},vu:{h:'mm',A2:'mm²',V:'m³'},ask:['v2','Q','MFT']},
 {p:'sprue',src:'Chapter 3 · Review 19 / 21',k:'rev',q:`The flow rate of liquid metal into the sprue of a mold = 0.8 L/sec. The cross-sectional area at the top of the sprue = 750 mm², and its length = 175 mm. What area should be used at the base of the sprue to avoid aspiration of the molten metal?`,
- in:{Q:0.8,A1:750,h:175,z1:1},vu:{Q:'L/s',A1:'mm²',h:'mm'},ask:['v2','A2'],note:'الحل هنا بفرض v₁ = 0 (المعدن داخل من حوض الصب). لو حسبنا سرعة القمة v₁ = Q/A₁ تطلع A₂ ≈ 374 mm². في الحالتين A₂ أصغر من 750 mm²، يعني المصب لازم يكون مسلوب.'},
+ in:{Q:0.8,A1:750,h:175,z1:1},vu:{Q:'L/s',A1:'mm²',h:'mm'},ask:['v2','A2'],note:'الحل هنا بفرض v₁ = 0 (المعدن داخل من حوض الصب). وإذا حسبنا سرعة القمة v₁ = Q/A₁ تكون A₂ ≈ 374 mm². في الحالتين A₂ أصغر من 750 mm²، أي يجب أن يكون المصب مسلوباً.'},
 {p:'sprue',src:'Chapter 3 · Review 22',k:'rev',q:`Molten metal is poured into the pouring cup of a sand mold at a steady rate of 500 cm³/s. The molten metal overflows the pouring cup and flows into the sprue. The cross section of the sprue is round, with a diameter at the top = 3.4 cm. If the sprue is 22 cm long, determine the proper diameter at its base so as to maintain the same volume flow rate.`,
  in:{Q:500,D1:3.4,h:22},ask:['v2','D2']},
 {p:'solid',src:'Midterm · FALL 26',k:'mid',q:`A cylindrical riser is to be designed for a sand casting mold. The casting is a rectangular plate, with length = 220 mm, width = 110 mm, and thickness = 20 mm. If the total solidification time of the casting itself is known to be 2.8 min, determine the diameter of the riser. The cylinder of the riser will have a diameter-to-height ratio = 0.8.`,
- mode:{shape:'plate',riser:'cyl',lu:'mm',tu:'min'},in:{L:220,W:110,t:20,ts:2.8,fac:1.25,k:0.8},ask:['Cm','Dr','Hr'],note:'الرايزر لازم يتصلب بعد الصبة بـ 25% (t = 1.25 × 2.8 = 3.5 min).'},
+ mode:{shape:'plate',riser:'cyl',lu:'mm',tu:'min'},in:{L:220,W:110,t:20,ts:2.8,fac:1.25,k:0.8},ask:['Cm','Dr','Hr'],note:'يجب أن يتصلب الرايزر بعد الصبة بـ 25% (t = 1.25 × 2.8 = 3.5 min).'},
 {p:'solid',src:'Midterm · SPRING 24',k:'mid',q:`A cylindrical riser is to be designed for a sand casting mold. The casting is a rectangular plate, with length = 300 mm, width = 200 mm, and thickness = 25 mm. If the total solidification time of the casting = 3.8 min, determine the diameter of the riser so that it will take 25% longer for the riser to solidify. The cylinder of the riser has a diameter-to-height ratio = 1.0.`,
  mode:{shape:'plate',riser:'cyl',lu:'mm',tu:'min'},in:{L:300,W:200,t:25,ts:3.8,fac:1.25,k:1},ask:['Cm','Dr','Hr']},
 {p:'solid',src:'Slides · Example 5',k:'ex',q:`A cylindrical riser must be designed for a sand-casting mold. The casting itself is a steel rectangular plate with dimensions 7.5 cm × 12.5 cm × 2.0 cm. Previous observations have indicated that the total solidification time (ts) for this casting = 1.6 min. The cylinder for the riser will have a diameter-to-height ratio = 1.0. Determine the dimensions of the riser so that its ts = 2.0 min.`,
@@ -1256,17 +1256,17 @@ PR.unshift(
 {p:'comp',src:'Slides · Example 4',k:'ex',q:`Three pieces being cast have the same volume but different shapes. One is a sphere, one a cube, and the other a cylinder with a height equal to its diameter. Which piece will solidify the fastest and which one the slowest? Use n = 2.`,
  mode:{basis:'vol',lu:'cm',tu:'min'},in:{r:1,n:2},ask:['VAs','VAc','VAy'],note:'في السلايد: الكرة t = 0.043 Cm، المكعب 0.028 Cm، الأسطوانة 0.033 Cm. المكعب أسرع والكرة أبطأ.'},
 {p:'comp',src:'Chapter 3 · Review 27',k:'rev',q:`Compare (1) a sphere with diameter 10 cm, (2) a cylinder with diameter and length both = 10 cm, and (3) a cube with 10 cm each side. (a) Determine the relative solidification times, (b) which geometric element would make the best riser? (c) If the mold constant = 3.5 min/cm², compute the total solidification time for each casting.`,
- mode:{basis:'size',lu:'cm',tu:'min'},in:{d:10,r:1,Cm:3.5},ask:['tss','tsc','tsy'],note:'الثلاثة لهم نفس V/A = d/6، فنفس الزمن. بس الكرة تستخدم أقل معدن.'},
+ mode:{basis:'size',lu:'cm',tu:'min'},in:{d:10,r:1,Cm:3.5},ask:['tss','tsc','tsy'],note:'للأشكال الثلاثة نفس V/A = d/6، فالزمن نفسه. لكن الكرة تستخدم أقل كمية من المعدن.'},
 {p:'comp',src:'Chapter 3 · Review 28',k:'rev',q:`A sphere, a cube and a cylinder (length-to-diameter ratio = 1.0) each have volume = 1000 cm³. (a) Determine the relative solidification times, (b) which would make the best riser? (c) If the mold constant = 3.5 min/cm², compute the total solidification time for each.`,
  mode:{basis:'vol',lu:'cm',tu:'min'},in:{V:1000,r:1,Cm:3.5},ask:['tss','tsc','tsy']},
-{p:'solid',src:'Chapter 3 · Review 25',k:'rev',q:`A cylindrical riser is to be used for a sand-casting mold. For a given cylinder volume, determine the diameter-to-length ratio that will maximize the time to solidify.`,chk:[{h:'D/L',v:1}],static:`<div class="cans"><p>نبغى أكبر V/A، يعني أقل مساحة A لنفس الحجم V:</p><div data-tex="V=\\frac{\\pi}{4}D^2L\\Rightarrow L=\\frac{4V}{\\pi D^2}\\quad,\\quad A=\\frac{\\pi}{2}D^2+\\pi DL=\\frac{\\pi}{2}D^2+\\frac{4V}{D}" data-disp="1"></div><div data-tex="\\frac{dA}{dD}=\\pi D-\\frac{4V}{D^2}=0\\Rightarrow \\pi D^3=4V=\\pi D^2L\\Rightarrow D=L" data-disp="1"></div><p><b>الجواب: D/L = 1</b>، يعني القطر يساوي الطول.</p></div>`},
+{p:'solid',src:'Chapter 3 · Review 25',k:'rev',q:`A cylindrical riser is to be used for a sand-casting mold. For a given cylinder volume, determine the diameter-to-length ratio that will maximize the time to solidify.`,chk:[{h:'D/L',v:1}],static:`<div class="cans"><p>نريد أكبر V/A، أي أقل مساحة A لنفس الحجم V:</p><div data-tex="V=\\frac{\\pi}{4}D^2L\\Rightarrow L=\\frac{4V}{\\pi D^2}\\quad,\\quad A=\\frac{\\pi}{2}D^2+\\pi DL=\\frac{\\pi}{2}D^2+\\frac{4V}{D}" data-disp="1"></div><div data-tex="\\frac{dA}{dD}=\\pi D-\\frac{4V}{D^2}=0\\Rightarrow \\pi D^3=4V=\\pi D^2L\\Rightarrow D=L" data-disp="1"></div><p><b>الجواب: D/L = 1</b>، أي أن القطر يساوي الطول.</p></div>`},
 {p:'heat',src:'Slides · Example 1',k:'ex',q:`One cubic meter (1 m³) of a certain eutectic alloy is heated in a crucible from room temperature to 100°C above its melting point for casting. The alloy's density = 7.5 g/cm³, melting point = 800°C, specific heat = 0.44 J/g.°C in the solid state and 0.29 J/g.°C in the liquid state; and heat of fusion = 160 J/g. How much heat energy must be added to accomplish the heating, assuming no losses?`,
  in:{V:1,rho:7.5,Tm:800,dT:100,Cs:0.44,Cl:0.29,Hf:160},vu:{V:'m³'},ask:['H'],note:'في السلايدات الجواب مكتوب 3335 × 10⁶ J، لكن التعويض الصحيح: 7.5 × 10⁶ × {0.44(775) + 160 + 0.29(100)} = 7.5 × 10⁶ × 530 = 3975 × 10⁶ J.'},
 /* ---- FORMING BASICS ---- */
 {p:'flow',src:'Midterm · FALL 26',k:'mid',q:`A tensile test is carried out at room temperature to determine the strength coefficient (K) and strain-hardening exponent (n) for a certain metal. Two points were selected within the strain-hardening range: (1) true stress = 210 MPa and true strain = 0.24, and (2) true stress = 280 MPa and true strain = 0.46. Determine (a) the strength coefficient and strain-hardening exponent, (b) if the temperature were increased to 300 °C, how would you expect the values of (K) and (n) to change?`,
  in:{s1:210,e1:0.24,s2:280,e2:0.46},ask:['n','K']},
 {p:'flow',src:'Slides · Example 1',k:'ex',q:`In a tensile test, two pairs of values of stress and strain were measured for the specimen metal after it had yielded: (1) true stress = 217 MPa and true strain = 0.35, and (2) true stress = 259 MPa and true strain = 0.68. Based on these data points, determine the strength coefficient and strain-hardening exponent.`,
- in:{s1:217,e1:0.35,s2:259,e2:0.68},ask:['n','K'],note:'في السلايدات طلع n = 0.2035 و K = 269 MPa بسبب خطأ حسابي (كتبوا 0.5449 بدل 0.4559). الحل الصحيح: (0.4559 − 0.1675)n = 0.0768 ⇒ n = 0.266 و K = 287 MPa.'},
+ in:{s1:217,e1:0.35,s2:259,e2:0.68},ask:['n','K'],note:'في السلايدات ظهر n = 0.2035 و K = 269 MPa بسبب خطأ حسابي (كتبوا 0.5449 بدل 0.4559). الحل الصحيح: (0.4559 − 0.1675)n = 0.0768 ⇒ n = 0.266 و K = 287 MPa.'},
 {p:'flow',src:'Chapter 4 · Review 1',k:'rev',q:`In the flow curve for pure aluminum, the strength coefficient = 175 MPa and strain-hardening exponent = 0.20. In a forming operation, the final true strain = 0.75. Determine the flow stress and average flow stress that the metal experienced at this strain.`,in:{K:175,n:0.2,eps:0.75},ask:['Yf','Yfa']},
 {p:'flow',src:'Chapter 4 · Review 2',k:'rev',q:`Austenitic stainless steel has a flow curve with strength coefficient = 1200 MPa and strain-hardening exponent = 0.40. A tensile test specimen with gage length = 100 mm is stretched to a length = 145 mm. Determine the flow stress and average flow stress that the metal experienced during this deformation.`,in:{K:1200,n:0.4,Lo:100,L:145},ask:['eps','Yf','Yfa']},
 {p:'flow',src:'Chapter 4 · Review 3',k:'rev',q:`The flow curve for annealed copper: strength coefficient = 300 MPa and strain-hardening exponent = 0.50. Determine the average flow stress if the metal is stressed to a value equal to its strength coefficient K.`,in:{K:300,n:0.5,sig:300},ask:['eps','Yfa']},
@@ -1297,14 +1297,14 @@ function grade(t,raw){if(!String(raw).trim())return{s:'empty'};const x=normNum(r
   if(r<=0.02)return{s:'ok'};if(r<=0.05)return{s:'close'};
   for(const f of[1e3,1e-3,1e6,1e-6,1e9,1e-9])if(rel(x*f,v)<=0.02)return{s:'unit'};
   if(rel(-x,v)<=0.02)return{s:'sign'};return{s:'bad'}}
-const GMSG={ok:'✅ صح',close:'🟡 قريب جداً، راجع التقريب',unit:'🔁 الرقم صح بس الوحدة مختلفة',sign:'± الرقم صح بس الإشارة غلط',bad:'❌ غلط، حاول مرة ثانية',nan:'⚠️ هذا ليس رقماً، اكتب الناتج بالأرقام',empty:'—'};
-function buildSelf(q,box){const T=chkTargets(q);if(!T.length){box.innerHTML='<p class="hint">ما في نواتج رقمية لهذي المسألة.</p>';return}
+const GMSG={ok:'✅ صحيح',close:'🟡 قريب جداً، راجع التقريب',unit:'🔁 الرقم صحيح لكن الوحدة مختلفة',sign:'± الرقم صحيح لكن الإشارة خاطئة',bad:'❌ خطأ، حاول مرة أخرى',nan:'⚠️ هذا ليس رقماً، اكتب الناتج بالأرقام',empty:'—'};
+function buildSelf(q,box){const T=chkTargets(q);if(!T.length){box.innerHTML='<p class="hint">لا توجد نواتج رقمية لهذه المسألة.</p>';return}
   box.innerHTML=`<p class="hint" style="margin-top:0">اكتب النواتج النهائية</p><div class="sgrid">${T.map((t,i)=>`<label class="sf"><span class="sh"><bdi dir="ltr">${t.h}</bdi>${t.a?` <small>${t.a}</small>`:''}</span><span class="sin">${t.opts?`<select data-i="${i}" aria-label="${t.a||'answer'}"><option value="">اختر…</option>${t.opts.map((o,j)=>`<option value="${j+1}">${o}</option>`).join('')}</select>`:`<input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" dir="ltr" data-i="${i}" aria-label="${t.a||'answer'}">${t.u?`<b dir="ltr">${sup(t.u)}</b>`:''}`}</span><span class="sm"></span></label>`).join('')}</div><div class="acts"><button class="btn gold" type="button" data-s="go">صحّح</button><button class="btn ghost" type="button" data-s="clr">امسح</button></div><div class="sres2"></div>`;
   box.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;
     if(b.dataset.s==='clr'){$$('input,select',box).forEach(i=>i.value='');$$('.sf',box).forEach(f=>f.className='sf');$$('.sm',box).forEach(m=>m.textContent='');$('.sres2',box).textContent='';return}
     let ok=0,filled=0;$$('input,select',box).forEach(inp=>{const t=T[+inp.dataset.i];const g=t.opts?{s:inp.value===''?'empty':(+inp.value===t.v?'ok':'bad')}:grade(t,inp.value);const f=inp.closest('.sf');f.className='sf '+g.s;$('.sm',f).textContent=g.s==='empty'?'':GMSG[g.s];if(g.s!=='empty')filled++;if(g.s==='ok'||g.s==='close')ok++});
-    const r=$('.sres2',box);if(!filled){r.textContent='اكتب إجابتك أول.';return}
-    if(ok===T.length){r.innerHTML='<b>كل النواتج صحيحة 👏</b>';celebrate()}else r.innerHTML=`<b>${ok} من ${T.length} صحيحة.</b> ${filled<T.length?'في خانات فاضية. ':''}تقدر تفتح «عرض الإجابة» وتقارن خطواتك.`});
+    const r=$('.sres2',box);if(!filled){r.textContent='اكتب إجابتك أولاً.';return}
+    if(ok===T.length){r.innerHTML='<b>كل النواتج صحيحة 👏</b>';celebrate()}else r.innerHTML=`<b>${ok} من ${T.length} صحيحة.</b> ${filled<T.length?'توجد خانات فارغة. ':''}يمكنك فتح «عرض الإجابة» ومقارنة خطواتك.`});
   box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('[data-s=go]',box).click()}})}
 function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){return}
   const o=document.createElement('div');o.className='cele';o.setAttribute('aria-hidden','true');
@@ -1314,7 +1314,7 @@ function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 
 function buildProblems(){
   const sec=document.createElement('section');sec.className='panel';sec.id='p-problems';sec.setAttribute('role','tabpanel');
-  sec.innerHTML=`<div class="ph"><div><h2><span class="en">Problems</span> · بنك المسائل</h2><p>أسئلة التصميم من الكويزات، الميدات، أمثلة السلايدات، ومسائل نهاية الشابتر. حاول تحلها بنفسك أول، واضغط «صحّح حلّك» واكتب نواتجك عشان تتصحح تلقائياً، أو «عرض الإجابة» للحل كامل.</p></div></div>
+  sec.innerHTML=`<div class="ph"><div><h2><span class="en">Problems</span> · بنك المسائل</h2><p>أسئلة التصميم من الكويزات، الميدات، أمثلة السلايدات، ومسائل نهاية الشابتر. حاول حلها بنفسك أولاً، ثم اضغط «صحّح حلّك» واكتب نواتجك لتُصحَّح تلقائياً، أو «عرض الإجابة» للحل كاملاً.</p></div></div>
   <div class="pf" id="fp">${[['all','الكل'],...TOP.filter(t=>t[0]!=='problems').map(t=>[t[0],t[2]])].map(([k,t],i)=>`<button class="chip" type="button" data-fp="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
   <div class="pf" id="fk">${[['all','كل المصادر'],['quiz','الكويزات'],['mid','الميدات'],['ex','الأمثلة'],['rev','نهاية الشابتر']].map(([k,t],i)=>`<button class="chip" type="button" data-fk="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
   <div class="pcount" id="pcount"></div><div class="plist" id="plist"></div>`;
@@ -1331,7 +1331,7 @@ function buildProblems(){
       if(b.dataset.a==='calc'){const Q=q.parts?{...q.parts[0],vu:q.parts[0].vu||q.vu}:q;go(q.p);loadInputs(q.p,Q);window.scrollTo({top:0,behavior:'smooth'})}});
     list.appendChild(c)});
   const filt=()=>{const fp=$('[data-fp][aria-pressed=true]',sec).dataset.fp,fk=$('[data-fk][aria-pressed=true]',sec).dataset.fk;let n=0;
-    $$('.pc',sec).forEach(c=>{const ok=(fp==='all'||c.dataset.p===fp)&&(fk==='all'||c.dataset.k===fk);c.style.display=ok?'':'none';n+=ok});$('#pcount').textContent=n?`${n} سؤال`:(fk==='mid'&&['rolling','forging','extrusion','drawing'].includes(fp)?'الميدات تغطي الشابترات 1 إلى 4، فما جت فيها أسئلة لهذي العملية.':(fp==='rough'?'ما جت أسئلة حسابية لخشونة السطح في الاختبارات أو السلايدات. جرّب «إنشاء مسألة» في الحاسبة.':'ما في أسئلة هنا.'))};
+    $$('.pc',sec).forEach(c=>{const ok=(fp==='all'||c.dataset.p===fp)&&(fk==='all'||c.dataset.k===fk);c.style.display=ok?'':'none';n+=ok});$('#pcount').textContent=n?`${n} سؤال`:(fk==='mid'&&['rolling','forging','extrusion','drawing'].includes(fp)?'الميدات تغطي الشابترات 1 إلى 4، فلم ترد فيها أسئلة لهذه العملية.':(fp==='rough'?'لم ترد أسئلة حسابية لخشونة السطح في الاختبارات أو السلايدات. جرّب «إنشاء مسألة» في الحاسبة.':'لا توجد أسئلة هنا.'))};
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-fp],[data-fk]');if(!b)return;const at=b.dataset.fp?'data-fp':'data-fk';$$(`[${at}]`,sec).forEach(x=>x.setAttribute('aria-pressed',x===b));filt()});
   filt()}
 
@@ -1367,21 +1367,21 @@ PR.push(
 {p:'forging',src:ZQ+'Quiz 3 · FALL 21',k:'quiz',q:`A metal component is in the form of a solid cylinder of diameter 1524 mm. Using the operation of upsetting, its height is reduced from 1016 mm to 508 mm. What will be the force at the end of the upsetting operation? Material constants for plastic deformation of the cylinder are 1015 MPa and 0.17. Coefficient of friction between the punch and the cylinder is 0.2.`,
  in:{Do:1524,ho:1016,h:508,K:1015,n:0.17,mu:0.2},ask:['F']},
 {p:'extrusion',src:ZQ+'Quiz 4 · SPRING 21',k:'quiz',q:`An L-shaped structural section (two legs, each 50 mm × 12 mm, so A<sub>f</sub> = 1200 mm²) is direct extruded from an aluminum 6061-T6 billet of length 250 mm and diameter 88 mm. Die angle is 90°. Determine (a) extrusion ratio, and (b) length of the extruded section if the butt remaining in the container at the end of the ram stroke is 25 mm.`,chk:[{h:'r<sub>x</sub>',v:5.068},{h:'L',u:'mm',v:1140.4}],
- static:`<div class="cans"><p>(a) نسبة البثق:</p><div data-tex="A_o=\\frac{\\pi(88)^2}{4}=6082.1\\ \\text{mm}^2\\quad,\\quad A_f=2(12\\times50)=1200\\ \\text{mm}^2" data-disp="1"></div><div data-tex="r_x=\\frac{A_o}{A_f}=\\frac{6082.1}{1200}=5.068" data-disp="1"></div><p>(b) الحجم ثابت: الحجم اللي انبثق = حجم البليت − حجم الـ butt:</p><div data-tex="V_2=A_o(L_o-L_{butt})=6082.1(250-25)=1{,}368{,}478\\ \\text{mm}^3" data-disp="1"></div><div data-tex="L=\\frac{V_2}{A_f}=\\frac{1{,}368{,}478}{1200}=1140.4\\ \\text{mm}" data-disp="1"></div><div class="final">r<sub>x</sub> = 5.068 · L = 1140.4 mm</div></div>`},
+ static:`<div class="cans"><p>(a) نسبة البثق:</p><div data-tex="A_o=\\frac{\\pi(88)^2}{4}=6082.1\\ \\text{mm}^2\\quad,\\quad A_f=2(12\\times50)=1200\\ \\text{mm}^2" data-disp="1"></div><div data-tex="r_x=\\frac{A_o}{A_f}=\\frac{6082.1}{1200}=5.068" data-disp="1"></div><p>(b) الحجم ثابت: الحجم المبثوق = حجم البليت − حجم الـ butt:</p><div data-tex="V_2=A_o(L_o-L_{butt})=6082.1(250-25)=1{,}368{,}478\\ \\text{mm}^3" data-disp="1"></div><div data-tex="L=\\frac{V_2}{A_f}=\\frac{1{,}368{,}478}{1200}=1140.4\\ \\text{mm}" data-disp="1"></div><div class="final">r<sub>x</sub> = 5.068 · L = 1140.4 mm</div></div>`},
 {p:'extrusion',src:ZQ+'Quiz 4 · FALL 21',k:'quiz',q:`A cylindrical billet (3-in long, 1.5-in diameter) is extruded to a diameter of 0.375-in at a ram speed of 20 in/min, using a 90° die. Empirical constants a and b are 0.8 and 1.5 respectively. Metal flow constants are 75,000 psi and 0.25. Using average flow stress, determine the ram pressure, ram force, and power (hp). Note: 1 hp = 550 ft-lb/sec.`,chk:[{h:'p',u:'psi',v:693628},{h:'F',u:'lb',v:1225741},{h:'P',u:'hp',v:61.9}],
- static:`<div class="cans"><p>بثق مباشر (Direct) بقالب 90°، فنستخدم معادلة جونسون مع حد الاحتكاك، وأكبر ضغط في بداية الشوط (L = L<sub>o</sub> = 3 in):</p><div data-tex="r_x=\\frac{D_o^2}{D_f^2}=\\left(\\frac{1.5}{0.375}\\right)^2=16\\quad,\\quad \\varepsilon=\\ln r_x=2.773" data-disp="1"></div><div data-tex="\\bar{Y}_f=\\frac{K\\varepsilon^n}{1+n}=\\frac{75{,}000(2.773)^{0.25}}{1.25}=77{,}423\\ \\text{psi}" data-disp="1"></div><div data-tex="\\varepsilon_x=a+b\\ln r_x=0.8+1.5(2.773)=4.959" data-disp="1"></div><div data-tex="p=\\bar{Y}_f\\left(\\varepsilon_x+\\frac{2L}{D_o}\\right)=77{,}423\\left(4.959+\\frac{2(3)}{1.5}\\right)=693{,}628\\ \\text{psi}" data-disp="1"></div><div data-tex="F=pA_o=693{,}628\\times\\frac{\\pi}{4}(1.5)^2=1{,}225{,}741\\ \\text{lb}" data-disp="1"></div><div data-tex="v=\\frac{20}{12\\times60}=0.02778\\ \\text{ft/s}\\quad,\\quad P=\\frac{Fv}{550}=\\frac{1{,}225{,}741(0.02778)}{550}=61.9\\ \\text{hp}" data-disp="1"></div><div class="final">p = 693,628 psi · F = 1,225,741 lb · P = 61.9 hp</div></div>`},
+ static:`<div class="cans"><p>بثق مباشر (Direct) بقالب 90°، فنستخدم معادلة جونسون مع حد الاحتكاك، وأكبر ضغط يكون في بداية الشوط (L = L<sub>o</sub> = 3 in):</p><div data-tex="r_x=\\frac{D_o^2}{D_f^2}=\\left(\\frac{1.5}{0.375}\\right)^2=16\\quad,\\quad \\varepsilon=\\ln r_x=2.773" data-disp="1"></div><div data-tex="\\bar{Y}_f=\\frac{K\\varepsilon^n}{1+n}=\\frac{75{,}000(2.773)^{0.25}}{1.25}=77{,}423\\ \\text{psi}" data-disp="1"></div><div data-tex="\\varepsilon_x=a+b\\ln r_x=0.8+1.5(2.773)=4.959" data-disp="1"></div><div data-tex="p=\\bar{Y}_f\\left(\\varepsilon_x+\\frac{2L}{D_o}\\right)=77{,}423\\left(4.959+\\frac{2(3)}{1.5}\\right)=693{,}628\\ \\text{psi}" data-disp="1"></div><div data-tex="F=pA_o=693{,}628\\times\\frac{\\pi}{4}(1.5)^2=1{,}225{,}741\\ \\text{lb}" data-disp="1"></div><div data-tex="v=\\frac{20}{12\\times60}=0.02778\\ \\text{ft/s}\\quad,\\quad P=\\frac{Fv}{550}=\\frac{1{,}225{,}741(0.02778)}{550}=61.9\\ \\text{hp}" data-disp="1"></div><div class="final">p = 693,628 psi · F = 1,225,741 lb · P = 61.9 hp</div></div>`},
 {p:'sprue',src:ZQ+'Midterm · FALL 21',k:'mid',q:`Pure aluminum is being poured into a sand mold. The metal level in the pouring basin is 25.4 cm above the metal level in the mold, and the runner is circular with a 1.016 cm diameter. Density and viscosity of pure aluminum at 700°C are 2700 kg/m³ and 0.0015 N·s/m². What is the velocity and rate of the flow of the metal into the mold? Is the flow turbulent or laminar? Any comments?`,
- in:{h:25.4,D2:1.016,rho:2.7,eta:0.0015},ask:['v2','Q','Re'],note:'Re > 20,000 يعني سريان مضطرب جداً: ممكن يسحب هواء (aspiration) أو يكسر القالب، فلازم نقلل سرعة الصب أو نغير قطر المصب.'},
+ in:{h:25.4,D2:1.016,rho:2.7,eta:0.0015},ask:['v2','Q','Re'],note:'Re > 20,000 أي سريان مضطرب جداً: قد يسحب الهواء (aspiration) أو يكسر القالب، فيجب تقليل سرعة الصب أو تغيير قطر المصب.'},
 {p:'sprue',src:ZQ+'Tutorial 1 · SPRING 21',k:'ex',q:`The downsprue leading into the runner of a certain mold has a length of 175 mm. The cross-sectional area at the base of the sprue is 400 mm². The mold cavity has a volume of 0.001 m³. Determine (i) the velocity of the molten metal flowing through the base of the downsprue, (ii) the volume rate of flow, and (iii) the time required to fill the mold cavity.`,
  in:{h:175,A2:400,V:0.001},vu:{h:'mm',A2:'mm²',V:'m³'},ask:['v2','Q','MFT']},
 {p:'solid',src:ZQ+'Tutorial 1 · SPRING 21',k:'ex',q:`A steel casting has a cylindrical geometry with 10 cm diameter and weighs 9 kg. This casting takes 6 min to completely solidify. Another cylindrical-shaped casting with the same diameter-to-length ratio weighs 5.4 kg. This casting is made of the same steel, and the same conditions of mold and pouring were used. Determine the mold constant in Chvorinov's rule. Density of steel is 7850 kg/m³.`,
- mode:{shape:'cyl',riser:'none',lu:'cm',tu:'min'},in:{D:10,H:14.6,ts:6},ask:['VA','Cm'],note:'أول شي نطلع الطول من الكتلة: V = m/ρ = 9/0.00785 = 1146.5 cm³ = (π/4)(10)²L ⇒ L = 14.6 cm. معلومة الصبة الثانية (5.4 kg) ما نحتاجها.'},
+ mode:{shape:'cyl',riser:'none',lu:'cm',tu:'min'},in:{D:10,H:14.6,ts:6},ask:['VA','Cm'],note:'أولاً نحسب الطول من الكتلة: V = m/ρ = 9/0.00785 = 1146.5 cm³ = (π/4)(10)²L ⇒ L = 14.6 cm. معلومة الصبة الثانية (5.4 kg) لا نحتاجها.'},
 {p:'xr',src:ZQ+'Midterm · SPRING 21',k:'mid',q:`A random sample of six batteries is selected from the output and the voltage of each battery is measured. Data from 16 samples: x̄ (V): 4.99, 4.87, 4.85, 5.26, 5.09, 5.02, 5.13, 5.09, 5.01, 5.19, 5.40, 5.15, 5.00, 4.89, 4.99, 5.05. R (V): 0.41, 0.57, 0.59, 0.74, 0.74, 0.21, 0.56, 0.92, 0.49, 0.56, 0.44, 0.63, 0.35, 0.45, 0.54, 0.33. (a) Which control chart? (b) Centerline? (c) LCL and UCL? (f) Is the system under control?`,
- in:{n:6,xs:'4.99, 4.87, 4.85, 5.26, 5.09, 5.02, 5.13, 5.09, 5.01, 5.19, 5.40, 5.15, 5.00, 4.89, 4.99, 5.05',Rs:'0.41, 0.57, 0.59, 0.74, 0.74, 0.21, 0.56, 0.92, 0.49, 0.56, 0.44, 0.63, 0.35, 0.45, 0.54, 0.33'},ask:['xbb','Rb','LCLx','UCLx','LCLr','UCLr'],note:'(a) مخطط x̄ و R لأن الجهد يُقاس (variables). (f) لا، العينة 11 (5.40) فوق UCL، فلازم المهندس يدور على السبب ويشيله.'},
+ in:{n:6,xs:'4.99, 4.87, 4.85, 5.26, 5.09, 5.02, 5.13, 5.09, 5.01, 5.19, 5.40, 5.15, 5.00, 4.89, 4.99, 5.05',Rs:'0.41, 0.57, 0.59, 0.74, 0.74, 0.21, 0.56, 0.92, 0.49, 0.56, 0.44, 0.63, 0.35, 0.45, 0.54, 0.33'},ask:['xbb','Rb','LCLx','UCLx','LCLr','UCLr'],note:'(a) مخطط x̄ و R لأن الجهد يُقاس (variables). (f) لا، العينة 11 (5.40) فوق UCL، فيجب على المهندس البحث عن السبب وإزالته.'},
 {p:'xr',src:ZQ+'Lecture Example',k:'ex',q:`Calculate the control limits for averages and ranges for the following: number of samples = 7; sample size = 7; grand average = 50; R̄ = 7.`,
  in:{n:7,xbb:50,Rb:7},ask:['LCLx','UCLx','LCLr','UCLr']},
 {p:'pci',src:ZQ+'Midterm · SPRING 21',k:'mid',q:`An automatic machining process is set up to produce parts with a mean diameter of 6.255 cm. The process is in statistical control and the output is normally distributed with a variance of 0.000016 cm². Using a six-sigma process control approach, set the upper and lower control limits.`,
- in:{mu:6.255,sig:0.004},ask:['lo','hi'],note:'انتبه: المعطى Variance (σ²) وليس σ، فلازم تاخذ الجذر أول: σ = √0.000016 = 0.004 cm.'}
+ in:{mu:6.255,sig:0.004},ask:['lo','hi'],note:'انتبه: المعطى Variance (σ²) وليس σ، فيجب أخذ الجذر أولاً: σ = √0.000016 = 0.004 cm.'}
 );
 
 /* ---------------- interactive hole/shaft simulator ---------------- */
@@ -1391,12 +1391,12 @@ function tolSim(box,v){const nb=box.cloneNode(false);box.replaceWith(nb);box=nb;
   const lo=Math.min(v.Hmin,v.Smin),hi=Math.max(v.Hmax,v.Smax),span=(hi-lo)||0.01,base=(lo+hi)/2;
   const step=Math.max(span/200,1e-4);
   box.innerHTML=`<div class="sim card"><h3>جرّب بنفسك: ركّب العمود في الثقب</h3>
-  <p class="hint" style="margin-top:0">حرّك المؤشرين لتختار مقاس ثقب ومقاس عمود حقيقيين داخل حدودهم، وشوف هل يدخل العمود بخلوص أو يحتاج ضغط (تداخل). الفرق مكبّر في الرسم عشان يبان.</p>
+  <p class="hint" style="margin-top:0">حرّك المؤشرين لتختار مقاس ثقب ومقاس عمود حقيقيين ضمن حدودهما، ولاحظ هل يدخل العمود بخلوص أم يحتاج إلى ضغط (تداخل). الفرق مكبّر في الرسم ليتضح.</p>
   <div class="simgrid"><div class="simsvg"></div><div>
    <label class="sl"><span>قطر الثقب الفعلي <b class="en hv"></b></span><input type="range" dir="ltr" class="sim-h" min="${v.Hmin}" max="${v.Hmax}" step="${step}" value="${st.h}" aria-label="قطر الثقب"></label>
    <label class="sl"><span>قطر العمود الفعلي <b class="en sv"></b></span><input type="range" dir="ltr" class="sim-s" min="${v.Smin}" max="${v.Smax}" step="${step}" value="${st.s}" aria-label="قطر العمود"></label>
    <div class="simres"></div>
-   <div class="acts"><button class="btn ghost" type="button" data-sim="rand">قطعتين عشوائيتين من الإنتاج</button><button class="btn ghost" type="button" data-sim="worst">أسوأ حالتين</button></div>
+   <div class="acts"><button class="btn ghost" type="button" data-sim="rand">قطعتان عشوائيتان من الإنتاج</button><button class="btn ghost" type="button" data-sim="worst">أسوأ حالتين</button></div>
   </div></div></div>`;
   const hI=$('.sim-h',box),sI=$('.sim-s',box);let worst=0;
   const draw=()=>{const h=+hI.value,s=+sI.value,c=h-s;const K=60/span;const R0=88;const rh=R0+(h-base)*K,rs=R0+(s-base)*K;const cx=150,cy=150;
@@ -1407,7 +1407,7 @@ function tolSim(box,v){const nb=box.cloneNode(false);box.replaceWith(nb);box=nb;
     g+=`<circle cx="${cx}" cy="${cy}" r="3" fill="var(--ink)"/>`+lab(cx,cy+26,'Shaft',{fs:17,halo:1})+lab(cx,42,'Hole',{fs:17,halo:1});
     $('.simsvg',box).innerHTML=`<svg viewBox="0 0 300 300" direction="ltr" role="img" aria-label="مقطع العمود داخل الثقب">${g}</svg>`;
     $('.hv',box).textContent=nf(h,6)+' mm';$('.sv',box).textContent=nf(s,6)+' mm';
-    $('.simres',box).innerHTML=Math.abs(c)<1e-12?`<div class="sres">⚖️ <b>بدون خلوص ولا تداخل</b> (المقاسين متساويين بالضبط).</div>`:(c>0?`<div class="sres ok">✅ <b>خلوص Clearance = <span class="en">${nf(c,4)} mm</span></b><br>العمود أصغر من الثقب، فيدخل بسهولة.</div>`:`<div class="sres warn">🔨 <b>تداخل Interference = <span class="en">${nf(-c,4)} mm</span></b><br>العمود أكبر من الثقب، فيحتاج تركيب بالضغط أو بالتسخين (press / shrink fit).</div>`)};
+    $('.simres',box).innerHTML=Math.abs(c)<1e-12?`<div class="sres">⚖️ <b>بدون خلوص ولا تداخل</b> (المقاسان متساويان تماماً).</div>`:(c>0?`<div class="sres ok">✅ <b>خلوص Clearance = <span class="en">${nf(c,4)} mm</span></b><br>العمود أصغر من الثقب، فيدخل بسهولة.</div>`:`<div class="sres warn">🔨 <b>تداخل Interference = <span class="en">${nf(-c,4)} mm</span></b><br>العمود أكبر من الثقب، فيحتاج تركيب بالضغط أو بالتسخين (press / shrink fit).</div>`)};
   box.addEventListener('input',e=>{if(e.target.matches('.sim-h,.sim-s'))draw()});
   box.addEventListener('click',e=>{const b=e.target.closest('[data-sim]');if(!b)return;
     if(b.dataset.sim==='rand'){hI.value=v.Hmin+Math.random()*(v.Hmax-v.Hmin);sI.value=v.Smin+Math.random()*(v.Smax-v.Smin)}
@@ -1446,44 +1446,44 @@ const drawSVG=()=>SV(560,200,`<path d="M20 60 L250 60 L330 85 L540 85 L540 115 L
 const sprueSVG=()=>SV(560,245,`<rect x="20" y="20" width="520" height="200" fill="url(#hatch)" stroke="var(--ink)"/><path d="M90 30 L190 30 L160 60 L150 60 L140 190 L120 190 L110 60 L100 60Z" fill="var(--card)" stroke="var(--ink)"/><path d="M90 30 L190 30 L160 60 L100 60Z" fill="var(--hot)" opacity=".8"/><rect x="120" y="175" width="210" height="15" fill="var(--hot)"/><rect x="330" y="120" width="170" height="70" fill="var(--hot)" stroke="var(--ink)"/><path d="M130 70 v95" stroke="var(--ink)" stroke-width="2.5" marker-end="url(#ah)"/>`+lab(200,40,'pouring cup ①',{fs:12,a:'start',halo:1})+lab(200,120,'sprue (tapered)',{fs:13,a:'start',halo:1})+lab(120,238,'base ② : v = √(2gh)',{fs:13,a:'start'})+lab(415,158,'mold cavity',{fs:13,halo:1}));
 function exFig(id){try{const q={p:id,...EX[id]};const{g}=parseIn(q);Object.assign(g,defMode(P[id]),q.mode||{});return FIG[id](solve(P[id],g).v,Object.assign(defMode(P[id]),q.mode||{}))}catch(e){return''}}
 const EXPL={
- tol:{t:'كل قطعة تتصنع بمقاس قريب من المطلوب بس ليس بالضبط، فنحدد لها <b>حد أعلى وحد أدنى</b> (Limits). الفرق بينهم هو <b>التفاوت Tolerance</b>.',l:['لما نركّب عمود في ثقب، نقارن أكبر وأصغر مقاس لكل واحد.','<b>Clearance fit</b>: العمود دايماً أصغر من الثقب (يدور ويتحرك).','<b>Interference fit</b>: العمود دايماً أكبر (يتركب بالضغط ويثبت).','<b>Transition fit</b>: ممكن يطلع خلوص أو تداخل حسب القطع.'],img:fitsSVG},
- rough:{t:'أي سطح مصنّع فيه قمم وقيعان صغيرة جداً حول <b>خط متوسط</b>. نقيس بعدها عن الخط ونلخصها برقم.',l:['<b>R<sub>a</sub></b>: متوسط القيم المطلقة للانحرافات، وهو الأشهر.','<b>R<sub>q</sub></b> (RMS): يعطي وزن أكبر للقمم الكبيرة، فدايماً <bdi class="en" dir="ltr">R<sub>q</sub> ≥ R<sub>a</sub></bdi>.','الوحدة عادة µm، وطول القياس تقريباً 5 أضعاف الـ cutoff.'],img:roughSVG},
- xr:{t:'نأخذ عينات صغيرة من الإنتاج بشكل دوري، ونرسم متوسط كل عينة ومداها على مخطط فيه <b>خط وسط</b> و<b>حدين</b>.',l:['لو كل النقاط بين الحدين، العملية <b>تحت السيطرة</b>.','نقطة برا الحدود = في سبب واضح (assignable cause) لازم ندوّر عليه.','مخطط x̄ يراقب المتوسط، ومخطط R يراقب التشتت. الثوابت A<sub>2</sub> و D<sub>3</sub> و D<sub>4</sub> من الجدول حسب حجم العينة n.'],img:()=>spcSVG()},
- pch:{t:'لما نفحص القطعة <b>صالحة أو معيبة</b> بس (attributes)، نراقب نسبة المعيب p في كل عينة.',l:['الخط الأوسط <bdi class="en" dir="ltr">p̄</bdi> = متوسط نسبة المعيب.','الحدود من التوزيع الثنائي (Binomial)، ولو LCL طلع سالب نخليه صفر.'],img:()=>spcSVG('p chart')},
- cch:{t:'لما نعدّ <b>عدد العيوب</b> في كل قطعة (مثل الخدوش في سيارة)، نستخدم مخطط c.',l:['الخط الأوسط c̄ = متوسط عدد العيوب.','الحدود من توزيع بواسون: <bdi class="en" dir="ltr">c̄ ± 3√c̄</bdi>.'],img:()=>spcSVG('c chart')},
- pci:{t:'العملية الطبيعية تطلع قطع موزعة حول متوسط μ بانحراف معياري σ. 99.73% منها بين <b><bdi class="en" dir="ltr">μ ± 3σ</bdi></b>، وهذا مدى قدرة العملية (PC).',l:['نقارن هذا المدى بحدود التصميم: <bdi class="en" dir="ltr">PCI = (UCL − LCL) / 6σ</bdi>.','<bdi class="en" dir="ltr">PCI = 1</bdi> يعني المدى يساوي التفاوت بالضبط، و <bdi class="en" dir="ltr">PCI ≥ 1.33</bdi> يعتبر جيد.'],img:pciSVG},
- heat:{t:'عشان نصب المعدن لازم نسخّنه من حرارة الغرفة لين يذوب، وبعدين نرفعه شوي فوق الانصهار (superheat).',l:['ثلاث مراحل: تسخين الصلب <bdi class="en" dir="ltr">C<sub>s</sub>(T<sub>m</sub>−T<sub>o</sub>)</bdi>، ثم الانصهار H<sub>f</sub>، ثم تسخين السائل <bdi class="en" dir="ltr">C<sub>l</sub>(T<sub>p</sub>−T<sub>m</sub>)</bdi>.','نضرب مجموعهم في الكتلة <bdi class="en" dir="ltr">ρV</bdi>.'],img:heatSVG},
- sprue:{t:'المعدن ينزل من حوض الصب في <b>المصب (Sprue)</b> ويتسارع بالجاذبية، ثم يدخل القالب عبر المجاري.',l:['<b>برنولي</b> يعطي السرعة عند القاعدة: <bdi class="en" dir="ltr">v = √(2gh)</bdi> لو بدأ من السكون.','<b>الاستمرارية</b> <bdi class="en" dir="ltr">Q = A·v</bdi>: لأن السرعة تزيد تحت، المساحة لازم تقل (مصب مسلوب) عشان ما يدخل هواء (aspiration).','<b>رقم رينولدز</b> يحدد نوع السريان، والمقبول في الصب بين 2000 و 20000.'],img:sprueSVG},
- solid:{t:'<b>قاعدة Chvorinov</b>: كل ما زاد الحجم بالنسبة للمساحة (V/A)، تأخر التصلب: <bdi class="en" dir="ltr">t<sub>s</sub> = C<sub>m</sub>(V/A)<sup>n</sup></bdi>.',l:['C<sub>m</sub> ثابت يعتمد على القالب والمعدن ونطلعه من صبة معروفة.','<b>الرايزر</b> خزان معدن يغذي الصبة وقت الانكماش، فلازم يتصلب <b>بعدها</b> (عادة أطول بـ 25%).','نستخدم نفس C<sub>m</sub> للرايزر لأنه في نفس القالب.'],img:solidSVG},
- comp:{t:'بنفس الحجم، الشكل اللي مساحته أقل يبرد أبطأ لأن الحرارة تطلع من السطح.',l:['الكرة أقل مساحة لنفس الحجم، فهي الأبطأ تصلباً وأفضل شكل للرايزر.','الأسطوانة بـ <bdi class="en" dir="ltr">H = D</bdi> قريبة منها وأسهل في القالب، فهي الشكل المعتاد للرايزر.'],img:shapesSVG},
- flow:{t:'بعد الخضوع، المعدن يتصلد كل ما تشكّل أكثر. العلاقة بين الإجهاد الحقيقي والانفعال الحقيقي: <b><bdi class="en" dir="ltr">σ = Kε<sup>n</sup></bdi></b>.',l:['K = الإجهاد عند <bdi class="en" dir="ltr">ε = 1</bdi>، و n يقيس سرعة التصلد.','<b>Y<sub>f</sub></b> إجهاد السريان عند انفعال معين، و<b>Ȳ<sub>f</sub></b> متوسطه طول العملية (نستخدمه في الدرفلة والبثق والسحب).','فوق درجة إعادة التبلور <bdi class="en" dir="ltr">n ≈ 0</bdi>، يعني المعدن perfectly plastic.'],img:flowSVG},
- rate:{t:'في التشكيل الساخن ما في تصلد، بس إجهاد السريان يزيد مع <b>سرعة التشكيل</b>: <bdi class="en" dir="ltr">Y<sub>f</sub> = Cε̇<sup>m</sup></bdi>.',l:['معدل الانفعال <bdi class="en" dir="ltr">ε̇ = v/h</bdi>، ويزيد كل ما قصرت القطعة.','على محاور log–log العلاقة خط مستقيم: C عند <bdi class="en" dir="ltr">ε̇ = 1</bdi>، و m هو الميل.','لو زادت الحرارة C يقل و m يزيد.'],img:rateSVG},
- rolling:{t:'الشريحة تنسحب بين درفيلين يدوران بسبب <b>الاحتكاك</b>، فتقل سماكتها ويزيد طولها والحجم ثابت.',l:['الشريحة تدخل أبطأ من سطح الدرفيل وتطلع أسرع منه، والفرق عند الخروج هو <b>الانزلاق الأمامي</b>.','أقصى سحبة يسمح فيها الاحتكاك <bdi class="en" dir="ltr">d<sub>max</sub> = μ²R</bdi>، ولو المطلوب أكبر نحتاج أكثر من شوط.','القوة <bdi class="en" dir="ltr">F = Ȳ<sub>f</sub>·w·L</bdi>، والدرافيل الصغيرة تقلل L فتقل القوة.'],img:rollSVG},
- forging:{t:'في <b>الحدادة المفتوحة (Upsetting)</b> نضغط أسطوانة بين قالبين، فيقل ارتفاعها ويزيد قطرها.',l:['الاحتكاك مع القالب يمنع الأطراف تتمدد فيصير <b>تبرميل (barreling)</b>.','القوة <bdi class="en" dir="ltr">F = k<sub>f</sub>·Y<sub>f</sub>·A</bdi>، وأكبر قيمة في نهاية الشوط (أكبر مساحة وأكبر انفعال).','k<sub>f</sub> يزيد مع الاحتكاك ومع نسبة <bdi class="en" dir="ltr">D/h</bdi>.'],img:forgeSVG},
- extrusion:{t:'نضغط البليت داخل حاوية لين يطلع من فتحة القالب بمقطع المنتج.',l:['<b>المباشر</b>: البليت يتحرك ويحتك بالحاوية، فالضغط أعلى ويقل كل ما قصر البليت.','<b>غير المباشر</b>: البليت ثابت، فالضغط أقل وثابت.','معادلة جونسون <bdi class="en" dir="ltr">ε<sub>x</sub> = a + b ln r<sub>x</sub></bdi> تضيف أثر الاحتكاك والتشوه الزائد.'],img:extSVG},
- drawing:{t:'نسحب السلك خلال قالب مخروطي فيقل قطره. القوة <b>شد</b> عند الخروج (وليس ضغطاً مثل البثق).',l:['إجهاد السحب لازم يكون أقل من مقاومة السلك الخارج وإلا ينقطع.','عشان كذا أقصى تخفيض نظري 63%، وعملياً أقل.','معادلة Schey تضيف أثر الاحتكاك <bdi class="en" dir="ltr">(μ/tanα)</bdi> وعدم التجانس (φ).'],img:drawSVG}
+ tol:{t:'تُصنع كل قطعة بمقاس قريب من المطلوب لكن ليس مطابقاً تماماً، فنحدد لها <b>حد أعلى وحد أدنى</b> (Limits). والفرق بينهما هو <b>التفاوت Tolerance</b>.',l:['عند تركيب عمود في ثقب، نقارن أكبر وأصغر مقاس لكل منهما.','<b>Clearance fit</b>: العمود دائماً أصغر من الثقب (يدور ويتحرك).','<b>Interference fit</b>: العمود دائماً أكبر (يُركّب بالضغط ويثبت).','<b>Transition fit</b>: قد ينتج خلوص أو تداخل حسب القطع.'],img:fitsSVG},
+ rough:{t:'أي سطح مصنّع فيه قمم وقيعان صغيرة جداً حول <b>خط متوسط</b>. نقيس بُعدها عن الخط ونلخصها برقم.',l:['<b>R<sub>a</sub></b>: متوسط القيم المطلقة للانحرافات، وهو الأشهر.','<b>R<sub>q</sub></b> (RMS): يعطي وزناً أكبر للقمم الكبيرة، لذا دائماً <bdi class="en" dir="ltr">R<sub>q</sub> ≥ R<sub>a</sub></bdi>.','الوحدة عادة µm، وطول القياس تقريباً 5 أضعاف الـ cutoff.'],img:roughSVG},
+ xr:{t:'نأخذ عينات صغيرة من الإنتاج بشكل دوري، ونرسم متوسط كل عينة ومداها على مخطط فيه <b>خط وسط</b> و<b>حدين</b>.',l:['إذا كانت كل النقاط بين الحدين، فالعملية <b>تحت السيطرة</b>.','نقطة خارج الحدود = يوجد سبب محدد (assignable cause) يجب البحث عنه.','مخطط x̄ يراقب المتوسط، ومخطط R يراقب التشتت. الثوابت A<sub>2</sub> و D<sub>3</sub> و D<sub>4</sub> من الجدول حسب حجم العينة n.'],img:()=>spcSVG()},
+ pch:{t:'عندما نفحص القطعة <b>صالحة أو معيبة</b> فقط (attributes)، نراقب نسبة المعيب p في كل عينة.',l:['الخط الأوسط <bdi class="en" dir="ltr">p̄</bdi> = متوسط نسبة المعيب.','الحدود من التوزيع الثنائي (Binomial)، وإذا نتج LCL سالباً نجعله صفراً.'],img:()=>spcSVG('p chart')},
+ cch:{t:'عندما نعدّ <b>عدد العيوب</b> في كل قطعة (مثل الخدوش في سيارة)، نستخدم مخطط c.',l:['الخط الأوسط c̄ = متوسط عدد العيوب.','الحدود من توزيع بواسون: <bdi class="en" dir="ltr">c̄ ± 3√c̄</bdi>.'],img:()=>spcSVG('c chart')},
+ pci:{t:'تُنتج العملية الطبيعية قطعاً موزعة حول متوسط μ بانحراف معياري σ. 99.73% منها بين <b><bdi class="en" dir="ltr">μ ± 3σ</bdi></b>، وهذا مدى قدرة العملية (PC).',l:['نقارن هذا المدى بحدود التصميم: <bdi class="en" dir="ltr">PCI = (UCL − LCL) / 6σ</bdi>.','<bdi class="en" dir="ltr">PCI = 1</bdi> أي أن المدى يساوي التفاوت تماماً، و <bdi class="en" dir="ltr">PCI ≥ 1.33</bdi> يُعد جيداً.'],img:pciSVG},
+ heat:{t:'لصب المعدن يجب تسخينه من حرارة الغرفة حتى ينصهر، ثم رفع حرارته قليلاً فوق الانصهار (superheat).',l:['ثلاث مراحل: تسخين الصلب <bdi class="en" dir="ltr">C<sub>s</sub>(T<sub>m</sub>−T<sub>o</sub>)</bdi>، ثم الانصهار H<sub>f</sub>، ثم تسخين السائل <bdi class="en" dir="ltr">C<sub>l</sub>(T<sub>p</sub>−T<sub>m</sub>)</bdi>.','نضرب مجموعهم في الكتلة <bdi class="en" dir="ltr">ρV</bdi>.'],img:heatSVG},
+ sprue:{t:'المعدن ينزل من حوض الصب في <b>المصب (Sprue)</b> ويتسارع بالجاذبية، ثم يدخل القالب عبر المجاري.',l:['<b>برنولي</b> يعطي السرعة عند القاعدة: <bdi class="en" dir="ltr">v = √(2gh)</bdi> إذا بدأ من السكون.','<b>الاستمرارية</b> <bdi class="en" dir="ltr">Q = A·v</bdi>: لأن السرعة تزيد في الأسفل، يجب أن تقل المساحة (مصب مسلوب) لئلا يدخل الهواء (aspiration).','<b>رقم رينولدز</b> يحدد نوع السريان، والمقبول في الصب بين 2000 و 20000.'],img:sprueSVG},
+ solid:{t:'<b>قاعدة Chvorinov</b>: كلما زاد الحجم بالنسبة للمساحة (V/A)، تأخر التصلب: <bdi class="en" dir="ltr">t<sub>s</sub> = C<sub>m</sub>(V/A)<sup>n</sup></bdi>.',l:['C<sub>m</sub> ثابت يعتمد على القالب والمعدن، ونحسبه من صبة معروفة.','<b>الرايزر</b> خزان معدن يغذي الصبة أثناء الانكماش، لذا يجب أن يتصلب <b>بعدها</b> (عادةً أطول بـ 25%).','نستخدم نفس C<sub>m</sub> للرايزر لأنه في نفس القالب.'],img:solidSVG},
+ comp:{t:'عند تساوي الحجم، يبرد الشكل الأقل مساحةً أبطأ لأن الحرارة تخرج من السطح.',l:['الكرة أقل مساحةً لنفس الحجم، فهي الأبطأ تصلباً وأفضل شكل للرايزر.','الأسطوانة بـ <bdi class="en" dir="ltr">H = D</bdi> قريبة منها وأسهل في القالب، فهي الشكل المعتاد للرايزر.'],img:shapesSVG},
+ flow:{t:'بعد الخضوع، يتصلد المعدن كلما زاد تشكيله. العلاقة بين الإجهاد الحقيقي والانفعال الحقيقي: <b><bdi class="en" dir="ltr">σ = Kε<sup>n</sup></bdi></b>.',l:['K = الإجهاد عند <bdi class="en" dir="ltr">ε = 1</bdi>، و n يقيس سرعة التصلد.','<b>Y<sub>f</sub></b> إجهاد السريان عند انفعال معين، و<b>Ȳ<sub>f</sub></b> متوسطه طوال العملية (نستخدمه في الدرفلة والبثق والسحب).','فوق درجة إعادة التبلور <bdi class="en" dir="ltr">n ≈ 0</bdi>، أي أن المعدن perfectly plastic.'],img:flowSVG},
+ rate:{t:'في التشكيل الساخن لا يوجد تصلد، لكن إجهاد السريان يزيد مع <b>سرعة التشكيل</b>: <bdi class="en" dir="ltr">Y<sub>f</sub> = Cε̇<sup>m</sup></bdi>.',l:['معدل الانفعال <bdi class="en" dir="ltr">ε̇ = v/h</bdi>، ويزيد كلما قصرت القطعة.','على محاور log–log العلاقة خط مستقيم: C عند <bdi class="en" dir="ltr">ε̇ = 1</bdi>، و m هو الميل.','إذا زادت الحرارة يقل C ويزيد m.'],img:rateSVG},
+ rolling:{t:'الشريحة تنسحب بين درفيلين يدوران بسبب <b>الاحتكاك</b>، فتقل سماكتها ويزيد طولها والحجم ثابت.',l:['تدخل الشريحة أبطأ من سطح الدرفيل وتخرج أسرع منه، والفرق عند الخروج هو <b>الانزلاق الأمامي</b>.','أقصى سحبة يسمح بها الاحتكاك <bdi class="en" dir="ltr">d<sub>max</sub> = μ²R</bdi>، وإذا كان المطلوب أكبر نحتاج إلى أكثر من شوط.','القوة <bdi class="en" dir="ltr">F = Ȳ<sub>f</sub>·w·L</bdi>، والدرافيل الصغيرة تقلل L فتقل القوة.'],img:rollSVG},
+ forging:{t:'في <b>الحدادة المفتوحة (Upsetting)</b> نضغط أسطوانة بين قالبين، فيقل ارتفاعها ويزيد قطرها.',l:['الاحتكاك مع القالب يمنع الأطراف من التمدد فيحدث <b>تبرميل (barreling)</b>.','القوة <bdi class="en" dir="ltr">F = k<sub>f</sub>·Y<sub>f</sub>·A</bdi>، وأكبر قيمة في نهاية الشوط (أكبر مساحة وأكبر انفعال).','k<sub>f</sub> يزيد مع الاحتكاك ومع نسبة <bdi class="en" dir="ltr">D/h</bdi>.'],img:forgeSVG},
+ extrusion:{t:'نضغط البليت داخل حاوية حتى يخرج من فتحة القالب بمقطع المنتج.',l:['<b>المباشر</b>: البليت يتحرك ويحتك بالحاوية، فالضغط أعلى ويقل كلما قصر البليت.','<b>غير المباشر</b>: البليت ثابت، فالضغط أقل وثابت.','معادلة جونسون <bdi class="en" dir="ltr">ε<sub>x</sub> = a + b ln r<sub>x</sub></bdi> تضيف أثر الاحتكاك والتشوه الزائد.'],img:extSVG},
+ drawing:{t:'نسحب السلك خلال قالب مخروطي فيقل قطره. القوة <b>شد</b> عند الخروج (وليس ضغطاً مثل البثق).',l:['يجب أن يكون إجهاد السحب أقل من مقاومة السلك الخارج وإلا انقطع.','لذلك أقصى تخفيض نظري 63%، وعملياً أقل.','معادلة Schey تضيف أثر الاحتكاك <bdi class="en" dir="ltr">(μ/tanα)</bdi> وعدم التجانس (φ).'],img:drawSVG}
 };
 const ECALC={
- tol:[['أكبر وأصغر مقاس للثقب من المقاس الأساسي والانحرافات',R`H_{max}=\text{basic}+\text{upper}\ ,\ H_{min}=\text{basic}+\text{lower}`],['نفس الشي للعمود',R`S_{max}=\text{basic}+\text{upper}\ ,\ S_{min}=\text{basic}+\text{lower}`],['أكبر وأصغر خلوص',R`C_{max}=H_{max}-S_{min}\ ,\ C_{min}=H_{min}-S_{max}`],['نحدد نوع التوافق من إشارة C<sub>max</sub> و C<sub>min</sub>',R`\text{both}\ \ge0\Rightarrow\text{Clearance}\ ,\ \text{both}\ <0\Rightarrow\text{Interference}\ ,\ \text{one}+\text{, one}-\Rightarrow\text{Transition}`]],
+ tol:[['أكبر وأصغر مقاس للثقب من المقاس الأساسي والانحرافات',R`H_{max}=\text{basic}+\text{upper}\ ,\ H_{min}=\text{basic}+\text{lower}`],['وبالطريقة نفسها للعمود',R`S_{max}=\text{basic}+\text{upper}\ ,\ S_{min}=\text{basic}+\text{lower}`],['أكبر وأصغر خلوص',R`C_{max}=H_{max}-S_{min}\ ,\ C_{min}=H_{min}-S_{max}`],['نحدد نوع التوافق من إشارة C<sub>max</sub> و C<sub>min</sub>',R`\text{both}\ \ge0\Rightarrow\text{Clearance}\ ,\ \text{both}\ <0\Rightarrow\text{Interference}\ ,\ \text{one}+\text{, one}-\Rightarrow\text{Transition}`]],
  rough:[['نقيس بعد كل نقطة عن الخط المتوسط',R`y_1,\ y_2,\ \dots,\ y_n`],['نحسب المتوسط الحسابي للقيم المطلقة',R`R_a=\frac{\sum|y_i|}{n}`],['ونحسب الجذر التربيعي لمتوسط المربعات',R`R_q=\sqrt{\frac{\sum y_i^2}{n}}`]],
- xr:[['متوسط المتوسطات (الخط الأوسط لمخطط x̄)',R`\bar{\bar{x}}=\frac{\sum\bar{x}_i}{m}`],['متوسط المدى (الخط الأوسط لمخطط R)',R`\bar{R}=\frac{\sum R_i}{m}`],['نطلع الثوابت من الجدول حسب حجم العينة n',R`A_2,\ D_3,\ D_4`],['حدود مخطط x̄',R`\bar{\bar{x}}\pm A_2\bar{R}`],['حدود مخطط R',R`LCL=D_3\bar{R}\ ,\ UCL=D_4\bar{R}`],['نقارن كل نقطة بالحدود: لو وحدة برا فالعملية ليست تحت السيطرة','']],
- pch:[['نسبة المعيب في كل عينة ثم المتوسط',R`p_i=\frac{d_i}{n}\ ,\ \bar{p}=\frac{\sum p_i}{m}`],['الحدود',R`\bar{p}\pm3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`],['لو LCL طلع سالب نخليه صفر','']],
- cch:[['متوسط عدد العيوب',R`\bar{c}=\frac{\sum c_i}{m}`],['الحدود',R`\bar{c}\pm3\sqrt{\bar{c}}`],['لو LCL طلع سالب نخليه صفر','']],
- pci:[['لو المعطى variance نأخذ الجذر',R`\sigma=\sqrt{\sigma^2}`],['مدى قدرة العملية',R`PC=\mu\pm3\sigma`],['لو حدود التصميم معطاة نحسب المؤشر',R`PCI=\frac{UCL-LCL}{6\sigma}`]],
+ xr:[['متوسط المتوسطات (الخط الأوسط لمخطط x̄)',R`\bar{\bar{x}}=\frac{\sum\bar{x}_i}{m}`],['متوسط المدى (الخط الأوسط لمخطط R)',R`\bar{R}=\frac{\sum R_i}{m}`],['نأخذ الثوابت من الجدول حسب حجم العينة n',R`A_2,\ D_3,\ D_4`],['حدود مخطط x̄',R`\bar{\bar{x}}\pm A_2\bar{R}`],['حدود مخطط R',R`LCL=D_3\bar{R}\ ,\ UCL=D_4\bar{R}`],['نقارن كل نقطة بالحدود: إذا خرجت نقطة واحدة فالعملية ليست تحت السيطرة','']],
+ pch:[['نسبة المعيب في كل عينة ثم المتوسط',R`p_i=\frac{d_i}{n}\ ,\ \bar{p}=\frac{\sum p_i}{m}`],['الحدود',R`\bar{p}\pm3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`],['إذا نتج LCL سالباً نجعله صفراً','']],
+ cch:[['متوسط عدد العيوب',R`\bar{c}=\frac{\sum c_i}{m}`],['الحدود',R`\bar{c}\pm3\sqrt{\bar{c}}`],['إذا نتج LCL سالباً نجعله صفراً','']],
+ pci:[['إذا كان المعطى variance نأخذ الجذر',R`\sigma=\sqrt{\sigma^2}`],['مدى قدرة العملية',R`PC=\mu\pm3\sigma`],['إذا كانت حدود التصميم معطاة نحسب المؤشر',R`PCI=\frac{UCL-LCL}{6\sigma}`]],
  heat:[['الكتلة من الحجم والكثافة',R`m=\rho V`],['نجمع الثلاث مراحل ونضرب في الكتلة',R`H=\rho V\{C_s(T_m-T_o)+H_f+C_l(T_p-T_m)\}`]],
  sprue:[['السرعة عند القاعدة (من برنولي)',R`v_2=\sqrt{2gh}\quad\text{or}\quad v_2=\sqrt{v_1^2+2gh}`],['معدل التدفق من الاستمرارية',R`Q=A_1v_1=A_2v_2`],['مساحة وقطر القاعدة',R`A_2=\frac{Q}{v_2}\ ,\ D_2=\sqrt{\frac{4A_2}{\pi}}`],['زمن ملء القالب',R`T_{MF}=\frac{V}{Q}`],['رقم رينولدز ونوع السريان',R`R_e=\frac{v\,D\,\rho}{\eta}`]],
- solid:[['نحسب V/A للصبة',R`\frac{V}{A}`],['نطلع ثابت القالب من زمن الصبة',R`C_m=\frac{t_s}{(V/A)^2}`],['زمن الرايزر المطلوب',R`t_{riser}=1.25\,t_s`],['V/A للرايزر الأسطواني بدلالة D',R`\frac{V}{A}=\frac{D}{2k+4}\ ,\ k=\frac{D}{H}`],['نعوض ونطلع D',R`t_{riser}=C_m\left(\frac{V}{A}\right)^2`]],
- comp:[['نثبت الحجم ونطلع أبعاد كل شكل',''],['نحسب المساحة السطحية A لكل شكل',''],['نقارن الأزمان',R`t_s=C_m\left(\frac{V}{A}\right)^2\ \Rightarrow\ t_s\propto\frac{1}{A^2}`]],
- flow:[['الانفعال الحقيقي',R`\varepsilon=\ln\frac{L}{L_o}`],['من نقطتين نطلع n ثم K',R`n=\frac{\ln(\sigma_2/\sigma_1)}{\ln(\varepsilon_2/\varepsilon_1)}\ ,\ K=\frac{\sigma_1}{\varepsilon_1^n}`],['إجهاد السريان ومتوسطه',R`Y_f=K\varepsilon^n\ ,\ \bar{Y}_f=\frac{K\varepsilon^n}{1+n}`]],
- rate:[['معدل الانفعال',R`\dot{\varepsilon}=\frac{v}{h}`],['من نقطتين نطلع m ثم C',R`m=\frac{\ln(Y_2/Y_1)}{\ln(\dot{\varepsilon}_2/\dot{\varepsilon}_1)}\ ,\ C=\frac{Y_1}{\dot{\varepsilon}_1^m}`],['إجهاد السريان',R`Y_f=C\dot{\varepsilon}^m`]],
- rolling:[['السحبة ونسبة التخفيض',R`d=t_o-t_f\ ,\ r=\frac{d}{t_o}`],['نتأكد إنها تنفع بشوط واحد',R`d\le d_{max}=\mu^2R`],['الانفعال ومتوسط إجهاد السريان',R`\varepsilon=\ln\frac{t_o}{t_f}\ ,\ \bar{Y}_f=\frac{K\varepsilon^n}{1+n}`],['طول التلامس',R`L=\sqrt{R(t_o-t_f)}`],['القوة والعزم',R`F=\bar{Y}_f\,w\,L\ ,\ T=0.5FL`],['القدرة للدرفيلين',R`P=2\pi NFL`],['السرعات والانزلاق الأمامي',R`t_ov_o=t_fv_f\ ,\ s=\frac{v_f-v_r}{v_r}`]],
+ solid:[['نحسب V/A للصبة',R`\frac{V}{A}`],['نحسب ثابت القالب من زمن الصبة',R`C_m=\frac{t_s}{(V/A)^2}`],['زمن الرايزر المطلوب',R`t_{riser}=1.25\,t_s`],['V/A للرايزر الأسطواني بدلالة D',R`\frac{V}{A}=\frac{D}{2k+4}\ ,\ k=\frac{D}{H}`],['نعوّض ونحسب D',R`t_{riser}=C_m\left(\frac{V}{A}\right)^2`]],
+ comp:[['نثبّت الحجم ونحسب أبعاد كل شكل',''],['نحسب المساحة السطحية A لكل شكل',''],['نقارن الأزمان',R`t_s=C_m\left(\frac{V}{A}\right)^2\ \Rightarrow\ t_s\propto\frac{1}{A^2}`]],
+ flow:[['الانفعال الحقيقي',R`\varepsilon=\ln\frac{L}{L_o}`],['من نقطتين نحسب n ثم K',R`n=\frac{\ln(\sigma_2/\sigma_1)}{\ln(\varepsilon_2/\varepsilon_1)}\ ,\ K=\frac{\sigma_1}{\varepsilon_1^n}`],['إجهاد السريان ومتوسطه',R`Y_f=K\varepsilon^n\ ,\ \bar{Y}_f=\frac{K\varepsilon^n}{1+n}`]],
+ rate:[['معدل الانفعال',R`\dot{\varepsilon}=\frac{v}{h}`],['من نقطتين نحسب m ثم C',R`m=\frac{\ln(Y_2/Y_1)}{\ln(\dot{\varepsilon}_2/\dot{\varepsilon}_1)}\ ,\ C=\frac{Y_1}{\dot{\varepsilon}_1^m}`],['إجهاد السريان',R`Y_f=C\dot{\varepsilon}^m`]],
+ rolling:[['السحبة ونسبة التخفيض',R`d=t_o-t_f\ ,\ r=\frac{d}{t_o}`],['نتحقق من إمكانيتها بشوط واحد',R`d\le d_{max}=\mu^2R`],['الانفعال ومتوسط إجهاد السريان',R`\varepsilon=\ln\frac{t_o}{t_f}\ ,\ \bar{Y}_f=\frac{K\varepsilon^n}{1+n}`],['طول التلامس',R`L=\sqrt{R(t_o-t_f)}`],['القوة والعزم',R`F=\bar{Y}_f\,w\,L\ ,\ T=0.5FL`],['القدرة للدرفيلين',R`P=2\pi NFL`],['السرعات والانزلاق الأمامي',R`t_ov_o=t_fv_f\ ,\ s=\frac{v_f-v_r}{v_r}`]],
  forging:[['الانفعال عند الارتفاع h',R`\varepsilon=\ln\frac{h_o}{h}`],['إجهاد السريان',R`Y_f=K\varepsilon^n`],['المساحة من ثبات الحجم',R`A=\frac{V}{h}=\frac{A_oh_o}{h}\ ,\ D=\sqrt{\frac{4A}{\pi}}`],['معامل الشكل',R`k_f=1+\frac{0.4\mu D}{h}`],['القوة',R`F=k_fY_fA`]],
  extrusion:[['نسبة البثق',R`r_x=\frac{A_o}{A_f}`],['الانفعال المثالي ومتوسط إجهاد السريان',R`\varepsilon=\ln r_x\ ,\ \bar{Y}_f=\frac{K\varepsilon^n}{1+n}`],['انفعال جونسون',R`\varepsilon_x=a+b\ln r_x`],['الضغط: غير مباشر أو مباشر',R`p=\bar{Y}_f\varepsilon_x\quad,\quad p=\bar{Y}_f\left(\varepsilon_x+\frac{2L}{D_o}\right)`],['القوة والقدرة',R`F=pA_o\ ,\ P=Fv`]],
  drawing:[['نسبة التخفيض والانفعال',R`r=\frac{A_o-A_f}{A_o}\ ,\ \varepsilon=\ln\frac{A_o}{A_f}`],['متوسط إجهاد السريان',R`\bar{Y}_f=\frac{K\varepsilon^n}{1+n}`],['طول التلامس وعامل عدم التجانس',R`L_c=\frac{D_o-D_f}{2\sin\alpha}\ ,\ \phi=0.88+0.12\frac{\bar{D}}{L_c}`],['إجهاد السحب (Schey)',R`\sigma_d=\bar{Y}_f\varepsilon\left(1+\frac{\mu}{\tan\alpha}\right)\phi`],['القوة والقدرة',R`F=\sigma_dA_f\ ,\ P=Fv`]]
 };
 
 function addExplain(id){const E=EXPL[id];if(!E)return;const sec=$('#p-'+id);const d=document.createElement('details');d.className='learn';
-  d.innerHTML=`<summary>💡 الفكرة باختصار <small>(اضغط للفتح، ولو فاهم سكّرها وروح للحسابات)</small></summary><div class="lbody"><div><p>${E.t}</p><ul>${E.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="limg"></div>${ECALC[id]?`<div class="lcalc"><h4>🧮 الحسابات اللي بتسويها بالترتيب</h4><ol>${ECALC[id].map(([t,f])=>`<li><span>${t}</span>${f?f.split(String.raw`\ ,\ `).map(x=>`<div class="ltx" data-tex="\\displaystyle ${x.replace(/"/g,'&quot;')}"></div>`).join(''):''}</li>`).join('')}</ol><p class="hint">طبّق هذي الخطوات تحت في الحاسبة، والحل خطوة بخطوة يمشي بنفس الترتيب.</p></div>`:''}</div>`;
+  d.innerHTML=`<summary>💡 الفكرة باختصار <small>(اضغط للفتح، وإن كنت فاهماً فأغلقها وانتقل إلى الحسابات)</small></summary><div class="lbody"><div><p>${E.t}</p><ul>${E.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="limg"></div>${ECALC[id]?`<div class="lcalc"><h4>🧮 الحسابات المطلوبة بالترتيب</h4><ol>${ECALC[id].map(([t,f])=>`<li><span>${t}</span>${f?f.split(String.raw`\ ,\ `).map(x=>`<div class="ltx" data-tex="\\displaystyle ${x.replace(/"/g,'&quot;')}"></div>`).join(''):''}</li>`).join('')}</ol><p class="hint">طبّق هذه الخطوات في الحاسبة أدناه، والحل خطوة بخطوة يسير بالترتيب نفسه.</p></div>`:''}</div>`;
   d.addEventListener('toggle',()=>{if(d.open&&!d._img){d._img=1;$('.limg',d).innerHTML=typeof E.img==='function'?E.img():'';retex(d)}},{once:false});
   $('.calc',sec).before(d)}
 
