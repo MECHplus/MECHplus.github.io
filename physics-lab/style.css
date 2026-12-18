@@ -266,3 +266,4 @@ footer h3{font-size:1.05rem;margin-bottom:8px;color:var(--glow)}
 .scl{display:flex;justify-content:space-between;gap:10px;margin-top:6px;padding:6px 12px;border-radius:10px;background:#1d2a22;color:#cfe3d4;font:600 14px/1.3 ui-monospace,monospace}
 .bbwrap{overflow-x:auto;direction:ltr}.bbwrap svg{min-width:440px;width:100%}
 .sc6{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+.crumb .qtag{animation:codeblink 1.6s ease-in-out infinite;border-color:#E6A23C;color:var(--ink);font-weight:700}@keyframes codeblink{0%,100%{background:transparent;box-shadow:0 0 0 0 rgba(230,162,60,0)}50%{background:rgba(230,162,60,.28);box-shadow:0 0 0 4px rgba(230,162,60,.18)}}@media(prefers-reduced-motion:reduce){.crumb .qtag{animation:none}}

@@ -8,8 +8,8 @@ const DATA = window.LAB.courses;
 
 const UI = {
   title: T("فاينل لاب الفيزياء", "Physics Lab Final"),
-  intro: T("كل ما تحتاجه لاختبار اللاب فاينل في مادتي الفيزياء الهندسية: شرح مبسط لكل تجربة، ومحاكاة تفاعلية تتخيل بها التجربة، وأسئلة الاختبارات السابقة، وأسئلة متوقعة، وقوالب إكسل جاهزة.",
-           "Everything you need for the lab final of both Engineering Physics courses: a clear explanation of every experiment, an interactive simulation, past exam questions, expected questions and ready Excel templates."),
+  intro: T("كل ما تحتاجه لاختبار اللاب فاينل في مادتي الفيزياء لكليتي الهندسة والعلوم: شرح مبسط لكل تجربة، ومحاكاة تفاعلية تتخيل بها التجربة، وأسئلة الاختبارات السابقة، وأسئلة متوقعة، وملف إكسل ببياناتك مع الجراف.",
+           "Everything you need for the lab final of both Physics courses for the Colleges of Engineering and Science: a clear explanation of every experiment, an interactive simulation, past exam questions, expected questions and an Excel file with your own data and graph."),
   choose: T("اختر المادة", "Choose your course"),
   open: T("ادخل", "Open"),
   exps: T("التجارب", "Experiments"),
