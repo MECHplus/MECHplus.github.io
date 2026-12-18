@@ -185,6 +185,15 @@ footer h3{font-size:1.05rem;margin-bottom:8px;color:var(--glow)}
 .lbody{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 16px 16px;align-items:center}.lbody p{margin:0 0 8px;line-height:1.9}.lbody ul{margin:0;padding-inline-start:20px;line-height:1.9}.limg svg{width:100%;height:auto;display:block}
 .sim{margin-top:14px}.simgrid{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:16px;align-items:center}.simsvg svg{width:100%;height:auto}
 .lcalc{grid-column:1/-1;border-top:1px dashed var(--line);padding-top:12px}.lcalc h4{margin:0 0 8px;font-size:1rem}.lcalc ol{margin:0;padding-inline-start:22px;display:grid;gap:8px}.lcalc li{line-height:1.8}.lcalc li::marker{color:#C7891F;font-weight:700}.ltx{direction:ltr;text-align:right;overflow-x:auto;overflow-y:hidden;padding:2px 0;font-size:.95em}
+.step.rv{animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}@keyframes stepIn{0%{opacity:0;transform:translateY(14px) scale(.97);box-shadow:0 0 0 3px #E6A23C}60%{opacity:1;box-shadow:0 0 0 3px #E6A23C}100%{transform:none;box-shadow:var(--shadow)}}
+.self{margin-top:12px;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--paper-2)}.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.sf{display:grid;gap:4px;padding:8px 10px;border-radius:12px;border:1px solid transparent;transition:background .25s,border-color .25s}.sh{font-weight:700}.sh small{font-weight:400;color:var(--ink-2)}.sin{display:flex;align-items:center;gap:8px}.sin input{flex:1;min-width:0;min-height:42px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;text-align:left}.sin select{flex:1;min-width:0;min-height:42px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:15px}.pc .acts .btn{flex:1 1 0;min-width:0;padding:8px 10px;white-space:normal;line-height:1.3}.sin b{font-weight:400;color:var(--ink-2);white-space:nowrap}.sm{font-size:.88rem;min-height:1.2em}
+.sf.ok{background:color-mix(in srgb,#5E8C61 14%,transparent);border-color:#5E8C61}.sf.close{background:color-mix(in srgb,#E6A23C 16%,transparent);border-color:#E6A23C}.sf.bad,.sf.sign,.sf.unit{background:color-mix(in srgb,#C0522B 12%,transparent);border-color:#C0522B}.sf.bad{animation:shake .35s}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.sres2{margin-top:8px}
+.cele{position:fixed;inset:0;z-index:99;display:grid;place-items:center;pointer-events:none;background:color-mix(in srgb,var(--paper) 40%,transparent);animation:fadeIn .2s}.cele.out{opacity:0;transition:opacity .45s}
+.cbox{position:relative;display:grid;justify-items:center;gap:6px;padding:26px 34px;border-radius:24px;background:var(--card);box-shadow:0 20px 60px #0003;animation:pop .6s cubic-bezier(.2,1.4,.4,1)}.cbox img{width:84px;height:84px;animation:spin 1.6s cubic-bezier(.3,.7,.3,1)}.cbox b{font-size:1.6rem}.cbox span{color:var(--ink-2)}
+.cbox i{position:absolute;left:50%;top:40%;width:10px;height:14px;border-radius:3px;animation:burst 1.3s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}@keyframes spin{0%{transform:rotate(-200deg) scale(.5)}100%{transform:rotate(360deg)}}@keyframes burst{0%{transform:translate(-50%,-50%);opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--r));opacity:0}}@keyframes fadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.step.rv,.sf.bad{animation:none}}
 .sres{border:1px solid var(--line);border-radius:12px;padding:10px 14px;line-height:1.9;background:var(--paper-2)}.sres.ok{border-color:#5E8C61;background:color-mix(in srgb,#5E8C61 12%,var(--card))}.sres.warn{border-color:#C0522B;background:color-mix(in srgb,#C0522B 12%,var(--card))}
 .sl{display:block;margin-bottom:12px}.sl span{display:flex;justify-content:space-between;gap:8px;font-size:.92rem;margin-bottom:4px}.sl input{width:100%;accent-color:#E6A23C}
 @media (max-width:760px){.lbody{grid-template-columns:1fr}.simgrid{grid-template-columns:1fr}.simsvg{max-width:240px;margin-inline:auto}}
@@ -919,13 +928,13 @@ function buildPanel(id){
     if(b.dataset.mg){STATE[id].mode[b.dataset.mg]=b.dataset.mv;$$(`[data-mg="${b.dataset.mg}"]`,sec).forEach(x=>x.setAttribute('aria-pressed',x===b));applyOnly(id);run(id);return}
     const a=b.dataset.act;if(a==='solve')run(id,true);if(a==='clear'){$$('input[data-k]',sec).forEach(i=>{i.type==='checkbox'?i.checked=false:i.value=''});$('.genq',sec).hidden=true;run(id)}
     if(a==='gen'&&GEN[id]){const G=GEN[id]();const box=$('.genq',sec);box.hidden=false;box.innerHTML=`<b>مسألة جديدة</b><div class="qt">${G.q}</div><small>المعطيات انكتبت تحت، والحل تحت الرسم. اضغط مرة ثانية لمسألة ثانية.</small>`;loadInputs(id,G,false)}
-    if(a==='all')$$('.step.hid',sec).forEach(s=>s.classList.remove('hid'));
+    if(a==='all'){$$('.step.hid',sec).forEach(s=>{s.classList.remove('hid');s.classList.remove('rv')});$$('.nextbtn',sec).forEach(b=>b.remove())}
     if(a==='one'){const st=$$('.steps .step',sec);st.forEach(s=>s.classList.add('hid'));showNext(sec)}});
   sec.addEventListener('input',e=>{if(e.target.matches('input'))debounce(id)});
   sec.addEventListener('change',e=>{if(e.target.matches('select,input[type=checkbox]'))run(id)});
   applyOnly(id);
 }
-function showNext(sec){const n=$('.steps .step.hid',sec);if(n){n.classList.remove('hid');let btn=$('.nextbtn',sec);if(!btn){btn=document.createElement('button');btn.className='btn gold nextbtn';btn.type='button';btn.textContent='الخطوة التالية';btn.style.marginTop='10px';btn.onclick=()=>showNext(sec);$('.steps',sec).after(btn)}if(!$('.steps .step.hid',sec))btn.remove()}}
+function showNext(sec){const n=$('.steps .step.hid',sec);if(n){n.classList.remove('hid');n.classList.remove('rv');void n.offsetWidth;n.classList.add('rv');let btn=$('.nextbtn',sec);if(!btn){btn=document.createElement('button');btn.className='btn gold nextbtn';btn.type='button';btn.textContent='الخطوة التالية';btn.style.marginTop='10px';btn.onclick=()=>showNext(sec);$('.steps',sec).after(btn)}if(!$('.steps .step.hid',sec))btn.remove();else if(n.getBoundingClientRect().bottom>innerHeight-80)btn.scrollIntoView({behavior:'smooth',block:'center'})}}
 function applyOnly(id){const sec=$('#p-'+id);const M=STATE[id].mode;$$('[data-du]',sec).forEach(e=>e.textContent=DYN[e.dataset.du](M));$$('[data-only]',sec).forEach(f=>{const[g,vals]=f.dataset.only.split(':');f.style.display=vals.split('|').includes(STATE[id].mode[g])?'':'none'})}
 const DYN={lu:m=>m.lu,tu:m=>m.tu,cm:m=>m.tu+'/'+m.lu+'²',lu3:m=>m.lu+'³'};
 const timers={};function debounce(id){clearTimeout(timers[id]);timers[id]=setTimeout(()=>run(id),350)}
@@ -952,7 +961,7 @@ function loadInputs(id,obj,scroll=true){const sec=$('#p-'+id);
   run(id,scroll)}
 
 function run(id,scroll){
-  const p=P[id],sec=$('#p-'+id);const{g,sweep,flags}=readInputs(id);
+  const p=P[id],sec=$('#p-'+id);$$('.nextbtn',sec).forEach(b=>b.remove());const{g,sweep,flags}=readInputs(id);
   const given={...g};for(const m in(p.modes||{}))delete given[m];
   const res=solve(p,g);
   $('.svgbox',sec).innerHTML=FIG[id]?FIG[id](res.v,STATE[id].mode):'';$('.svgbox',sec).closest('figure').style.display=FIG[id]?'':'none';if(id==='tol')tolSim($('.simbox',sec),res.v);
@@ -1250,7 +1259,7 @@ PR.unshift(
  mode:{basis:'size',lu:'cm',tu:'min'},in:{d:10,r:1,Cm:3.5},ask:['tss','tsc','tsy'],note:'الثلاثة لهم نفس V/A = d/6، فنفس الزمن. بس الكرة تستخدم أقل معدن.'},
 {p:'comp',src:'Chapter 3 · Review 28',k:'rev',q:`A sphere, a cube and a cylinder (length-to-diameter ratio = 1.0) each have volume = 1000 cm³. (a) Determine the relative solidification times, (b) which would make the best riser? (c) If the mold constant = 3.5 min/cm², compute the total solidification time for each.`,
  mode:{basis:'vol',lu:'cm',tu:'min'},in:{V:1000,r:1,Cm:3.5},ask:['tss','tsc','tsy']},
-{p:'solid',src:'Chapter 3 · Review 25',k:'rev',q:`A cylindrical riser is to be used for a sand-casting mold. For a given cylinder volume, determine the diameter-to-length ratio that will maximize the time to solidify.`,static:`<div class="cans"><p>نبغى أكبر V/A، يعني أقل مساحة A لنفس الحجم V:</p><div data-tex="V=\\frac{\\pi}{4}D^2L\\Rightarrow L=\\frac{4V}{\\pi D^2}\\quad,\\quad A=\\frac{\\pi}{2}D^2+\\pi DL=\\frac{\\pi}{2}D^2+\\frac{4V}{D}" data-disp="1"></div><div data-tex="\\frac{dA}{dD}=\\pi D-\\frac{4V}{D^2}=0\\Rightarrow \\pi D^3=4V=\\pi D^2L\\Rightarrow D=L" data-disp="1"></div><p><b>الجواب: D/L = 1</b>، يعني القطر يساوي الطول.</p></div>`},
+{p:'solid',src:'Chapter 3 · Review 25',k:'rev',q:`A cylindrical riser is to be used for a sand-casting mold. For a given cylinder volume, determine the diameter-to-length ratio that will maximize the time to solidify.`,chk:[{h:'D/L',v:1}],static:`<div class="cans"><p>نبغى أكبر V/A، يعني أقل مساحة A لنفس الحجم V:</p><div data-tex="V=\\frac{\\pi}{4}D^2L\\Rightarrow L=\\frac{4V}{\\pi D^2}\\quad,\\quad A=\\frac{\\pi}{2}D^2+\\pi DL=\\frac{\\pi}{2}D^2+\\frac{4V}{D}" data-disp="1"></div><div data-tex="\\frac{dA}{dD}=\\pi D-\\frac{4V}{D^2}=0\\Rightarrow \\pi D^3=4V=\\pi D^2L\\Rightarrow D=L" data-disp="1"></div><p><b>الجواب: D/L = 1</b>، يعني القطر يساوي الطول.</p></div>`},
 {p:'heat',src:'Slides · Example 1',k:'ex',q:`One cubic meter (1 m³) of a certain eutectic alloy is heated in a crucible from room temperature to 100°C above its melting point for casting. The alloy's density = 7.5 g/cm³, melting point = 800°C, specific heat = 0.44 J/g.°C in the solid state and 0.29 J/g.°C in the liquid state; and heat of fusion = 160 J/g. How much heat energy must be added to accomplish the heating, assuming no losses?`,
  in:{V:1,rho:7.5,Tm:800,dT:100,Cs:0.44,Cl:0.29,Hf:160},vu:{V:'m³'},ask:['H'],note:'في السلايدات الجواب مكتوب 3335 × 10⁶ J، لكن التعويض الصحيح: 7.5 × 10⁶ × {0.44(775) + 160 + 0.29(100)} = 7.5 × 10⁶ × 530 = 3975 × 10⁶ J.'},
 /* ---- FORMING BASICS ---- */
@@ -1268,9 +1277,44 @@ PR.unshift(
 {p:'rate',src:'Chapter 4 · Review 4',k:'rev',q:`A workpart with starting height h = 100 mm and diameter = 55 mm is compressed to a final height of 50 mm. During the deformation, the relative speed of the platens compressing the part = 200 mm/s. Determine the strain rate at (a) h = 100 mm, (b) h = 75 mm, and (c) h = 51 mm.`,in:{v:200,h:'100, 75, 51'},ask:['er']}
 );
 
+/* ---------------- self-check (student enters final answers) ---------------- */
+function normNum(s){if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;
+  s=s.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+  s=s.replace(/٫/g,'.').replace(/٬/g,'').replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/[×xX\*]10\^?/g,'e').replace(/%$/,'');
+  if(/,/.test(s)){if(/^-?\d{1,3}(,\d{3})+(\.\d+)?(e-?\d+)?$/.test(s))s=s.replace(/,/g,'');else if(!/\./.test(s)&&(s.match(/,/g)||[]).length===1)s=s.replace(',','.');else s=s.replace(/,/g,'')}
+  s=s.replace(/[^\d.eE+\-]/g,'');const v=Number(s);return isFinite(v)?v:NaN}
+function splitDisp(t){t=String(t);const m=t.match(/^\s*([−\-]?[\d,]*\.?\d+(?:e[+\-]?\d+)?)\s*(.*)$/i);if(!m)return null;return{n:Number(m[1].replace(/,/g,'').replace('−','-')),u:m[2].trim()}}
+function chkTargets(q){const out=[];
+  if(q.static){(q.chk||[]).forEach(c=>out.push({h:c.h,u:c.u||'',v:c.v,pc:c.pc}));return out}
+  const one=(Q,pre)=>{const p=P[Q.p];const{g}=parseIn(Q);Object.keys(defMode(p)).forEach(k=>{if(g[k]==null)g[k]=defMode(p)[k]});const res=solve(p,g);
+    (Q.ask||[]).forEach(k=>{const m=p.vars[k],x=res.v[k];if(m&&k==='fit'&&x!=null){out.push({h:(pre?pre+' · ':'')+m.h,a:m.a,opts:FITN.slice(1),v:x});return}if(!m||x==null||m.txt||typeof x!=='number'||!isFinite(x))return;const d=splitDisp(valTxt(m,x));if(!d)return;
+      out.push({h:(pre?pre+' · ':'')+m.h,a:m.a,u:d.u.replace(/^%$/,'%'),v:d.n,pc:!!m.pc})})};
+  if(q.parts)q.parts.forEach(pt=>one({...q,in:pt.in,mode:pt.mode||q.mode,vu:pt.vu||q.vu,ask:pt.ask||q.ask},pt.lab.replace(/<[^>]+>/g,'').slice(0,18)));else one(q);
+  return out}
+function grade(t,raw){const x=normNum(raw);if(isNaN(x))return{s:'empty'};const v=t.v;
+  const rel=(a,b)=>b===0?(Math.abs(a)<=5e-4?0:1):Math.abs(a-b)/Math.abs(b);
+  let r=rel(x,v);if(t.pc&&r>0.02){const r2=rel(x*100,v);if(r2<r)r=r2}
+  if(r<=0.02)return{s:'ok'};if(r<=0.05)return{s:'close'};
+  for(const f of[1e3,1e-3,1e6,1e-6,1e9,1e-9])if(rel(x*f,v)<=0.02)return{s:'unit'};
+  if(rel(-x,v)<=0.02)return{s:'sign'};return{s:'bad'}}
+const GMSG={ok:'✅ صح',close:'🟡 قريب جداً، راجع التقريب',unit:'🔁 الرقم صح بس الوحدة مختلفة',sign:'± الرقم صح بس الإشارة غلط',bad:'❌ غلط، حاول مرة ثانية',empty:'—'};
+function buildSelf(q,box){const T=chkTargets(q);if(!T.length){box.innerHTML='<p class="hint">ما في نواتج رقمية لهذي المسألة.</p>';return}
+  box.innerHTML=`<p class="hint" style="margin-top:0">اكتب النواتج النهائية بس (أرقام عربية أو إنجليزية، الفاصلة عادي). نسمح بفرق بسيط بسبب التقريب.</p><div class="sgrid">${T.map((t,i)=>`<label class="sf"><span class="sh"><bdi dir="ltr">${t.h}</bdi>${t.a?` <small>${t.a}</small>`:''}</span><span class="sin">${t.opts?`<select data-i="${i}" aria-label="${t.a||'answer'}"><option value="">اختر…</option>${t.opts.map((o,j)=>`<option value="${j+1}">${o}</option>`).join('')}</select>`:`<input inputmode="decimal" autocomplete="off" dir="ltr" data-i="${i}" aria-label="${t.a||'answer'}">${t.u?`<b dir="ltr">${sup(t.u)}</b>`:''}`}</span><span class="sm"></span></label>`).join('')}</div><div class="acts"><button class="btn gold" type="button" data-s="go">صحّح</button><button class="btn ghost" type="button" data-s="clr">امسح</button></div><div class="sres2"></div>`;
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;
+    if(b.dataset.s==='clr'){$$('input,select',box).forEach(i=>i.value='');$$('.sf',box).forEach(f=>f.className='sf');$$('.sm',box).forEach(m=>m.textContent='');$('.sres2',box).textContent='';return}
+    let ok=0,filled=0;$$('input,select',box).forEach(inp=>{const t=T[+inp.dataset.i];const g=t.opts?{s:inp.value===''?'empty':(+inp.value===t.v?'ok':'bad')}:grade(t,inp.value);const f=inp.closest('.sf');f.className='sf '+g.s;$('.sm',f).textContent=g.s==='empty'?'':GMSG[g.s];if(g.s!=='empty')filled++;if(g.s==='ok'||g.s==='close')ok++});
+    const r=$('.sres2',box);if(!filled){r.textContent='اكتب إجابتك أول.';return}
+    if(ok===T.length){r.innerHTML='<b>كل النواتج صحيحة 👏</b>';celebrate()}else r.innerHTML=`<b>${ok} من ${T.length} صحيحة.</b> ${filled<T.length?'في خانات فاضية. ':''}تقدر تفتح «عرض الإجابة» وتقارن خطواتك.`});
+  box.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();$('[data-s=go]',box).click()}})}
+function celebrate(){if(matchMedia('(prefers-reduced-motion: reduce)').matches){return}
+  const o=document.createElement('div');o.className='cele';o.setAttribute('aria-hidden','true');
+  const cols=['#E6A23C','#C0522B','#3D6A9E','#5E8C61','#F2D28B'];let bits='';for(let i=0;i<36;i++){const a=Math.random()*Math.PI*2,d=120+Math.random()*180;bits+=`<i style="--x:${(Math.cos(a)*d).toFixed(0)}px;--y:${(Math.sin(a)*d).toFixed(0)}px;--r:${(Math.random()*720-360).toFixed(0)}deg;background:${cols[i%5]};animation-delay:${(Math.random()*.12).toFixed(2)}s"></i>`}
+  o.innerHTML=`<div class="cbox"><img src="${$('.brand img').getAttribute('src')}" alt=""><b>أحسنت!</b><span>ميكانيك بلس <bdi dir="ltr">MECH +</bdi></span>${bits}</div>`;
+  document.body.appendChild(o);setTimeout(()=>o.classList.add('out'),1700);setTimeout(()=>o.remove(),2200)}
+
 function buildProblems(){
   const sec=document.createElement('section');sec.className='panel';sec.id='p-problems';sec.setAttribute('role','tabpanel');
-  sec.innerHTML=`<div class="ph"><div><h2><span class="en">Problems</span> · بنك المسائل</h2><p>أسئلة التصميم من الكويزات، الميدات، أمثلة السلايدات، ومسائل نهاية الشابتر. حاول تحلها بنفسك أول، بعدين اضغط «عرض الإجابة».</p></div></div>
+  sec.innerHTML=`<div class="ph"><div><h2><span class="en">Problems</span> · بنك المسائل</h2><p>أسئلة التصميم من الكويزات، الميدات، أمثلة السلايدات، ومسائل نهاية الشابتر. حاول تحلها بنفسك أول، واضغط «صحّح حلّك» واكتب نواتجك عشان تتصحح تلقائياً، أو «عرض الإجابة» للحل كامل.</p></div></div>
   <div class="pf" id="fp">${[['all','الكل'],...TOP.filter(t=>t[0]!=='problems').map(t=>[t[0],t[2]])].map(([k,t],i)=>`<button class="chip" type="button" data-fp="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
   <div class="pf" id="fk">${[['all','كل المصادر'],['quiz','الكويزات'],['mid','الميدات'],['ex','الأمثلة'],['rev','نهاية الشابتر']].map(([k,t],i)=>`<button class="chip" type="button" data-fk="${k}" aria-pressed="${i==0}">${t}</button>`).join('')}</div>
   <div class="pcount" id="pcount"></div><div class="plist" id="plist"></div>`;
@@ -1279,10 +1323,11 @@ function buildProblems(){
   PR.forEach((q,i)=>{const c=document.createElement('article');c.className='card pc';c.dataset.p=TOP_OF(q.p);c.dataset.k=q.k;c.dataset.num=q.static?0:1;
     c.innerHTML=`<div class="meta"><span class="bd p">${PN[q.p]||PN2[q.p]}</span><span class="bd ${q.k==='quiz'?'q':q.k==='ex'?'ex':''}">${q.src}</span><span class="bd">#${i+1}</span></div>
     <div class="qt">${q.q}</div>
-    <div class="acts"><button class="btn gold" type="button" data-a="show">عرض الإجابة</button>${q.static?'':'<button class="btn ghost" type="button" data-a="calc">افتحها في الحاسبة</button>'}</div>
-    <div class="ans"></div>`;
+    <div class="acts"><button class="btn gold" type="button" data-a="show">عرض الإجابة</button>${q.static?'':'<button class="btn ghost" type="button" data-a="calc">افتحها في الحاسبة</button>'}${!q.static||q.chk?'<button class="btn ghost" type="button" data-a="self">صحّح حلّك</button>':''}</div>
+    <div class="self" hidden></div><div class="ans"></div>`;
     c.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
       if(b.dataset.a==='show'){const open=c.classList.toggle('open');b.textContent=open?'إخفاء الإجابة':'عرض الإجابة';if(open&&!c._done){answer(q,$('.ans',c));c._done=1}}
+      if(b.dataset.a==='self'){const s=$('.self',c);s.hidden=!s.hidden;b.setAttribute('aria-expanded',!s.hidden);if(!s.hidden&&!s._b){s._b=1;buildSelf(q,s)}if(!s.hidden)setTimeout(()=>{const i=$('input,select',s);i&&i.focus({preventScroll:true})},50);return}
       if(b.dataset.a==='calc'){const Q=q.parts?{...q.parts[0],vu:q.parts[0].vu||q.vu}:q;go(q.p);loadInputs(q.p,Q);window.scrollTo({top:0,behavior:'smooth'})}});
     list.appendChild(c)});
   const filt=()=>{const fp=$('[data-fp][aria-pressed=true]',sec).dataset.fp,fk=$('[data-fk][aria-pressed=true]',sec).dataset.fk;let n=0;
@@ -1321,9 +1366,9 @@ PR.push(
  in:{Do:152.4,ho:101.6,h:50.8,K:1015,n:0.17,mu:0.2},ask:['F']},
 {p:'forging',src:ZQ+'Quiz 3 · FALL 21',k:'quiz',q:`A metal component is in the form of a solid cylinder of diameter 1524 mm. Using the operation of upsetting, its height is reduced from 1016 mm to 508 mm. What will be the force at the end of the upsetting operation? Material constants for plastic deformation of the cylinder are 1015 MPa and 0.17. Coefficient of friction between the punch and the cylinder is 0.2.`,
  in:{Do:1524,ho:1016,h:508,K:1015,n:0.17,mu:0.2},ask:['F']},
-{p:'extrusion',src:ZQ+'Quiz 4 · SPRING 21',k:'quiz',q:`An L-shaped structural section (two legs, each 50 mm × 12 mm, so A<sub>f</sub> = 1200 mm²) is direct extruded from an aluminum 6061-T6 billet of length 250 mm and diameter 88 mm. Die angle is 90°. Determine (a) extrusion ratio, and (b) length of the extruded section if the butt remaining in the container at the end of the ram stroke is 25 mm.`,
+{p:'extrusion',src:ZQ+'Quiz 4 · SPRING 21',k:'quiz',q:`An L-shaped structural section (two legs, each 50 mm × 12 mm, so A<sub>f</sub> = 1200 mm²) is direct extruded from an aluminum 6061-T6 billet of length 250 mm and diameter 88 mm. Die angle is 90°. Determine (a) extrusion ratio, and (b) length of the extruded section if the butt remaining in the container at the end of the ram stroke is 25 mm.`,chk:[{h:'r<sub>x</sub>',v:5.068},{h:'L',u:'mm',v:1140.4}],
  static:`<div class="cans"><p>(a) نسبة البثق:</p><div data-tex="A_o=\\frac{\\pi(88)^2}{4}=6082.1\\ \\text{mm}^2\\quad,\\quad A_f=2(12\\times50)=1200\\ \\text{mm}^2" data-disp="1"></div><div data-tex="r_x=\\frac{A_o}{A_f}=\\frac{6082.1}{1200}=5.068" data-disp="1"></div><p>(b) الحجم ثابت: الحجم اللي انبثق = حجم البليت − حجم الـ butt:</p><div data-tex="V_2=A_o(L_o-L_{butt})=6082.1(250-25)=1{,}368{,}478\\ \\text{mm}^3" data-disp="1"></div><div data-tex="L=\\frac{V_2}{A_f}=\\frac{1{,}368{,}478}{1200}=1140.4\\ \\text{mm}" data-disp="1"></div><div class="final">r<sub>x</sub> = 5.068 · L = 1140.4 mm</div></div>`},
-{p:'extrusion',src:ZQ+'Quiz 4 · FALL 21',k:'quiz',q:`A cylindrical billet (3-in long, 1.5-in diameter) is extruded to a diameter of 0.375-in at a ram speed of 20 in/min, using a 90° die. Empirical constants a and b are 0.8 and 1.5 respectively. Metal flow constants are 75,000 psi and 0.25. Using average flow stress, determine the ram pressure, ram force, and power (hp). Note: 1 hp = 550 ft-lb/sec.`,
+{p:'extrusion',src:ZQ+'Quiz 4 · FALL 21',k:'quiz',q:`A cylindrical billet (3-in long, 1.5-in diameter) is extruded to a diameter of 0.375-in at a ram speed of 20 in/min, using a 90° die. Empirical constants a and b are 0.8 and 1.5 respectively. Metal flow constants are 75,000 psi and 0.25. Using average flow stress, determine the ram pressure, ram force, and power (hp). Note: 1 hp = 550 ft-lb/sec.`,chk:[{h:'p',u:'psi',v:693628},{h:'F',u:'lb',v:1225741},{h:'P',u:'hp',v:61.9}],
  static:`<div class="cans"><p>بثق مباشر (Direct) بقالب 90°، فنستخدم معادلة جونسون مع حد الاحتكاك، وأكبر ضغط في بداية الشوط (L = L<sub>o</sub> = 3 in):</p><div data-tex="r_x=\\frac{D_o^2}{D_f^2}=\\left(\\frac{1.5}{0.375}\\right)^2=16\\quad,\\quad \\varepsilon=\\ln r_x=2.773" data-disp="1"></div><div data-tex="\\bar{Y}_f=\\frac{K\\varepsilon^n}{1+n}=\\frac{75{,}000(2.773)^{0.25}}{1.25}=77{,}423\\ \\text{psi}" data-disp="1"></div><div data-tex="\\varepsilon_x=a+b\\ln r_x=0.8+1.5(2.773)=4.959" data-disp="1"></div><div data-tex="p=\\bar{Y}_f\\left(\\varepsilon_x+\\frac{2L}{D_o}\\right)=77{,}423\\left(4.959+\\frac{2(3)}{1.5}\\right)=693{,}628\\ \\text{psi}" data-disp="1"></div><div data-tex="F=pA_o=693{,}628\\times\\frac{\\pi}{4}(1.5)^2=1{,}225{,}741\\ \\text{lb}" data-disp="1"></div><div data-tex="v=\\frac{20}{12\\times60}=0.02778\\ \\text{ft/s}\\quad,\\quad P=\\frac{Fv}{550}=\\frac{1{,}225{,}741(0.02778)}{550}=61.9\\ \\text{hp}" data-disp="1"></div><div class="final">p = 693,628 psi · F = 1,225,741 lb · P = 61.9 hp</div></div>`},
 {p:'sprue',src:ZQ+'Midterm · FALL 21',k:'mid',q:`Pure aluminum is being poured into a sand mold. The metal level in the pouring basin is 25.4 cm above the metal level in the mold, and the runner is circular with a 1.016 cm diameter. Density and viscosity of pure aluminum at 700°C are 2700 kg/m³ and 0.0015 N·s/m². What is the velocity and rate of the flow of the metal into the mold? Is the flow turbulent or laminar? Any comments?`,
  in:{h:25.4,D2:1.016,rho:2.7,eta:0.0015},ask:['v2','Q','Re'],note:'Re > 20,000 يعني سريان مضطرب جداً: ممكن يسحب هواء (aspiration) أو يكسر القالب، فلازم نقلل سرعة الصب أو نغير قطر المصب.'},
@@ -1419,7 +1464,7 @@ const EXPL={
  drawing:{t:'نسحب السلك خلال قالب مخروطي فيقل قطره. القوة <b>شد</b> عند الخروج (مو ضغط مثل البثق).',l:['إجهاد السحب لازم يكون أقل من مقاومة السلك الخارج وإلا ينقطع.','عشان كذا أقصى تخفيض نظري 63%، وعملياً أقل.','معادلة Schey تضيف أثر الاحتكاك <bdi class="en" dir="ltr">(μ/tanα)</bdi> وعدم التجانس (φ).'],img:drawSVG}
 };
 const ECALC={
- tol:[['أكبر وأصغر مقاس للثقب من المقاس الأساسي والانحرافات',R`H_{max}=\text{basic}+\text{upper}\ ,\ H_{min}=\text{basic}+\text{lower}`],['نفس الشي للعمود',R`S_{max}=\text{basic}+\text{upper}\ ,\ S_{min}=\text{basic}+\text{lower}`],['التفاوت لكل قطعة',R`T=\text{max}-\text{min}`],['أكبر وأصغر خلوص',R`C_{max}=H_{max}-S_{min}\ ,\ C_{min}=H_{min}-S_{max}`],['نحدد نوع التوافق من الإشارات',R`C_{min}\ge0\Rightarrow\text{clearance}\ ,\ C_{max}\le0\Rightarrow\text{interference}`]],
+ tol:[['أكبر وأصغر مقاس للثقب من المقاس الأساسي والانحرافات',R`H_{max}=\text{basic}+\text{upper}\ ,\ H_{min}=\text{basic}+\text{lower}`],['نفس الشي للعمود',R`S_{max}=\text{basic}+\text{upper}\ ,\ S_{min}=\text{basic}+\text{lower}`],['أكبر وأصغر خلوص',R`C_{max}=H_{max}-S_{min}\ ,\ C_{min}=H_{min}-S_{max}`],['نحدد نوع التوافق من إشارة C<sub>max</sub> و C<sub>min</sub>',R`\text{both}\ \ge0\Rightarrow\text{Clearance}\ ,\ \text{both}\ <0\Rightarrow\text{Interference}\ ,\ \text{one}+\text{, one}-\Rightarrow\text{Transition}`]],
  rough:[['نقيس بعد كل نقطة عن الخط المتوسط',R`y_1,\ y_2,\ \dots,\ y_n`],['نحسب المتوسط الحسابي للقيم المطلقة',R`R_a=\frac{\sum|y_i|}{n}`],['ونحسب الجذر التربيعي لمتوسط المربعات',R`R_q=\sqrt{\frac{\sum y_i^2}{n}}`]],
  xr:[['متوسط المتوسطات (الخط الأوسط لمخطط x̄)',R`\bar{\bar{x}}=\frac{\sum\bar{x}_i}{m}`],['متوسط المدى (الخط الأوسط لمخطط R)',R`\bar{R}=\frac{\sum R_i}{m}`],['نطلع الثوابت من الجدول حسب حجم العينة n',R`A_2,\ D_3,\ D_4`],['حدود مخطط x̄',R`\bar{\bar{x}}\pm A_2\bar{R}`],['حدود مخطط R',R`LCL=D_3\bar{R}\ ,\ UCL=D_4\bar{R}`],['نقارن كل نقطة بالحدود: لو وحدة برا فالعملية مو تحت السيطرة','']],
  pch:[['نسبة المعيب في كل عينة ثم المتوسط',R`p_i=\frac{d_i}{n}\ ,\ \bar{p}=\frac{\sum p_i}{m}`],['الحدود',R`\bar{p}\pm3\sqrt{\frac{\bar{p}(1-\bar{p})}{n}}`],['لو LCL طلع سالب نخليه صفر','']],
@@ -1438,7 +1483,7 @@ const ECALC={
 };
 
 function addExplain(id){const E=EXPL[id];if(!E)return;const sec=$('#p-'+id);const d=document.createElement('details');d.className='learn';
-  d.innerHTML=`<summary>💡 الفكرة باختصار <small>(اضغط للفتح، ولو فاهم سكّرها وروح للحسابات)</small></summary><div class="lbody"><div><p>${E.t}</p><ul>${E.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="limg"></div>${ECALC[id]?`<div class="lcalc"><h4>🧮 الحسابات اللي بتسويها بالترتيب</h4><ol>${ECALC[id].map(([t,f])=>`<li><span>${t}</span>${f?`<div class="ltx" data-tex="\\displaystyle ${f.replace(/"/g,'&quot;')}"></div>`:''}</li>`).join('')}</ol><p class="hint">طبّق هذي الخطوات تحت في الحاسبة، والحل خطوة بخطوة يمشي بنفس الترتيب.</p></div>`:''}</div>`;
+  d.innerHTML=`<summary>💡 الفكرة باختصار <small>(اضغط للفتح، ولو فاهم سكّرها وروح للحسابات)</small></summary><div class="lbody"><div><p>${E.t}</p><ul>${E.l.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="limg"></div>${ECALC[id]?`<div class="lcalc"><h4>🧮 الحسابات اللي بتسويها بالترتيب</h4><ol>${ECALC[id].map(([t,f])=>`<li><span>${t}</span>${f?f.split(String.raw`\ ,\ `).map(x=>`<div class="ltx" data-tex="\\displaystyle ${x.replace(/"/g,'&quot;')}"></div>`).join(''):''}</li>`).join('')}</ol><p class="hint">طبّق هذي الخطوات تحت في الحاسبة، والحل خطوة بخطوة يمشي بنفس الترتيب.</p></div>`:''}</div>`;
   d.addEventListener('toggle',()=>{if(d.open&&!d._img){d._img=1;$('.limg',d).innerHTML=typeof E.img==='function'?E.img():'';retex(d)}},{once:false});
   $('.calc',sec).before(d)}
 
