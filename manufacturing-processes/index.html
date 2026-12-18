@@ -31,6 +31,7 @@ button,input,select{font:inherit}
 /* top */
 .topbar{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px}
+.lang{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:4px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap;transition:background .2s,border-color .2s}.lang::before{content:'🌐';font-size:.95em}.lang:hover{border-color:#E6A23C;background:var(--glow-soft)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-size:1.15rem;white-space:nowrap}
 .brand img{width:36px;height:36px;animation:spin 8s linear infinite}
 .brand small{color:var(--steel);font-size:.85rem}
@@ -208,6 +209,7 @@ footer h3{font-size:1.05rem;margin-bottom:8px;color:var(--glow)}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#rolling"><img src="../assets/gear.png" alt="" width="36" height="36"><span>ميكانيك بلس</span></a>
+    <a class="lang" href="en/index.html" hreflang="en" lang="en" title="English version">English</a>
   </div>
   <nav class="wrap tabs" role="tablist" aria-label="العمليات" id="tabs"></nav>
 </header>
@@ -1500,6 +1502,7 @@ $('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)go
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 go(location.hash.slice(1)||ALL[0]);
 ALL.forEach(id=>EX[id]&&loadInputs(id,EX[id],false));
+document.querySelectorAll('.lang').forEach(a=>a.addEventListener('click',()=>{a.href=a.getAttribute('href').split('#')[0]+location.hash}));
 function boot(){if(!window.katex)return setTimeout(boot,80);retex();ALL.forEach(id=>run(id));$$('.pc.open .ans').forEach(a=>retex(a))}
 boot();
 }
