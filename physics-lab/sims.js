@@ -355,4 +355,5 @@ S.lrc = (host, { T }) => {
 };
 
 window.SIMS = S;
+window.SIMKIT = { chart, fit, nice };
 })();

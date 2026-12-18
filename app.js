@@ -120,7 +120,7 @@ async function openCourse(c) {
 
 function renderExtras() {
   $("#extras").replaceChildren(...EXTRAS.map(([name, id, ico]) =>
-    el("a", { class: "extra", href: DRIVE + id, target: "_blank", rel: "noopener" }, svg(ICONS[ico] || ICONS.drive), name)));
+    el("a", /\//.test(id) ? { class: "extra", href: id } : { class: "extra", href: DRIVE + id, target: "_blank", rel: "noopener" }, svg(ICONS[ico] || ICONS.drive), name)));
 }
 
 /* ---------------- rating form ---------------- */
