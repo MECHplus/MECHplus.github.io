@@ -237,47 +237,7 @@ function scopeSVG({ wave, amp, freq, vdiv, tdiv, off = 0, ch2 }) {
 }
 const fmtT = t => (t >= 1 ? `${+t.toPrecision(3)} s` : t >= 1e-3 ? `${+(t * 1e3).toPrecision(3)} ms` : `${+(t * 1e6).toPrecision(3)} µs`);
 const fmtF = v => (v >= 1e3 ? `${+(v / 1e3).toPrecision(3)} kHz` : `${+v.toPrecision(3)} Hz`);
-S.scope = (host, { T }) => {
-  const u = ui(host);
-  const wave = select(u.ctl, T("شكل الموجة", "Waveform"), [["sine", "Sine"], ["square", "Square"], ["tri", "Triangle"]], draw);
-  const fr = slider(u.ctl, T("التردد", "Frequency"), 1, 4, 0.01, 3, v => fmtF(10 ** v), draw);
-  const amp = slider(u.ctl, T("السعة Vp", "Amplitude Vp"), 0.1, 10, 0.1, 1.5, v => `${v.toFixed(1)} V`, draw);
-  const VD = [0.05, 0.1, 0.2, 0.5, 1, 2, 5], TD = [10e-6, 20e-6, 50e-6, 0.1e-3, 0.2e-3, 0.5e-3, 1e-3, 2e-3, 5e-3, 10e-3, 20e-3, 50e-3];
-  const vd = select(u.ctl, "VOLTS/DIV", VD.map(v => [v, `${v} V/div`]), draw); vd.v = 0.5;
-  const td = select(u.ctl, "TIME/DIV", TD.map(v => [v, `${fmtT(v)}/div`]), draw); td.v = 0.2e-3;
-  button(u.ctl, "AUTOSET", () => { const f0 = 10 ** fr.v; vd.v = VD.find(v => 2 * amp.v / v <= 7.5) || 5; td.v = TD.find(t => 10 * t * f0 >= 2.2) || 0.05; draw(); });
-  function draw() {
-    const f0 = 10 ** fr.v, v = +vd.v, t = +td.v, ny = 2 * amp.v / v, nx = 1 / f0 / t;
-    u.out.innerHTML = scopeSVG({ wave: wave.v, amp: amp.v, freq: f0, vdiv: v, tdiv: t });
-    const dv = 0.1 * v, dT = 0.1 * t, T0 = 1 / f0;
-    readout(u.read, [[T("مربعات رأسية", "vertical divs"), ny.toFixed(1)], ["Vpp = n × V/div", `${(2 * amp.v).toFixed(2)} ± ${dv.toFixed(2)} V`], [T("مربعات الدورة", "divs per cycle"), nx > 10 ? T("أكبر من الشاشة", "off screen") : nx.toFixed(1)], ["T", `${fmtT(T0)} ± ${fmtT(dT)}`], ["f = 1/T", `${fmtF(f0)} ± ${fmtF(dT / T0 / T0)}`]]);
-    u.extra.innerHTML = ny > 8 ? `<p class="bad-t">${T("الإشارة أكبر من الشاشة: كبّر VOLTS/DIV.", "The signal is off screen: increase VOLTS/DIV.")}</p>` : nx > 10 ? `<p class="bad-t">${T("الدورة أطول من الشاشة: كبّر TIME/DIV.", "The cycle is longer than the screen: increase TIME/DIV.")}</p>` : `<p class="note">${T("الخطأ في القراءة = 0.1 مربع × المقياس. وتغيير TIME/DIV لا يغير التردد الحقيقي.", "Reading error = 0.1 div × scale. Changing TIME/DIV does not change the real frequency.")}</p>`;
-  }
-  draw();
-};
-
 // ===== P2 E3 circuit
-S.circuit = (host, { T }) => {
-  const u = ui(host);
-  const V = slider(u.ctl, T("جهد المولد Vpp", "Generator Vpp"), 1, 10, 0.1, 6.4, v => `${v.toFixed(1)} V`, draw);
-  const R1 = slider(u.ctl, "R₁", 100, 5000, 100, 1000, v => `${v} Ω`, draw);
-  const Rx = slider(u.ctl, "Rₓ", 100, 5000, 100, 2200, v => `${v} Ω`, draw);
-  function draw() {
-    const I = V.v / (R1.v + Rx.v), V1 = I * R1.v;
-    const svg = `<svg viewBox="0 0 520 220" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13" direction="ltr">
-      <circle cx="60" cy="110" r="26" fill="none" stroke="${C.ink}" stroke-width="2"/><path d="M44 110 q8 -14 16 0 t16 0" fill="none" stroke="${C.ink}" stroke-width="2"/><text x="60" y="160" text-anchor="middle" fill="${C.ink2}">FG</text>
-      <polyline points="60,84 60,40 170,40" fill="none" stroke="${C.ink}" stroke-width="2"/><rect x="170" y="28" width="90" height="24" fill="${C.card || 'none'}" stroke="${C.blue}" stroke-width="2"/><text x="215" y="22" text-anchor="middle" fill="${C.blue}">R₁</text>
-      <polyline points="260,40 330,40" fill="none" stroke="${C.ink}" stroke-width="2"/><rect x="330" y="28" width="90" height="24" fill="none" stroke="${C.red}" stroke-width="2"/><text x="375" y="22" text-anchor="middle" fill="${C.red}">Rₓ</text>
-      <polyline points="420,40 470,40 470,180 60,180 60,136" fill="none" stroke="${C.ink}" stroke-width="2"/>
-      <circle cx="170" cy="40" r="5" fill="${C.green}"/><text x="150" y="76" fill="${C.green}" font-weight="700">GND (A)</text>
-      <circle cx="260" cy="40" r="4" fill="#f1b400"/><text x="262" y="76" fill="#b58900">CH1</text><circle cx="470" cy="110" r="4" fill="#3d9be0"/><text x="478" y="114" fill="#3d9be0">CH2</text></svg>`;
-    u.out.innerHTML = svg + scopeSVG({ wave: "sine", amp: V1 / 2, freq: 1000, vdiv: 1, tdiv: 0.2e-3, ch2: { wave: "sine", amp: V.v / 2, vdiv: 1 } });
-    readout(u.read, [[T("CH1 على R₁", "CH1 across R₁"), `${V1.toFixed(2)} V`], [T("CH2 على الدائرة", "CH2 across circuit"), `${V.v.toFixed(2)} V`], ["I = V₁/R₁", `${(I * 1000).toFixed(3)} mA`], ["Vₓ = V₂ − V₁", `${(V.v - V1).toFixed(2)} V`], ["Rₓ = Vₓ / I", `${Rx.v} Ω`]]);
-    u.extra.innerHTML = `<p class="note">${T("الأرضي المشترك في النقطة A (المشتركة بين القناتين والمولد). وتظهر القناتان بلونين: الأصفر CH1 والأزرق CH2.", "The common ground is point A (shared by both channels and the generator). Yellow = CH1, blue = CH2.")}</p>`;
-  }
-  draw();
-};
-
 // ===== P2 E4 RC
 S.rc = (host, { T }) => {
   const u = ui(host);
@@ -337,22 +297,205 @@ S.heat = (host, { T }) => {
   draw();
 };
 
+const fmtMs = t => +(t * 1e3).toPrecision(4);
+function scopeLabel(vdiv, tdiv) { return `<div class="scl" dir="ltr"><span style="color:#f1d34f">CH1 ${vdiv} V/div</span><span>M ${fmtT(tdiv)}/div</span></div>`; }
+S.scope = (host, { T }) => {
+  const u = ui(host);
+  const mode = select(u.ctl, T("الوضع", "Mode"), [["show", T("عرض القراءات", "Show the readings")], ["test", T("اختبر نفسك: اكتب القراءات", "Test yourself: type the readings")]], setMode);
+  const box = document.createElement("div"); u.ctl.appendChild(box);
+  const wave = select(box, T("شكل الموجة", "Waveform"), [["sine", "Sine"], ["square", "Square"], ["tri", "Triangle"]], draw);
+  const fr = slider(box, T("التردد", "Frequency"), 1, 4, 0.01, 3, v => fmtF(10 ** v), draw);
+  const amp = slider(box, T("السعة Vp", "Amplitude Vp"), 0.1, 10, 0.1, 1.5, v => `${v.toFixed(1)} V`, draw);
+  const VD = [0.05, 0.1, 0.2, 0.5, 1, 2, 5], TD = [10e-6, 20e-6, 50e-6, 0.1e-3, 0.2e-3, 0.5e-3, 1e-3, 2e-3, 5e-3, 10e-3, 20e-3, 50e-3];
+  const vd = select(box, "VOLTS/DIV", VD.map(v => [v, `${v} V/div`]), draw); vd.v = 0.5;
+  const td = select(box, "TIME/DIV", TD.map(v => [v, `${fmtT(v)}/div`]), draw); td.v = 0.2e-3;
+  button(box, "AUTOSET", () => { const f0 = 10 ** fr.v; vd.v = VD.find(v => 2 * amp.v / v <= 7.5) || 5; td.v = TD.find(t => 10 * t * f0 >= 2.2) || 0.05; draw(); });
+  const tbox = document.createElement("div"); tbox.hidden = true; u.ctl.appendChild(tbox);
+  tbox.innerHTML = `<p class="note">${T("اقرأ الشاشة: عدّ المربعات (كل مربع فيه 5 تدريجات صغيرة = 0.2 مربع)، واكتب القراءات الست مع أخطائها، ثم صحّح.", "Read the screen: count the divisions (each has 5 small ticks = 0.2 div), type the six values with their errors, then check.")}</p>`;
+  button(tbox, T("إشارة جديدة", "New signal"), () => { gen(); draw(); }, "btn gold");
+  let Q = null;
+  const F6 = [["vpp", "V<sub>pp</sub>", "V"], ["dv", "ΔV<sub>pp</sub>", "V"], ["T", "T", "ms"], ["dT", "ΔT", "ms"], ["f", "f", "Hz"], ["df", "Δf", "Hz"]];
+  function gen() {
+    const vds = [0.1, 0.2, 0.5, 1, 2], tds = [20e-6, 50e-6, 0.1e-3, 0.2e-3, 0.5e-3, 1e-3, 2e-3], pick = a => a[Math.floor(Math.random() * a.length)];
+    const vdiv = pick(vds), tdiv = pick(tds), ny = 2 + 0.2 * Math.floor(Math.random() * 29), nx = 2 + 0.2 * Math.floor(Math.random() * 30);
+    Q = { wave: pick(["sine", "square", "tri"]), vdiv, tdiv, ny, nx, amp: ny * vdiv / 2, freq: 1 / (nx * tdiv) };
+  }
+  function setMode() {
+    const t = mode.v === "test"; box.hidden = t; tbox.hidden = !t;
+    if (t && !Q) gen(); draw();
+  }
+  function draw() {
+    if (mode.v === "test") return drawTest();
+    const f0 = 10 ** fr.v, v = +vd.v, t = +td.v, ny = 2 * amp.v / v, nx = 1 / f0 / t;
+    u.out.innerHTML = scopeSVG({ wave: wave.v, amp: amp.v, freq: f0, vdiv: v, tdiv: t }) + scopeLabel(v, t);
+    const dv = 0.1 * v, dT = 0.1 * t, T0 = 1 / f0;
+    readout(u.read, [[T("مربعات رأسية (قمة لقاع)", "vertical divs (peak-to-peak)"), ny.toFixed(1)], ["V<sub>pp</sub> = n × V/div", `${(2 * amp.v).toFixed(2)} V`], [T("الخطأ في القراءة ΔV<sub>pp</sub> = 0.1 × V/div", "reading error ΔV<sub>pp</sub> = 0.1 × V/div"), `${dv.toFixed(3)} V`],
+      [T("مربعات الدورة", "divs per cycle"), nx > 10 ? T("أكبر من الشاشة", "off screen") : nx.toFixed(1)], ["T = n × TIME/DIV", fmtT(T0)], [T("الخطأ في القراءة ΔT = 0.1 × TIME/DIV", "reading error ΔT = 0.1 × TIME/DIV"), fmtT(dT)], ["f = 1/T", fmtF(f0)], ["Δf = ΔT/T²", fmtF(dT / T0 / T0)]]);
+    u.extra.innerHTML = ny > 8 ? `<p class="bad-t">${T("الإشارة أكبر من الشاشة: كبّر VOLTS/DIV.", "The signal is off screen: increase VOLTS/DIV.")}</p>` : nx > 10 ? `<p class="bad-t">${T("الدورة أطول من الشاشة: كبّر TIME/DIV.", "The cycle is longer than the screen: increase TIME/DIV.")}</p>` : `<p class="note">${T("الخطأ في القراءة = 0.1 مربع × المقياس. وتغيير TIME/DIV لا يغير التردد الحقيقي.", "Reading error = 0.1 div × scale. Changing TIME/DIV does not change the real frequency.")}</p>`;
+  }
+  function drawTest() {
+    u.out.innerHTML = scopeSVG({ wave: Q.wave, amp: Q.amp, freq: Q.freq, vdiv: Q.vdiv, tdiv: Q.tdiv }) + scopeLabel(Q.vdiv, Q.tdiv);
+    u.read.innerHTML = "";
+    u.extra.innerHTML = `<div class="sgrid sc6">${F6.map(([k, l, un]) => `<label class="sf" data-k="${k}"><span class="sh">${l}</span><span class="sin"><input type="text" inputmode="decimal" dir="ltr" autocomplete="off"><b dir="ltr">${un}</b></span><span class="sm"></span></label>`).join("")}</div>
+      <div class="acts" style="margin-top:10px"><button class="btn gold" type="button" data-a="chk">${T("صحّح", "Check")}</button><button class="btn ghost" type="button" data-a="ans">${T("اعرض الحل", "Show solution")}</button></div><div class="sres2" style="margin-top:8px"></div>`;
+    u.extra.querySelector('[data-a="chk"]').onclick = check;
+    u.extra.querySelector('[data-a="ans"]').onclick = () => solution(true);
+    u.extra.querySelectorAll("input").forEach(i => i.addEventListener("keydown", e => { if (e.key === "Enter") check(); }));
+  }
+  function truth() { const Tm = Q.nx * Q.tdiv; return { vpp: Q.ny * Q.vdiv, dv: 0.1 * Q.vdiv, T: Tm * 1e3, dT: 0.1 * Q.tdiv * 1e3, f: 1 / Tm, df: 0.1 * Q.tdiv / Tm / Tm }; }
+  const num = s => { s = String(s).trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[٫,]/g, ".").replace(/[×xX*]10\^?/g, "e"); return s === "" ? NaN : Number(s); };
+  function check() {
+    const tr = truth(), inp = {}; let score = 0, empty = 0;
+    F6.forEach(([k]) => (inp[k] = num(u.extra.querySelector(`[data-k="${k}"] input`).value)));
+    const Tu = isFinite(inp.T) ? inp.T : tr.T;
+    const ok = {
+      vpp: Math.abs(inp.vpp - tr.vpp) <= 0.1 * Q.vdiv + 1e-9,
+      dv: Math.abs(inp.dv - tr.dv) <= 0.02 * tr.dv + 1e-12,
+      T: Math.abs(inp.T - tr.T) <= tr.dT + 1e-9,
+      dT: Math.abs(inp.dT - tr.dT) <= 0.02 * tr.dT + 1e-12,
+      f: Math.abs(inp.f - 1e3 / Tu) <= 0.02 * 1e3 / Tu || Math.abs(inp.f - tr.f) <= 0.02 * tr.f,
+      df: Math.abs(inp.df - tr.dT / Tu / Tu * 1e3) <= 0.05 * tr.dT / Tu / Tu * 1e3 || Math.abs(inp.df - tr.df) <= 0.05 * tr.df
+    };
+    F6.forEach(([k]) => {
+      const el = u.extra.querySelector(`[data-k="${k}"]`), m = el.querySelector(".sm");
+      if (!isFinite(inp[k])) { empty++; el.className = "sf bad"; m.textContent = T("⚠️ اكتب رقمًا", "⚠️ Type a number"); return; }
+      if (ok[k]) score++; el.className = "sf " + (ok[k] ? "ok" : "bad"); m.textContent = ok[k] ? T("✅ صحيح", "✅ Correct") : T("❌ خطأ", "❌ Wrong");
+    });
+    const r = u.extra.querySelector(".sres2");
+    r.innerHTML = `<b style="font-size:1.25rem">${T("النتيجة", "Score")}: <bdi dir="ltr">${score} / 6</bdi></b> ${score === 6 ? T("— ممتاز 👏", "— excellent 👏") : T("— راجع الخانات الحمراء أو اعرض الحل.", "— check the red boxes or show the solution.")}`;
+    if (score === 6 && window.CELEBRATE) window.CELEBRATE();
+  }
+  function solution() {
+    const tr = truth(), r = u.extra.querySelector(".sres2"), g = +(+Q.tdiv * 1e3).toPrecision(3);
+    r.innerHTML = `<div class="read" style="margin-top:8px">${[
+      ["V<sub>pp</sub>", `${Q.ny.toFixed(1)} × ${Q.vdiv} = ${+tr.vpp.toFixed(3)} V`], ["ΔV<sub>pp</sub>", `0.1 × ${Q.vdiv} = ${+tr.dv.toFixed(3)} V`],
+      ["T", `${Q.nx.toFixed(1)} × ${g} = ${+tr.T.toPrecision(4)} ms`], ["ΔT", `0.1 × ${g} = ${+tr.dT.toPrecision(3)} ms`],
+      ["f = 1/T", `${+tr.f.toPrecision(4)} Hz`], ["Δf = ΔT/T²", `${+tr.df.toPrecision(3)} Hz`]].map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>`;
+  }
+  draw();
+};
+
+// ===== breadboard
+const BAND = ["#1b1b1b", "#7b4a1e", "#d22", "#ef7d16", "#f3d21b", "#2e9b46", "#2b62c9", "#7d3cb5", "#8a8a8a", "#f4f4f4"];
+function bands(R) { const e = Math.floor(Math.log10(R)) - 1, d = Math.round(R / 10 ** e); const a = Math.floor(d / 10) % 10, b = d % 10; return [BAND[a], BAND[b], BAND[Math.max(0, e)], "#c9a227"]; }
+function breadboardSVG(L, sel) {
+  const ox = 120, oy = 26, P = 20, NC = 24;
+  const RY = { "t+": 0, "t-": 18, a: 56, b: 74, c: 92, d: 110, e: 128, f: 164, g: 182, h: 200, i: 218, j: 236, "b+": 274, "b-": 292 };
+  const X = c => ox + c * P, Y = r => oy + RY[r];
+  const grp = (r, c) => (/[+-]/.test(r) ? r : ("abcde".includes(r) ? "T" : "B") + c);
+  const W = ox + NC * P + 20, H = oy + 320;
+  let s = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="12" direction="ltr" class="bbsvg">`;
+  s += `<rect x="${ox - 14}" y="${oy - 14}" width="${NC * P + 8}" height="${320}" rx="10" fill="#f3f1ea" stroke="#c9c3b3"/>`;
+  s += `<rect x="${ox - 14}" y="${oy + 141}" width="${NC * P + 8}" height="10" fill="#e1dccd"/>`;
+  [["t+", "#d33"], ["t-", "#2b62c9"], ["b+", "#d33"], ["b-", "#2b62c9"]].forEach(([r, c]) => (s += `<line x1="${ox - 6}" x2="${ox + (NC - 1) * P + 6}" y1="${Y(r) + (r.endsWith("+") ? -9 : 9)}" y2="${Y(r) + (r.endsWith("+") ? -9 : 9)}" stroke="${c}" stroke-width="1.5"/><text x="${ox - 24}" y="${Y(r) + 4}" fill="${c}" font-weight="700">${r.slice(1)}</text>`));
+  // node colouring
+  const used = {}; L.parts.forEach(p => [p.a, p.b].forEach(([r, c]) => { const g = grp(r, c); if (!(g in used)) used[g] = p.node ? p.node : null; }));
+  (L.nodes || []).forEach(([g, col]) => (used[g] = col));
+  Object.entries(used).forEach(([g, col]) => {
+    if (!col) return;
+    if (/^[TB]\d+$/.test(g)) { const c = +g.slice(1), top = g[0] === "T"; s += `<rect x="${X(c) - 8}" y="${Y(top ? "a" : "f") - 8}" width="16" height="${4 * 18 + 16}" rx="7" fill="${col}" opacity=".28"/>`; }
+  });
+  if (sel) { const [kind, c] = sel; if (/^[TB]$/.test(kind)) s += `<rect x="${X(c) - 9}" y="${Y(kind === "T" ? "a" : "f") - 9}" width="18" height="${4 * 18 + 18}" rx="8" fill="none" stroke="#E6A23C" stroke-width="3"/>`; else s += `<rect x="${ox - 9}" y="${Y(kind) - 9}" width="${(NC - 1) * P + 18}" height="18" rx="8" fill="none" stroke="#E6A23C" stroke-width="3"/>`; }
+  Object.keys(RY).forEach(r => { for (let c = 0; c < NC; c++) s += `<rect data-h="${r},${c}" x="${X(c) - 4}" y="${Y(r) - 4}" width="8" height="8" rx="1.5" fill="#5b5547" style="cursor:pointer"/>`; });
+  "abcdefghij".split("").forEach(r => (s += `<text x="${ox - 26}" y="${Y(r) + 4}" fill="#9a9384" font-size="10">${r}</text>`));
+  for (let c = 0; c < NC; c += 4) s += `<text x="${X(c)}" y="${oy + 149}" text-anchor="middle" fill="#9a9384" font-size="9">${c + 1}</text>`;
+  s += `<g pointer-events="none">`;
+  // leads from generator
+  s += `<rect x="6" y="${oy + 100}" width="74" height="60" rx="8" fill="#26303B"/><text x="43" y="${oy + 124}" text-anchor="middle" fill="#fff" font-weight="700">${L.src || "FG"}</text><path d="M26 ${oy + 142} q8 -12 17 0 t17 0" fill="none" stroke="#E6A23C" stroke-width="2"/>`;
+  (L.leads || []).forEach(([r, c, col], k) => { const x = X(c), y = Y(r); s += `<path d="M80 ${oy + 115 + k * 30} C ${100 + k * 10} ${oy + 115 + k * 30}, ${x - 30} ${y - 40}, ${x} ${y}" fill="none" stroke="${col}" stroke-width="3"/><circle cx="${x}" cy="${y}" r="5" fill="${col}"/>`; });
+  // resistors
+  L.parts.forEach(p => {
+    const x1 = X(p.a[1]), y1 = Y(p.a[0]), x2 = X(p.b[1]), y2 = Y(p.b[0]), ang = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI, len = Math.hypot(x2 - x1, y2 - y1), mx = (x1 + x2) / 2, my = (y1 + y2) / 2, bl = Math.min(54, len - 14);
+    const bs = bands(p.R);
+    s += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#9aa0a6" stroke-width="2.4"/><circle cx="${x1}" cy="${y1}" r="3.5" fill="#9aa0a6"/><circle cx="${x2}" cy="${y2}" r="3.5" fill="#9aa0a6"/>`;
+    s += `<g transform="translate(${mx} ${my}) rotate(${ang})"><rect x="${-bl / 2}" y="-8" width="${bl}" height="16" rx="7" fill="#e7cf9b" stroke="#a8925f"/>${bs.map((b, i) => `<rect x="${-bl / 2 + 8 + i * (bl - 18) / 3.4}" y="-8" width="4.5" height="16" fill="${b}"/>`).join("")}</g>`;
+    s += `<text x="${mx + (Math.abs(ang) > 45 ? 14 : 0)}" y="${my + (Math.abs(ang) > 45 ? 4 : -14)}" text-anchor="${Math.abs(ang) > 45 ? "start" : "middle"}" font-weight="700" fill="#26303B">${p.n}</text>`;
+  });
+  (L.probes || []).forEach(([r, c, col, txt]) => { const x = X(c), y = Y(r); s += `<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 22}" stroke="${col}" stroke-width="3"/><rect x="${x - 7}" y="${y + 20}" width="14" height="12" rx="3" fill="${col}"/><text x="${x}" y="${y + 46}" text-anchor="middle" font-weight="700" fill="${col}" font-size="11">${txt}</text>`; });
+  return s + "</g></svg>";
+}
+S.circuit = (host, { T }) => {
+  const u = ui(host);
+  const lay = select(u.ctl, T("الدائرة على لوح التجارب", "Circuit on the breadboard"), [["lab", T("دائرة التجربة: R₁ و Rₓ على التوالي", "Lab circuit: R₁ and Rₓ in series")], ["ser", T("ثلاث مقاومات على التوالي", "Three resistors in series")], ["par", T("R₁ مع (R₂ ∥ R₃)", "R₁ with (R₂ ∥ R₃)")], ["bad", T("خطأ شائع: مقاومة في عمود واحد", "Common mistake: resistor in one strip")]], draw);
+  const V = slider(u.ctl, T("جهد المولد Vpp", "Generator Vpp"), 1, 10, 0.1, 6.4, v => `${v.toFixed(1)} V`, draw);
+  const R1 = slider(u.ctl, "R₁", 100, 5000, 100, 1000, v => `${v} Ω`, draw);
+  const R2 = slider(u.ctl, T("Rₓ / R₂", "Rₓ / R₂"), 100, 5000, 100, 2200, v => `${v} Ω`, draw);
+  const R3 = slider(u.ctl, "R₃", 100, 5000, 100, 2200, v => `${v} Ω`, draw);
+  let sel = null;
+  const N1 = "#3D6A9E", N2 = "#E6A23C", N3 = "#5E8C61", N4 = "#C0522B";
+  function layout() {
+    const r1 = R1.v, r2 = R2.v, r3 = R3.v;
+    if (lay.v === "lab") return { parts: [{ n: "R₁", R: r1, a: ["b", 3], b: ["b", 10] }, { n: "Rₓ", R: r2, a: ["c", 10], b: ["c", 17] }], leads: [["a", 3, "#d33"], ["a", 17, "#222"]], probes: [["e", 3, "#5E8C61", "GND"], ["e", 10, "#d9a400", "CH1"], ["e", 17, "#3d9be0", "CH2"]], nodes: [["T3", N1], ["T10", N2], ["T17", N3]], req: r1 + r2 };
+    if (lay.v === "ser") return { parts: [{ n: "R₁", R: r1, a: ["b", 2], b: ["b", 8] }, { n: "R₂", R: r2, a: ["c", 8], b: ["c", 14] }, { n: "R₃", R: r3, a: ["d", 14], b: ["d", 20] }], leads: [["a", 2, "#d33"], ["a", 20, "#222"]], nodes: [["T2", N1], ["T8", N2], ["T14", N4], ["T20", N3]], req: r1 + r2 + r3 };
+    if (lay.v === "par") return { parts: [{ n: "R₁", R: r1, a: ["c", 3], b: ["c", 10] }, { n: "R₂", R: r2, a: ["b", 10], b: ["b", 17] }, { n: "R₃", R: r3, a: ["d", 10], b: ["d", 17] }], leads: [["a", 3, "#d33"], ["a", 17, "#222"]], nodes: [["T3", N1], ["T10", N2], ["T17", N3]], req: r1 + r2 * r3 / (r2 + r3) };
+    return { parts: [{ n: "R₁", R: r1, a: ["a", 6], b: ["d", 6] }, { n: "R₂", R: r2, a: ["b", 6], b: ["b", 14] }], leads: [["e", 6, "#d33"], ["a", 14, "#222"]], nodes: [["T6", N1], ["T14", N3]], req: r2, bad: true };
+  }
+  u.out.addEventListener("click", e => { const h = e.target.closest("[data-h]"); if (!h) return; const [r, c] = h.dataset.h.split(","); sel = /[+-]/.test(r) ? [r, +c] : ["abcde".includes(r) ? "T" : "B", +c]; draw(); });
+  function draw() {
+    host.querySelectorAll(".sl")[4].style.display = lay.v === "ser" || lay.v === "par" ? "" : "none";
+    const L = layout();
+    let html = `<div class="bbwrap">${breadboardSVG(L, sel)}</div><p class="note">${T("اضغط أي فتحة: يضيء كل ما هو موصول بها. فتحات العمود الواحد (a–e) موصولة، والنصفان مفصولان بالمجرى، وخطوط + و − موصولة على طول اللوح. الألوان الشفافة = عُقد الدائرة.", "Tap any hole: everything connected to it lights up. The 5 holes of a column (a–e) are connected, the two halves are separated by the channel, and the + / − rails run along the board. Tinted columns = circuit nodes.")}</p>`;
+    const I = V.v / L.req;
+    if (lay.v === "lab") {
+      const V1 = I * R1.v;
+      html += `<svg viewBox="0 0 520 200" xmlns="http://www.w3.org/2000/svg" font-family="system-ui" font-size="13" direction="ltr"><circle cx="60" cy="110" r="26" fill="none" stroke="${C.ink}" stroke-width="2"/><path d="M44 110 q8 -14 16 0 t16 0" fill="none" stroke="${C.ink}" stroke-width="2"/><text x="60" y="160" text-anchor="middle" fill="${C.ink2}">FG</text><polyline points="60,84 60,40 170,40" fill="none" stroke="${C.ink}" stroke-width="2"/><rect x="170" y="28" width="90" height="24" fill="none" stroke="${C.blue}" stroke-width="2"/><text x="215" y="22" text-anchor="middle" fill="${C.blue}">R₁</text><polyline points="260,40 330,40" fill="none" stroke="${C.ink}" stroke-width="2"/><rect x="330" y="28" width="90" height="24" fill="none" stroke="${C.red}" stroke-width="2"/><text x="375" y="22" text-anchor="middle" fill="${C.red}">Rₓ</text><polyline points="420,40 470,40 470,180 60,180 60,136" fill="none" stroke="${C.ink}" stroke-width="2"/><circle cx="170" cy="40" r="5" fill="${C.green}"/><text x="150" y="76" fill="${C.green}" font-weight="700">GND (A)</text><circle cx="260" cy="40" r="4" fill="#f1b400"/><text x="262" y="76" fill="#b58900">CH1</text><circle cx="470" cy="110" r="4" fill="#3d9be0"/><text x="478" y="114" fill="#3d9be0">CH2</text></svg>`;
+      html += scopeSVG({ wave: "sine", amp: V1 / 2, freq: 1000, vdiv: 1, tdiv: 0.2e-3, ch2: { wave: "sine", amp: V.v / 2, vdiv: 1 } });
+      readout(u.read, [[T("CH1 على R₁", "CH1 across R₁"), `${V1.toFixed(2)} V`], [T("CH2 على الدائرة", "CH2 across circuit"), `${V.v.toFixed(2)} V`], ["I = V₁/R₁", `${(I * 1000).toFixed(3)} mA`], ["Vₓ = V₂ − V₁", `${(V.v - V1).toFixed(2)} V`], ["Rₓ = Vₓ / I", `${R2.v} Ω`]]);
+      u.extra.innerHTML = `<p class="note">${T("الأرضي المشترك في النقطة A (المشتركة بين القناتين والمولد). الأصفر CH1 والأزرق CH2.", "The common ground is point A (shared by both channels and the generator). Yellow = CH1, blue = CH2.")}</p>`;
+    } else {
+      const rows = [[T("المقاومة المكافئة", "equivalent resistance"), `${L.req.toFixed(0)} Ω`], ["I = V/R<sub>eq</sub>", `${(I * 1000).toFixed(3)} mA`]];
+      if (lay.v === "ser") rows.push(["V₁ · V₂ · V₃", `${(I * R1.v).toFixed(2)} · ${(I * R2.v).toFixed(2)} · ${(I * R3.v).toFixed(2)} V`]);
+      if (lay.v === "par") { const Vp = I * (L.req - R1.v); rows.push(["V₁", `${(I * R1.v).toFixed(2)} V`], ["V₂ = V₃", `${Vp.toFixed(2)} V`], ["I₂ · I₃", `${(Vp / R2.v * 1e3).toFixed(2)} · ${(Vp / R3.v * 1e3).toFixed(2)} mA`]); }
+      if (lay.v === "bad") rows.push([T("R₁ في الدائرة؟", "R₁ in the circuit?"), T("لا (مقصورة)", "No (shorted)")]);
+      readout(u.read, rows);
+      u.extra.innerHTML = lay.v === "bad" ? `<p class="bad-t">${T("طرفا R₁ في نفس العمود (6)، فهما موصولان ببعض: لا يمر فيها تيار وكأنها غير موجودة. انقل أحد طرفيها إلى عمود آخر.", "Both legs of R₁ are in the same strip (column 6), so they are shorted: no current flows through it. Move one leg to another column.")}</p>` : `<p class="note">${lay.v === "ser" ? T("كل مقاومتين متتاليتين تشتركان في عمود واحد فقط ← توالي، والتيار نفسه في الجميع.", "Each pair of resistors shares just one strip → series, same current everywhere.") : T("R₂ و R₃ تبدآن من العمود 10 وتنتهيان في العمود 17 ← توازي، ولهما نفس الجهد.", "R₂ and R₃ both start in column 10 and end in column 17 → parallel, same voltage.")}</p>`;
+    }
+    u.out.innerHTML = html;
+  }
+  draw();
+};
+
 // ===== P2 E7 LRC
+function lrcSVG({ f, f0, L, Cp, R, I }) {
+  const k = Math.min(1, I), glow = `rgba(230,162,60,${0.25 + 0.75 * k})`;
+  let coil = ""; for (let i = 0; i < 5; i++) coil += `a9 9 0 0 1 18 0 `;
+  return `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="13" direction="ltr" style="max-height:260px">
+  <rect x="2" y="2" width="556" height="246" rx="14" fill="var(--paper-2)" stroke="var(--line)"/>
+  <polyline points="70,164 70,60 130,60" fill="none" stroke="${glow}" stroke-width="4"/>
+  <circle cx="70" cy="190" r="26" fill="var(--card)" stroke="${C.ink}" stroke-width="2"/><path d="M54 190 q8 -14 16 0 t16 0" fill="none" stroke="${C.ink}" stroke-width="2"/>
+  <text x="70" y="236" text-anchor="middle" fill="${C.ink}" font-weight="700">FG · ${f >= 1e3 ? (f / 1e3).toFixed(1) + " kHz" : f.toFixed(0) + " Hz"}</text>
+  <path d="M130 60 l8 -10 l12 20 l12 -20 l12 20 l12 -20 l12 20 l8 -10" fill="none" stroke="${C.blue}" stroke-width="2.6"/><text x="168" y="36" text-anchor="middle" fill="${C.blue}" font-weight="700">R = ${R} Ω</text>
+  <line x1="206" y1="60" x2="250" y2="60" stroke="${glow}" stroke-width="4"/>
+  <path d="M250 60 ${coil}" fill="none" stroke="${C.red}" stroke-width="2.6"/><text x="295" y="36" text-anchor="middle" fill="${C.red}" font-weight="700">L = ${L} mH</text>
+  <line x1="340" y1="60" x2="400" y2="60" stroke="${glow}" stroke-width="4"/>
+  <line x1="400" y1="40" x2="400" y2="80" stroke="${C.green}" stroke-width="3"/><line x1="412" y1="40" x2="412" y2="80" stroke="${C.green}" stroke-width="3"/><text x="406" y="30" text-anchor="middle" fill="${C.green}" font-weight="700">C = ${Cp} pF</text>
+  <polyline points="412,60 490,60 490,216 96,216" fill="none" stroke="${glow}" stroke-width="4"/>
+  <path d="M96 216 L70 216 L70 216" stroke="${glow}" stroke-width="4"/>
+  <circle cx="130" cy="60" r="5" fill="#5E8C61"/><text x="112" y="96" fill="#5E8C61" font-weight="700" font-size="12">GND</text>
+  <circle cx="206" cy="60" r="5" fill="#d9a400"/><text x="206" y="96" text-anchor="middle" fill="#b58900" font-weight="700" font-size="12">CH1 (V<tspan font-size="9" dy="3">R</tspan><tspan dy="-3">)</tspan></text>
+  <circle cx="490" cy="140" r="5" fill="#3d9be0"/><text x="500" y="144" fill="#3d9be0" font-weight="700" font-size="12">CH2</text>
+  <text x="280" y="150" text-anchor="middle" fill="${C.ink2}" font-size="12">f / f₀ = ${(f / f0).toFixed(2)}</text>
+  <text x="280" y="172" text-anchor="middle" fill="${C.ink}" font-weight="700">${Math.abs(f / f0 - 1) < 0.03 ? "⟵ resonance: X<tspan font-size='9' dy='3'>L</tspan><tspan dy='-3'> = X</tspan><tspan font-size='9' dy='3'>C</tspan><tspan dy='-3'> ⟶</tspan>" : f < f0 ? "X<tspan font-size='9' dy='3'>C</tspan><tspan dy='-3'> &gt; X</tspan><tspan font-size='9' dy='3'>L</tspan>" : "X<tspan font-size='9' dy='3'>L</tspan><tspan dy='-3'> &gt; X</tspan><tspan font-size='9' dy='3'>C</tspan>"}</text>
+  </svg>`;
+}
 S.lrc = (host, { T }) => {
   const u = ui(host);
   const L = slider(u.ctl, "L", 1, 20, 0.5, 10, v => `${v} mH`, draw);
   const Cc = slider(u.ctl, "C", 20, 200, 1, 47, v => `${v} pF`, draw);
   const R = slider(u.ctl, "R", 200, 3000, 50, 1000, v => `${v} Ω`, draw);
+  const F = slider(u.ctl, T("تردد المولد (نسبة إلى f₀)", "Generator frequency (× f₀)"), 0.2, 1.8, 0.01, 0.7, v => `${v.toFixed(2)} f₀`, draw);
   function draw() {
     const l = L.v * 1e-3, c = Cc.v * 1e-12, f0 = 1 / (2 * Math.PI * Math.sqrt(l * c)), V = 10, pts = [];
     const x1 = Math.ceil(f0 * 2 / 1e3 / 50) * 50;
     for (let i = 1; i <= 400; i++) { const f = i / 400 * x1 * 1e3, w = 2 * Math.PI * f; const Z = Math.sqrt(R.v ** 2 + (w * l - 1 / (w * c)) ** 2); pts.push([f / 1e3, V / Z * 1e3]); }
-    u.out.innerHTML = chart({ x0: 0, x1, y0: 0, y1: nice(V / R.v * 1e3 * 1.1), xl: "f (kHz)", yl: "I (mA)", series: [{ pts, color: C.blue, line: true }], vlines: [[f0 / 1e3, C.red]] });
-    readout(u.read, [["f₀ = 1/(2π√LC)", `${(f0 / 1e3).toFixed(1)} kHz`], ["ω₀", `${(2 * Math.PI * f0).toExponential(3)} rad/s`], [T("أقصى تيار V/R", "max current V/R"), `${(V / R.v * 1e3).toFixed(2)} mA`], [T("عند الرنين", "at resonance"), "Z = R"]]);
-    u.extra.innerHTML = `<p class="note">${T("غيّر R: يتغير ارتفاع القمة وعرضها فقط، أما f₀ فيعتمد على L و C.", "Change R: only the peak height and width change; f₀ depends on L and C.")}</p>`;
+    const fg = F.v * f0, wg = 2 * Math.PI * fg, XL = wg * l, XC = 1 / (wg * c), Z = Math.sqrt(R.v ** 2 + (XL - XC) ** 2), Ig = V / Z;
+    u.out.innerHTML = lrcSVG({ f: fg, f0, L: L.v, Cp: Cc.v, R: R.v, I: Ig * R.v / V }) + chart({ x0: 0, x1, y0: 0, y1: nice(V / R.v * 1e3 * 1.1), xl: "f (kHz)", yl: "I (mA)", series: [{ pts, color: C.blue, line: true }, { pts: [[fg / 1e3, Ig * 1e3]], color: C.red, dots: true, r: 6 }], vlines: [[f0 / 1e3, C.red]] });
+    readout(u.read, [["f₀ = 1/(2π√LC)", `${(f0 / 1e3).toFixed(1)} kHz`], [T("تردد المولد", "generator f"), `${(fg / 1e3).toFixed(1)} kHz`], ["X<sub>L</sub> = ωL", `${XL.toFixed(0)} Ω`], ["X<sub>C</sub> = 1/(ωC)", `${XC.toFixed(0)} Ω`], ["Z", `${Z.toFixed(0)} Ω`], ["I = V/Z", `${(Ig * 1e3).toFixed(2)} mA`], ["V<sub>R</sub> = IR (CH1)", `${(Ig * R.v).toFixed(2)} V`]]);
+    u.extra.innerHTML = `<p class="note">${T("الدائرة: المولد ← R ← L ← C على التوالي. CH1 على المقاومة (V<sub>R</sub> يتناسب مع التيار)، و CH2 على المولد، والأرضي مشترك. حرّك تردد المولد: يزيد التيار حتى أقصى قيمة عند f₀ حيث X<sub>L</sub> = X<sub>C</sub> و Z = R، والسلك يتوهج أكثر كلما زاد التيار.", "Circuit: generator → R → L → C in series. CH1 across the resistor (V<sub>R</sub> ∝ current), CH2 across the generator, common ground. Move the generator frequency: the current peaks at f₀ where X<sub>L</sub> = X<sub>C</sub> and Z = R; the wire glows brighter as the current rises.")}</p>`;
   }
   draw();
 };
+
 
 window.SIMS = S;
 window.SIMKIT = { chart, fit, nice };

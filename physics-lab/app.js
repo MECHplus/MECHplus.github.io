@@ -69,7 +69,7 @@ function course(ck, n, sec) {
   document.title = `${AR ? ex.ar : ex.en} · ${c.code} | ${T("ميكانيك بلس", "MECH +")}`;
   sec = sec || "explain";
   main.innerHTML = `<div class="wrap">
-    <div class="crumb"><a href="#">${UI.home}</a> › <b>${AR ? c.ar : c.en}</b> <span class="qtag">${c.code} · ${c.alt}</span></div>
+    <div class="crumb"><a class="homechip" href="#">${UI.home}</a> <b>${AR ? c.ar : c.en}</b> <span class="qtag">${c.code} · ${c.alt}</span></div>
     <nav class="etabs" role="tablist">${c.exps.map(e => `<button class="etab" role="tab" data-n="${e.n}" aria-selected="${e.n == ex.n}"><b>${e.n}</b>${AR ? e.ar : e.en}</button>`).join("")}</nav>
     <div class="ehead"><h2>${T("التجربة", "Experiment")} ${ex.n}: ${AR ? ex.ar : ex.en}<small class="en" dir="ltr">${ex.en}</small></h2></div>
     <div class="stabs">${[["explain", UI.explain], ["sim", UI.sim], ...(hasXL(ck, ex) ? [["excel", UI.xltab]] : []), ["qs", `${UI.qs} (${ex.qs.length})`], ["files", UI.files]].map(([k, t]) => `<button class="chip" data-s="${k}" aria-pressed="${k === sec}">${t}</button>`).join("")}</div>
@@ -177,6 +177,7 @@ function targets(blocks) {
   });
   return out;
 }
+window.CELEBRATE = () => celebrate();
 function celebrate() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const o = document.createElement("div"); o.className = "cele"; o.setAttribute("aria-hidden", "true");
@@ -207,8 +208,7 @@ function qcard(q, i) {
 
 function renderFiles(c, ex) {
   const links = (ex.links || []).map(l => `<a class="btn ghost" href="${l[2]}" target="_blank" rel="noopener">${AR ? l[0] : l[1]}</a>`).join("");
-  $("#s-files").innerHTML = `<div class="two">
-    <div class="card"><h3>${T("ملف الإكسل", "Excel file")}</h3>${hasXL(c.key, ex) ? `<p>${T("أدخل بياناتك في قسم «بياناتك وملف الإكسل» وحمّل الملف بالجراف وورقة الخطوات.", "Enter your data in “Your data & Excel” and download the file with the chart and the Steps sheet.")}</p><a class="btn gold" href="#${c.key}-${ex.n}-excel">${UI.xltab}</a>` : `<p class="empty2">${T("هذه التجربة لا تحتاج جرافًا في الإكسل؛ ركّز على قراءة الشاشة في المحاكاة وتمارين القراءة.", "This experiment has no Excel graph; focus on screen reading in the simulation and the reading drills.")}</p>`}</div>
+  $("#s-files").innerHTML = `<div>
     <div class="card"><h3>${T("الملخصات والروابط", "Summaries & links")}</h3><div class="dl">
       <a class="btn" href="https://drive.google.com/drive/folders/${ex.folder}" target="_blank" rel="noopener">${UI.pdf}</a>
       <a class="btn ghost" href="${c.summary}" target="_blank" rel="noopener">${UI.summary}</a>
