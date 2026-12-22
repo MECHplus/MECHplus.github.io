@@ -30,6 +30,7 @@ const UI = {
   check: T("صحّح", "Check"), clr: T("امسح", "Clear"), first: T("اكتب إجابتك أولًا.", "Type your answer first."), allok: T("كل النواتج صحيحة 👏", "All results are correct 👏"),
   some: (a, b) => T(`${a} من ${b} صحيحة. يمكنك فتح «عرض الإجابة» ومقارنة خطواتك.`, `${a} of ${b} correct. Open “Show answer” to compare your steps.`),
   g: { ok: T("✅ صحيح", "✅ Correct"), close: T("🟡 قريب جدًا، راجع التقريب", "🟡 Very close, check rounding"), unit: T("🔁 الرقم صحيح لكن الوحدة مختلفة", "🔁 Right number, different unit"), sign: T("± الرقم صحيح لكن الإشارة خاطئة", "± Right number, wrong sign"), bad: T("❌ خطأ، حاول مرة أخرى", "❌ Wrong, try again"), nan: T("⚠️ اكتب الناتج بالأرقام", "⚠️ Type a number") },
+  lttab: T("التجربة خطوة بخطوة", "Lab walkthrough"), ltsub: T("شاهد التجربة كما تُجرى في المختبر، خطوة بعد خطوة.", "Watch the experiment as it is done in the lab, one step at a time."),
   xltab: T("بياناتك وملف الإكسل", "Your data & Excel"),
   feat: [[T("شرح مختصر", "Short explanation"), T("الفكرة والقوانين والخطوات", "Idea, formulas and procedure")],
          [T("محاكاة تفاعلية", "Interactive simulation"), T("غيّر القيم وشاهد النتيجة", "Change values and watch the result")],
@@ -46,6 +47,7 @@ function tex(s) {
 }
 function texDisplay(s) { try { return katex.renderToString(s, { throwOnError: false, displayMode: true }); } catch (e) { return s; } }
 
+const hasLT = (ck, ex) => !!(window.LABTOUR && window.LABTOUR.steps[`${ck}_exp${ex.n}`]);
 const hasXL = (ck, ex) => !!(window.DATALAB && window.DATALAB.specs[`${ck}_exp${ex.n}`]);
 // ---------- views
 const main = $("#main");
@@ -72,13 +74,14 @@ function course(ck, n, sec) {
     <div class="crumb"><a class="homechip" href="#">${UI.home}</a> <b>${AR ? c.ar : c.en}</b> <span class="qtag">${c.code} · ${c.alt}</span></div>
     <nav class="etabs" role="tablist">${c.exps.map(e => `<button class="etab" role="tab" data-n="${e.n}" aria-selected="${e.n == ex.n}"><b>${e.n}</b>${AR ? e.ar : e.en}</button>`).join("")}</nav>
     <div class="ehead"><h2>${T("التجربة", "Experiment")} ${ex.n}: ${AR ? ex.ar : ex.en}<small class="en" dir="ltr">${ex.en}</small></h2></div>
-    <div class="stabs">${[["explain", UI.explain], ["sim", UI.sim], ...(hasXL(ck, ex) ? [["excel", UI.xltab]] : []), ["qs", `${UI.qs} (${ex.qs.length})`], ["files", UI.files]].map(([k, t]) => `<button class="chip" data-s="${k}" aria-pressed="${k === sec}">${t}</button>`).join("")}</div>
-    <section class="sec" id="s-explain"></section><section class="sec" id="s-sim"></section><section class="sec" id="s-excel"></section><section class="sec" id="s-qs"></section><section class="sec" id="s-files"></section>
+    <div class="stabs">${[["explain", UI.explain], ...(hasLT(ck, ex) ? [["lab", UI.lttab]] : []), ["sim", UI.sim], ...(hasXL(ck, ex) ? [["excel", UI.xltab]] : []), ["qs", `${UI.qs} (${ex.qs.length})`], ["files", UI.files]].map(([k, t]) => `<button class="chip" data-s="${k}" aria-pressed="${k === sec}">${t}</button>`).join("")}</div>
+    <section class="sec" id="s-explain"></section><section class="sec" id="s-lab"></section><section class="sec" id="s-sim"></section><section class="sec" id="s-excel"></section><section class="sec" id="s-qs"></section><section class="sec" id="s-files"></section>
   </div>`;
   $(".etabs", main).addEventListener("click", e => { const b = e.target.closest(".etab"); if (b) location.hash = `${ck}-${b.dataset.n}-${curSec()}`; });
   $(".stabs", main).addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) location.hash = `${ck}-${ex.n}-${b.dataset.s}`; });
   const sel = $(`.etab[aria-selected=true]`, main); if (sel) sel.scrollIntoView({ block: "nearest", inline: "center" });
   renderExplain(ex); renderSim(ck, ex); renderQs(ex); renderFiles(c, ex);
+  if (hasLT(ck, ex)) { $("#s-lab").innerHTML = `<div class="card"><h3>${UI.lttab}</h3><p class="hint">${UI.ltsub}</p><div class="lthost"></div></div>`; window.LABTOUR.mount($("#s-lab .lthost"), `${ck}_exp${ex.n}`, { AR, T }); }
   if (hasXL(ck, ex)) { $("#s-excel").innerHTML = `<div class="card"><h3>${UI.xltab}</h3><div class="xlhost"></div></div>`; window.DATALAB.mount($("#s-excel .xlhost"), `${ck}_exp${ex.n}`, { AR, T }); }
   $$(".sec", main).forEach(s => s.classList.toggle("on", s.id === "s-" + sec));
   function curSec() { const b = $(".stabs .chip[aria-pressed=true]", main); return b ? b.dataset.s : "explain"; }
@@ -92,7 +95,7 @@ function renderExplain(ex) {
     <div style="display:grid;gap:16px;align-content:start">
       <div class="card"><h3>${UI.fx}</h3><div class="fx">${ex.formulas.map(f => `<div>${texDisplay(f)}</div>`).join("")}</div></div>
       <div class="card"><h3>${UI.steps}</h3><ol class="ol2">${steps.map(s => `<li>${tex(s)}</li>`).join("")}</ol></div>
-    </div></div>`;
+    </div></div>${(ex.cards || []).map(c => `<div class="card" style="margin-top:16px"><h3>${pick(c.t)}</h3>${AR ? c.ar : c.en}</div>`).join("")}`;
 }
 
 function renderSim(ck, ex) {
@@ -157,25 +160,50 @@ function normNum(s) {
 function grade(t, raw) {
   if (!String(raw).trim()) return "empty"; const x = normNum(raw); if (isNaN(x)) return "nan"; const v = t.v;
   const rel = (a, b) => (b === 0 ? (Math.abs(a) < 5e-4 ? 0 : 1) : Math.abs(a - b) / Math.abs(b));
-  const r = rel(x, v); if (r <= 0.02) return "ok"; if (r <= 0.05) return "close";
+  const r = rel(x, v);
+  if (t.d) { if (r <= 0.3) return "ok"; if (r <= 0.5) return "close"; }
+  else { if (r <= 0.02) return "ok"; if (r <= 0.05) return "close"; }
   for (const f of [1e3, 1e-3, 1e6, 1e-6, 100, 0.01]) if (rel(x * f, v) <= 0.02) return "unit";
   if (rel(-x, v) <= 0.02) return "sign"; return "bad";
 }
 function targets(blocks) {
-  const out = [];
+  const out = [], NUM = String.raw`-?\d+(?:\.\d+)?`, UN = String.raw`[A-Za-zΩµ°%·²³⁻¹/]*`, SUP = "⁰¹²³⁴⁵⁶⁷⁸⁹";
+  const same = (a, b) => Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a));
+  const seen = (v, h) => out.some(t => same(t.v, v) && (h === undefined || t.h === h));
+  const clean = l => { l = l.split(/\s{2,}/).pop().trim().replace(/^\(?\d\)\s*/, ""); return l.length > 18 || /[()\/]/.test(l) ? "" : l; };
+  const lab = (pre, strip) => {
+    const tail = pre.split("→").pop().replace(/[⟪⟫←]/g, "").split("=").map(x => x.trim()).filter(Boolean);
+    const p = pre.replace(/[⟪⟫→←]/g, "").split("=").map(x => x.trim()).filter(Boolean);
+    const f0 = clean(p[0] || ""), VAR = /^[A-Za-zΔα-ωΑ-Ω][A-Za-zα-ωΑ-Ω₀-₉ₐ-ₜ%]{0,7}( error)?$/;
+    let l = VAR.test(f0) ? f0 : tail.length && /[A-Za-zΔα-ωΑ-Ω]/.test(tail[tail.length - 1]) ? tail[tail.length - 1] : f0; if (strip) l = l.replace(/^Δ/, ""); return clean(l); };
+  const exp10 = e => { if (e === undefined) return 1; let neg = e.includes("⁻"), n = [...e.replace("⁻", "")].map(ch => SUP.indexOf(ch)).join(""); return 10 ** ((neg ? -1 : 1) * (n === "" ? 1 : +n)); };
   blocks.forEach(h => {
-    const re = /<b>(.*?)<\/b>/g; let m;
-    while ((m = re.exec(h)) && out.length < 4) {
-      const txt = m[1].replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
-      if (/±|×\s*10|\(/.test(txt)) continue;
-      const mm = txt.match(/^([−\-]?\d[\d,]*\.?\d*(?:e[+\-]?\d+)?)\s*(.*)$/i); if (!mm) continue;
-      const v = Number(mm[1].replace(/,/g, "").replace("−", "-")); if (!isFinite(v)) continue;
-      let pre = h.slice(0, m.index).split(/<br\s*\/?>|,|;|\n/).pop().replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").trim();
-      let lab = pre.split("=")[0].replace(/[→←]/g, "").trim(); if (!lab || lab.length > 22) lab = "";
-      out.push({ h: lab, u: mm[2].trim(), v });
-    }
+    let s = h.replace(/<span class="fr"><span class="nu">([^<]*(?:<(?!\/span)[^>]*>[^<]*)*)<\/span><span class="de">([^<]*(?:<(?!\/span)[^>]*>[^<]*)*)<\/span><\/span>/g, "($1)/($2)");
+    s = s.replace(/<br\s*\/?>/g, "\n").replace(/<b[^>]*>/g, "⟪").replace(/<\/b>/g, "⟫").replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/−/g, "-");
+    const dl = [];
+    s.split(/\n|;|,\s(?=\D)|\s{3,}/).forEach(seg0 => {
+      let seg = seg0;
+      const rePM = new RegExp(String.raw`\(?\s*(${NUM})\s*(${UN})\s*⟫?\s*±\s*(${NUM})\s*\)?\s*(?:×\s*10([${SUP}⁻]*))?\s*(${UN})`, "g"); let m;
+      while ((m = rePM.exec(seg))) {
+        const k = exp10(m[4]), v = +m[1] * k, d = +m[3] * k, u = (m[2] || m[5] || "").replace(/[.)]+$/, ""), l = lab(seg.slice(0, m.index), true);
+        if (!seen(v)) out.push({ h: l, u, v });
+        out.push({ h: "Δ" + l, u, v: d, d: 1 });
+      }
+      seg = seg.replace(rePM, " ");
+      const reB = /⟪([^⟫]*)⟫/g;
+      while ((m = reB.exec(seg))) {
+        const txt = m[1].trim(); if (/±|×\s*10|\(/.test(txt)) continue;
+        const mm = txt.match(/^(?:[^=]*=\s*)?(-?\d[\d,]*\.?\d*(?:e[+\-]?\d+)?)\s*(.*)$/i); if (!mm) continue;
+        const v = Number(mm[1].replace(/,/g, "")), l = lab(txt.includes("=") ? txt : seg.slice(0, m.index), false);
+        if (!isFinite(v) || seen(v, l)) continue;
+        out.push({ h: l, u: mm[2].trim(), v, d: /^Δ/.test(l) ? 1 : 0 });
+      }
+      const t = seg.replace(/[⟪⟫]/g, "").trim(), md = t.match(new RegExp(String.raw`^(Δ[^=]{1,12}?)\s*=.*=\s*(${NUM})\s*(${UN})\s*(?:→.*)?$`));
+      if (md) dl.push({ h: clean(md[1].trim()), u: md[3], v: +md[2], d: 1 });
+    });
+    dl.forEach(t => { if (!out.some(o => o.d && (o.h === t.h || same(o.v, t.v)))) out.push(t); });
   });
-  return out;
+  return out.slice(0, 6);
 }
 window.CELEBRATE = () => celebrate();
 function celebrate() {
@@ -232,7 +260,7 @@ function route() {
 window.addEventListener("hashchange", route);
 $$(".lang").forEach(a => a.addEventListener("click", () => { a.href = a.getAttribute("href").split("#")[0] + location.hash; }));
 let tries = 0;
-function boot() { if ((!window.katex && tries++ < 60) || !window.SIMS || !window.DATALAB) return setTimeout(boot, 60); route(); if (!window.katex) waitTex(); }
+function boot() { if ((!window.katex && tries++ < 60) || !window.SIMS || !window.DATALAB || !window.LABTOUR) return setTimeout(boot, 60); route(); if (!window.katex) waitTex(); }
 function waitTex() { if (window.katex) { CUR = ""; return route(); } setTimeout(waitTex, 300); }
 boot();
 })();
