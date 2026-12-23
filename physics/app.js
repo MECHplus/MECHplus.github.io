@@ -13,7 +13,10 @@ const K = (m, d) => { try { return window.katex.renderToString(m, { displayMode:
 /* a display with \qquad or \;\Rightarrow\; wraps into pieces on narrow screens */
 const KD = m => { const P = m.replace(/\\;\\Rightarrow\\;/g, "\\qquad{}\\Rightarrow\\ ").split(/\\qquad(?:\\qquad)?/).map(x => x.trim()).filter(Boolean); return P.length < 2 || /underbrace/.test(m) ? K(m, true) : `<span class="dsp">${P.map(x => `<span class="${x.startsWith("{}\\Rightarrow") ? "imp" : ""}">${K(x, true)}</span>`).join("")}</span>`; };
 /* keep "24 m", "−9.8", "v = 0" left-to-right inside Arabic sentences */
-const U = /(?:[A-Za-z]\s=\s[−+]?\d+(?:\.\d+)?|[−+]\d+(?:\.\d+)?|\d+(?:\.\d+)?(?=°|\s(?:m|s|km|min|h|cm|N|J|W|kg|g|rad|rev|Hz|Pa)(?![A-Za-z])))(?:°|\s(?:km\/s²|m\/s²|km\/h|m\/s|rad\/s|kg|km|cm|min|rad|rev|Hz|Pa|m|s|h|N|J|W|g)(?![A-Za-z]))?/g;
+const UN = "(?:km\\/s²|m\\/s²|km\\/h|m\\/s|rad\\/s|kg|km|cm|min|rad|rev|Hz|Pa|m|s|h|N|J|W|g)(?![A-Za-z])";
+const U0 = /(?:[A-Za-z]\s=\s[−+]?\d+(?:\.\d+)?|[−+]\d+(?:\.\d+)?|\d+(?:\.\d+)?(?=°|\s(?:m|s|km|min|h|cm|N|J|W|kg|g|rad|rev|Hz|Pa)(?![A-Za-z])))(?:°|\s(?:km\/s²|m\/s²|km\/h|m\/s|rad\/s|kg|km|cm|min|rad|rev|Hz|Pa|m|s|h|N|J|W|g)(?![A-Za-z]))?/g;
+/* whole expressions such as 180 − 37 = 143° stay left-to-right inside Arabic text */
+const U = new RegExp(`[−+]?\\d+(?:\\.\\d+)?(?:°|\\s${UN})?(?:\\s[+−×=]\\s[−+]?\\d+(?:\\.\\d+)?(?:°|\\s${UN})?)+|${U0.source}`, "g");
 const ltr = (s, on) => on ? s.split(/(<[^>]*>)/).map(p => p[0] === "<" ? p : p.replace(U, '<bdi dir="ltr">$&</bdi>')).join("") : s;
 const tex = s => String(s ?? "").split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map(p => p.startsWith("$$") ? KD(p.slice(2, -2)) : p[0] === "$" && p.length > 1 ? K(p.slice(1, -1), false) : p).map((p, i) => i % 2 ? p   : ltr(p, /[\u0600-\u06FF]/.test(s) && !/<svg/.test(s))).join("");
 /* long equations on phones: break at the equals signs first, then shrink */

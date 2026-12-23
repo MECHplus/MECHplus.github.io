@@ -92,7 +92,7 @@ SIMS.race = host => {
   const S = frame(host), W = SW, H = 260, B = [["انزلاق دون احتكاك", 0, C.dim], ["كرة مصمتة", .4, C.v], ["قرص", .5, C.x], ["حلقة", 1, C.a]]; let t = 0;
   const draw = () => { const h = s.v, th = 20, L = h / Math.sin(th * D), g = 9.8; let o = "";
     B.forEach(([n, b, c], i) => { const a = g * Math.sin(th * D) / (1 + b), T = Math.sqrt(2 * L / a), p = Math.min(.5 * a * t * t / L, 1), y = 34 + i * 58, x0 = 24, x1 = W - 96, x = x0 + p * (x1 - x0), v = Math.sqrt(2 * g * h / (1 + b)); o += line(x0 - 12, y + 16, x1 + 14, y + 16, C.grid, 3) + (b ? `<g transform="translate(${x} ${y}) rotate(${p * 720})"><circle r="14" fill="${b === 1 ? "none" : c}" fill-opacity=".3" stroke="${c}" stroke-width="${b === 1 ? 6 : 2.6}"/><path d="M0 0V-12" stroke="${c}" stroke-width="2.6"/></g>` : `<rect x="${x - 13}" y="${y - 10}" width="26" height="25" rx="3" fill="${c}" fill-opacity=".35" stroke="${c}" stroke-width="2.4"/>`) + text(W - 40, y + 6, f(v) + " m/s", { s: 13, c, w: 700 }) + (p >= 1 ? text(W - 40, y + 24, f(T, 2) + " s", { s: 12, c: C.dim }) : ""); });
-    S.stage.innerHTML = svg(W, H, o); S.reads(B.map(([n, b, c]) => [n, b === 0 ? "I = 0" : b === 1 ? "I = MR²" : b === .5 ? "I = ½MR²" : "I = ⅖MR²", c]));
+    S.stage.innerHTML = svg(W, H, o); S.reads(B.map(([n, b, c]) => [n, b === 0 ? "$I=0$" : b === 1 ? "$I=MR^2$" : b === .5 ? "$I=\\frac12MR^2$" : "$I=\\frac25MR^2$", c]));
     S.msg("كلهم من الارتفاع نفسه. من يحمل كتلته بعيدًا عن المركز يصرف طاقة أكثر في الدوران، فيصل <b>أخيرًا</b>. والكتلة ونصف القطر لا يؤثران."); done(host); };
   const s = S.slider("الارتفاع", .5, 3, .1, 1.8, "m", () => { S.stop(); t = 0; draw(); });
   S.btn("ابدأ السباق", () => { const T = Math.sqrt(2 * s.v / Math.sin(20 * D) / (9.8 * Math.sin(20 * D) / 2)); S.run(e => { t = e; draw(); return t < T; }); }, "gold"); draw();
@@ -121,7 +121,7 @@ SIMS.orbit = host => {
   const S = frame(host), W = SW, H = 300, cx = W / 2, cy = 150, GM = 3.986e14, RE = 6.37e6; let th = 40;
   const draw = () => { const n = s.v, r = n * RE, g = GM / r / r, v = Math.sqrt(GM / r), T = 2 * Math.PI * r / v, k = 21, q = n * k, x = cx + q * Math.cos(th * D), y = cy - q * Math.sin(th * D);
     S.stage.innerHTML = svg(W, H, `<circle cx="${cx}" cy="${cy}" r="${k}" fill="${C.x}"/>` + `<circle cx="${cx}" cy="${cy}" r="${q}" fill="none" stroke="var(--line)" stroke-width="2.4" stroke-dasharray="6 6"/>` + F(x, y, th + 90, 16 + v / 220, "v", C.v) + F(x, y, th + 180, clamp(8 + g * 6, 10, Math.max(q - k, 10)), "", C.a) + ball(x, y, 6, C.ink));
-    S.reads([["$r$", f(n, 1) + " R_E".replace("_E", "ᴇ")], ["$g=\\frac{GM}{r^2}$", f(g, 2) + " m/s²", C.a], ["$v=\\sqrt{\\frac{GM}{r}}$", f(v / 1000, 2) + " km/s", C.v], ["$T$", f(T / 3600, 1) + " h"]]);
+    S.reads([["$r$", "$" + f(n, 1) + "R_E$"], ["$g=\\frac{GM}{r^2}$", f(g, 2) + " m/s²", C.a], ["$v=\\sqrt{\\frac{GM}{r}}$", f(v / 1000, 2) + " km/s", C.v], ["$T$", f(T / 3600, 1) + " h"]]);
     S.msg(n < 1.15 ? "قريبًا من السطح: دورة كاملة كل ساعة ونصف تقريبًا، مثل محطة الفضاء." : Math.abs(n - 6.6) < .11 ? "<b>24 ساعة تقريبًا:</b> هذا مدار الأقمار الثابتة فوق نقطة واحدة." : "ابتعد مرتين: g تقل إلى الربع. والقمر الأبعد أبطأ، ودورته أطول."); done(host); return 1 / T; };
   const s = S.slider("البعد عن مركز الأرض", 1.1, 6.6, .1, 2, "أنصاف أقطار", () => draw()); let on = 0;
   const b = S.btn("شغّل", () => { on = 1 - on; b.textContent = on ? "أوقف" : "شغّل"; if (!on) return S.stop(); let p = 0; S.run(e => { th += (e - p) * draw() * 360 * 2400; p = e; }); }, "gold"); draw();
