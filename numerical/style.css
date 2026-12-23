@@ -100,3 +100,4 @@ footer{background:light-dark(#26303B,#0E1319);color:#F4F0E6;margin-top:44px}foot
 .hero .crs{text-align:right;color:var(--ink-2);margin-bottom:2px}@media(max-width:620px){.nums{grid-template-columns:1fr 1fr;align-items:end}.nums label:last-child:nth-child(odd){grid-column:1/-1}}
 a.see{display:inline-block;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:6px 0;white-space:nowrap}@keyframes flash{from{box-shadow:0 0 0 4px var(--gold)}to{box-shadow:0 0 0 4px transparent}}.step.flash{animation:flash 1.6s ease-out}
 .cmp.wr th,.cmp.wr td{white-space:normal;overflow-wrap:normal}.cmp.wr .katex{white-space:nowrap}
+.katex-display{scrollbar-width:none}.katex-display::-webkit-scrollbar{display:none}
