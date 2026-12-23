@@ -92,7 +92,13 @@ export async function updateName(name) {
 export async function getAllProgress() {
   const m = await load(); if (!auth.currentUser) return {};
   const snap = await m.getDocs(m.collection(db, "users", auth.currentUser.uid, "progress"));
-  const out = {}; snap.forEach(d => out[d.id] = d.data()); return out;
+  const out = {}; snap.forEach(d => { if (!d.id.startsWith("learn_")) out[d.id] = d.data(); }); return out;
+}
+/* lesson progress of the /physics/ site: ids are learn_<chapter>, kept apart from course sections */
+export async function getLearnProgress() {
+  const m = await load(); if (!auth.currentUser) return {};
+  const snap = await m.getDocs(m.collection(db, "users", auth.currentUser.uid, "progress"));
+  const out = {}; snap.forEach(d => { if (d.id.startsWith("learn_")) out[d.id.slice(6)] = d.data().done || {}; }); return out;
 }
 export async function getProgress(course) {
   const m = await load(); if (!auth.currentUser) return null;

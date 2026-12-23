@@ -67,6 +67,7 @@ export const COURSES = [
 ].map(([code, en, ar, cat, id]) => ({ code, en, ar, cat, id }));
 
 export const EXTRAS = [
+  ["شرح الفيزياء ١ و ٢ خطوة بخطوة", "physics/", "lab"],
   ["فاينل لاب فيزياء ١ و ٢", "physics-lab/", "lab"],
   ["الخطط الدراسية", "1xuMoyU5-RJxxfjZBKHnf5KOqAI65LMyG", "plan"],
   ["تقويم ميكانيك بلس والمخطط الأسبوعي", "1tLhSjuT96lmdTdp54yoRRCVjS4Ibqbjm", "cal"],
