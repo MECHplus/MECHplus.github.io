@@ -30,7 +30,7 @@ bdi,p .katex,li .katex,small .katex{white-space:nowrap}.btn{gap:.35em;display:in
 .ring{display:block}.ring circle{fill:none;stroke:var(--line);stroke-width:4}.ring .v{stroke:var(--ok);stroke-linecap:round}.ring .v[stroke-dasharray^="0 "]{stroke:none}
 /* chapter */
 .crumb{display:flex;flex-wrap:wrap;gap:6px 0;padding-top:22px;font-size:.95rem;color:var(--ink-2)}.crumb>*+*::before{content:"/";margin-inline:10px;color:var(--steel);display:inline-block}
-.chead{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:end;padding:12px 0 26px}.chead h1,.lesson>h1{font-size:clamp(1.75rem,4.8vw,2.6rem)}.kick{color:var(--steel)}.en{margin:0;color:var(--steel);text-align:right}.wt{border-inline-start:4px solid var(--gold);padding-inline-start:12px;color:var(--ink-2)}
+.chead{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:end;padding:12px 0 26px}.chead h1,.lesson>h1{font-size:clamp(1.75rem,4.8vw,2.6rem)}.kick{color:var(--steel)}.en{margin:0;color:var(--steel);text-align:right}
 .stats{margin:0;display:grid}.stats div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}.stats dt{color:var(--ink-2)}.stats dd{margin:0;font-size:1.2rem;font-variant-numeric:tabular-nums}
 .path{list-style:none;margin:0 0 20px;padding:0;position:relative}.path::before{content:"";position:absolute;inset-inline-start:41px;top:40px;bottom:40px;width:4px;background:var(--line)}
 .path a{position:relative;display:flex;align-items:center;gap:16px;padding:12px 16px 12px 18px;padding-inline:16px;text-decoration:none;border-radius:16px}.path a:hover{background:var(--paper-2)}.path .now a{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--gold)}.path .cn{width:54px;height:54px}.path .ring{background:var(--card);border-radius:50%}.path .ok .cn b{color:var(--ok)}.path .ct b{font-size:1.14rem}.meta{display:flex;gap:16px;color:var(--ink-2);font-size:.9rem}.meta i{font-style:normal;white-space:nowrap}
@@ -41,7 +41,8 @@ bdi,p .katex,li .katex,small .katex{white-space:nowrap}.btn{gap:.35em;display:in
 .from{font-size:.86rem;background:var(--ink);color:var(--paper);border-radius:7px;padding:0 10px}.k-sum{background:var(--gold-s);border-color:var(--gold)}
 .cx{color:var(--c-x)}.cv{color:var(--c-v)}.ca{color:var(--c-a)}
 .key{background:var(--paper-2);border-radius:14px;padding:8px 14px;margin:12px 0;text-align:center;font-size:1.1rem}.key.small{font-size:1rem}
-.pts{margin:.5em 0;padding-inline-start:22px}.pts li{margin:.45em 0}.pts li::marker{color:var(--gold)}
+/* bullets are drawn, not native markers: Safari drops a native marker on top of a line that starts with a formula */
+.pts{margin:.5em 0;padding:0;list-style:none;counter-reset:p}.pts>li{position:relative;margin:.45em 0;padding-inline-start:26px}ul.pts>li::before{content:"";position:absolute;inset-inline-start:6px;top:.72em;width:8px;height:8px;border-radius:50%;background:var(--gold)}ol.pts>li::before{counter-increment:p;content:counter(p) ".";position:absolute;inset-inline-start:0;top:0;color:var(--gold);font-weight:700}
 .idea{border-inline-start:4px solid var(--c-x);padding:2px 14px 4px;margin:14px 0 6px}.idea b{display:block;color:var(--c-x);font-size:.95rem}.warn,.note{border-radius:12px;padding:10px 16px;background:var(--gold-s)}.note{background:var(--paper-2);font-size:.95rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.mini{border:1.5px solid var(--line);border-radius:14px;padding:12px 16px}.mini>b,.mini>small{display:block}.mini small{color:var(--steel)}.mini p{margin:.2em 0}.cA{border-color:var(--c-a)}.cX{border-color:var(--c-x)}.cV{border-color:var(--c-v)}
 .cmp{border-collapse:collapse;width:100%;margin:12px 0;font-size:.98rem}.cmp th,.cmp td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:start}.cmp th{color:var(--ink-2)}.cmp small{color:var(--steel)}.cmp.ltr{direction:ltr;width:auto;margin-inline:auto}
@@ -66,7 +67,7 @@ footer{background:light-dark(#26303B,#0E1319);color:#F4F0E6;margin-top:44px}foot
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
 /* ===== MEIE4183 additions ===== */
-@keyframes spin{to{transform:rotate(360deg)}}.gear{animation:spin 16s linear infinite}.brand:hover .gear{animation-duration:4s}footer .fb img{animation:spin 24s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}.brand .gear{animation:spin 16s linear infinite}.brand:hover .gear{animation-duration:4s}
 .hs{position:relative;max-width:420px;width:100%;margin-inline:auto}.hs svg{max-width:none}.hs .gear{position:absolute;left:32.8%;top:58.7%;width:30%;aspect-ratio:1;margin:-15% 0 0 -15%;object-fit:contain}
 .all{height:10px;border-radius:9px;background:var(--line);margin-top:22px;overflow:hidden;max-width:420px}.all i{display:block;height:100%;background:var(--ok)}.allt{color:var(--ink-2)}
 .tools{list-style:none;margin:0;padding:14px 0 4px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tools a{display:grid;gap:4px;justify-items:start;height:100%;padding:18px;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--gold);text-decoration:none;line-height:1.45}.tools a:hover{background:var(--gold-s)}.tools small{color:var(--steel)}.ti svg{width:58px;height:58px;display:block;margin-bottom:6px}
@@ -97,3 +98,5 @@ footer{background:light-dark(#26303B,#0E1319);color:#F4F0E6;margin-top:44px}foot
 @media(max-width:760px){.tools{grid-template-columns:1fr}.tools a{grid-template-columns:auto 1fr auto;align-items:center;column-gap:14px;padding:12px 14px}.tools .ti{grid-row:span 2}.tools small{grid-column:2}.tools .st{grid-column:3;grid-row:1/3}.ti svg{width:46px;height:46px;margin:0}.bk a{grid-template-columns:1fr auto}.bq{grid-column:1/-1;grid-row:2}.hs{max-width:330px}.filt{top:62px}.cmp.ltr th,.cmp.ltr td{padding:6px 7px;font-size:.9rem}.cod{font-size:.85rem}.timer.run{top:68px}}
 
 .hero .crs{text-align:right;color:var(--ink-2);margin-bottom:2px}@media(max-width:620px){.nums{grid-template-columns:1fr 1fr;align-items:end}.nums label:last-child:nth-child(odd){grid-column:1/-1}}
+a.see{display:inline-block;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:6px 0;white-space:nowrap}@keyframes flash{from{box-shadow:0 0 0 4px var(--gold)}to{box-shadow:0 0 0 4px transparent}}.step.flash{animation:flash 1.6s ease-out}
+.cmp.wr th,.cmp.wr td{white-space:normal;overflow-wrap:normal}.cmp.wr .katex{white-space:nowrap}

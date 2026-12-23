@@ -13,10 +13,10 @@ export const write = (id, tag, q, ref, checks, o = {}) => ({ id, k: "write", tag
 export const fill = (id, tag, q, src, o = {}) => ({ id, k: "fill", tag, q, src, ...o });
 export const sum = (id, items) => ({ id, k: "sum", t: "خلاصة الدرس", items });
 /* number → text: fixed decimals; tiny/huge → ×10ⁿ */
-export const F = (v, d = 4) => { if (v == null) return "—"; if (v !== 0 && (Math.abs(v) < .5 * 10 ** -d || Math.abs(v) >= 1e7)) { const [a, b] = v.toExponential(2).split("e"); return `${a}×10<sup>${+b}</sup>`; } return v.toFixed(d); };
+export const F = (v, d = 4) => { if (v == null) return "—"; if (v !== 0 && (Math.abs(v) < .5 * 10 ** -d || Math.abs(v) >= 1e7)) { const [a, b] = v.toExponential(2).split("e"); return `<bdi dir="ltr">${a}×10<sup>${+b}</sup></bdi>`; } return v.toFixed(d); };
 export const N = (v, d = 4) => { if (v !== 0 && Math.abs(v) < .5 * 10 ** -d) { const [a, b] = v.toExponential(2).split("e"); return `${a}\\times10^{${+b}}`; } return String(+v.toFixed(d)); };
 /* left-to-right data table. hi = rows to mark */
-export const T = (h, rows, o = {}) => `<div class="tw" dir="ltr"><table class="cmp ltr${o.cls ? " " + o.cls : ""}"><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${(o.hi || []).includes(i) ? ' class="hi"' : ""}>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+export const T = (h, rows, o = {}) => `<div class="tw" dir="ltr"><table class="cmp ltr${o.cls ? " " + o.cls : ""}${h.length < 5 && rows.some(r => r.some(c => String(c).length > 12)) ? " wr" : ""}"><thead><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr></thead><tbody>${rows.map((r, i) => `<tr${(o.hi || []).includes(i) ? ' class="hi"' : ""}>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
 export const bT = (Rw, d = 4, o = {}) => T(["$i$", "$x_l$", "$x_u$", "$f(x_l)$", "$f(x_u)$", "$x_m$", "$f(x_m)$", "$\\varepsilon_a\\%$"], Rw.map(r => [r.i, F(r.a, d), F(r.b, d), F(r.fa, d), F(r.fb, d), F(r.m, d), F(r.fm, d), r.e == null ? "—" : F(r.e, 2)]), { hi: [Rw.length - 1], ...o });
 export const nT = (Rw, d = 5) => T(["$i$", "$x_i$", "$f(x_i)$", "$f'(x_i)$", "$x_{i+1}$", "$\\varepsilon_a\\%$"], Rw.map(r => [r.i, F(r.x, d), F(r.F, d), F(r.D, d), F(r.y, d), F(r.e, 3)]), { hi: [Rw.length - 1] });
 export const sT = (Rw, d = 5) => T(["$i$", "$x_{i-1}$", "$x_i$", "$f(x_{i-1})$", "$f(x_i)$", "$x_{i+1}$", "$\\varepsilon_a\\%$"], Rw.map(r => [r.i, F(r.a, d), F(r.b, d), F(r.A, d), F(r.B, d), F(r.y, d), F(r.e, 3)]), { hi: [Rw.length - 1] });
