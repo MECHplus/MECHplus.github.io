@@ -33,4 +33,4 @@ export const COURSES = {
     [14, "المحاثة", "Inductance"]
   ] }
 };
-export const READY = ["p1c1", "p1c2", "p1c3", "p1c4", "p1c5", "p1c6"];
+export const READY = ["p1c1", "p1c2", "p1c3", "p1c4", "p1c5", "p1c6","p1c7", "p1c8", "p1c9", "p1c10"];

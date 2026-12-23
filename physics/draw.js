@@ -4,7 +4,7 @@ export const M = matchMedia("(max-width:620px)").matches;
 const n1 = v => +v.toFixed(2);
 export const nice = v => String(+(+v).toFixed(2)).replace("-", "−");
 /* math label: "v_0 (m/s)" → italic v with a real subscript */
-export const lab = s => String(s).replace(/([A-Za-zΔ]+)_([A-Za-z0-9]+)/g, '$1<tspan dy="4" font-size=".72em">$2</tspan><tspan dy="-4">\u200b</tspan>');
+export const lab = s => String(s).replace(/([A-Za-zµΑ-ω]+)_([A-Za-z0-9]+)/g, '$1<tspan dy="4" font-size=".72em">$2</tspan><tspan dy="-4">\u200b</tspan>');
 export const text = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || "middle"}" font-size="${o.s || 14}" font-weight="${o.w || 600}" fill="${o.c || C.ink}"${o.i ? ' font-style="italic"' : ""}>${lab(s)}</text>`;
 export const line = (x1, y1, x2, y2, c = C.ink, w = 2, extra = "") => `<line x1="${n1(x1)}" y1="${n1(y1)}" x2="${n1(x2)}" y2="${n1(y2)}" stroke="${c}" stroke-width="${w}" ${extra}/>`;
 export const arrow = (x1, y1, x2, y2, c = C.ink, w = 3) => {
