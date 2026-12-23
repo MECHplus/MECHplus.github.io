@@ -20,7 +20,6 @@ const pendR = fig(240, 190, line(60, 14, 180, 14, C.ink, 3) + bar(120, 18, 150, 
 export default {
   id: "p1c10", n: 10, ar: "الدوران حول محور ثابت", en: "Fixed-Axis Rotation",
   intro: "كل ما تعلمته في الحركة المستقيمة يرجع هنا برموز جديدة: x يصبح θ، و F يصبح τ، و m يصبح I. القوانين نفسها.",
-  weight: "مسألة كاملة في آخر ورقة Test II، ومسألة أو اثنتان في الفاينل.",
   lessons: [
   { id: "L1", t: "الزاوية والسرعة والتسارع", en: "Rotational kinematics", min: 23, steps: [
     say("a", "قاموس الترجمة", R`<table class="cmp"><tr><th>مستقيمة</th><th>دوران</th><th>الوحدة</th></tr><tr><td>$x$</td><td>$\theta$</td><td>rad</td></tr><tr><td>$v$</td><td>$\omega$</td><td>rad/s</td></tr><tr><td>$a$</td><td>$\alpha$</td><td>rad/s²</td></tr></table><p>وأهم تحويلين:</p>$$1\,\text{rev}=2\pi\,\text{rad}\qquad1\,\text{rpm}=\frac{2\pi}{60}\rs$$`),
