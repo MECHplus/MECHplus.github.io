@@ -131,6 +131,10 @@ const toNum = s => { s = String(s).trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥
 function judge(p, raw) { const x = toNum(raw), v = p.v, tol = p.tol || .025; if (isNaN(x)) return ["bad", "اكتب رقمًا"]; const r = (a, b) => (b === 0 ? Math.abs(a) : Math.abs(a - b) / Math.abs(b)); if (r(x, v) <= tol) return ["ok", "صحيح"]; if (v && r(-x, v) <= tol) return ["near", "الرقم صحيح، راجع الإشارة"]; if (v && [1e3, 1e-3, 3.6, 1 / 3.6, 60, 1 / 60].some(k => r(x * k, v) <= tol)) return ["near", "راجع الوحدة"]; if (r(x, v) <= .06) return ["near", "قريب، راجع التقريب"]; return ["bad", "غير صحيح"]; }
 const nums = s => `<div class="nums" dir="ltr">${s.parts.map((p, i) => `<label><span>${tex(p.l)}</span><span class="in"><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${p.l.replace(/\$/g, "")}"><em>${p.u}</em></span><small dir="rtl"></small></label>`).join("")}</div>`;
 const need = s => s.k === "q" || s.k === "num";
+/* every question points back to the explanation that teaches its idea */
+const refOf = (ch, L, s) => { const r = ch.refs?.[L.id + s.id]; if (/^L\d/.test(r || "")) { const l = ch.lessons.find(x => x.id === r); return { t: l.t, href: `#${ch.id}/${r}` }; } const i = L.steps.indexOf(s), x = r ? L.steps.find(y => y.id === r) : L.steps.slice(0, i).reverse().find(y => y.k === "say"); return x && { t: x.t, id: x.id }; };
+const refHtml = r => !r ? "" : r.href ? `<a class="rf" href="${r.href}">راجع درس: ${tex(r.t)}</a>` : `<button class="rf" type="button" data-to="${r.id}">راجع الشرح: ${tex(r.t)}</button>`;
+function jumpBack(c) { $(".back")?.remove(); const b = document.createElement("button"); b.type = "button"; b.className = "back btn gold"; b.textContent = "رجوع إلى السؤال"; b.onclick = () => { b.remove(); c.scrollIntoView({ block: "start" }); }; document.body.append(b); }
 
 async function lesson(id, lid) {
   const ch = await load(id), li = ch.lessons.findIndex(l => l.id === lid), L = ch.lessons[li]; if (!L) return go(id);
@@ -144,7 +148,7 @@ async function lesson(id, lid) {
     if (shown < N) { foot.innerHTML = `<button class="btn big ${need(s) && !done ? "ghost" : "gold"}" type="button">${need(s) && !done ? "تخطَّ الآن" : "تابع"}</button><span dir="ltr">${shown} / ${N}</span>`; $("button", foot).onclick = () => { if (!need(s)) mark(ch, lid + s.id, 1); add(true); }; }
     else { const miss = L.steps.filter(x => need(x) && !p()[lid + x.id]).length; foot.innerHTML = `<div class="end"><b>${miss ? `بقي ${miss === 1 ? "سؤال واحد لم تحله" : miss === 2 ? "سؤالان لم تحلهما" : miss + " أسئلة لم تحلها"}` : "أكملت الدرس"}</b><div class="acts">${miss ? `<button class="btn ghost bk" type="button">ارجع إلى أولها</button>` : ""}<a class="btn gold" href="#${nx ? id + "/" + nx.id : id}">${nx ? "التالي: " + nx.t : "رجوع إلى الشابتر"}</a></div></div>`; const b = $(".bk", foot); if (b) b.onclick = () => $("#st-" + L.steps.find(x => need(x) && !p()[lid + x.id]).id).scrollIntoView({ block: "start" }); }
   };
-  const add = scroll => { const s = L.steps[shown++], c = document.createElement("section"); c.className = `step k-${s.k}`; c.id = "st-" + s.id; c.innerHTML = body(s); box.append(c); wire(c, s); fit(c); if (s.k === "sum") mark(ch, lid + s.id, 1); footer(); if (scroll) requestAnimationFrame(() => c.scrollIntoView({ block: "start" })); };
+  const add = scroll => { const s = L.steps[shown++], c = document.createElement("section"); c.className = `step k-${s.k}`; c.id = "st-" + s.id; c.innerHTML = body(s) + (need(s) ? refHtml(refOf(ch, L, s)) : ""); box.append(c); wire(c, s); const rf = $("button.rf", c); if (rf) rf.onclick = () => { const e = $("#st-" + rf.dataset.to); e.scrollIntoView({ block: "start" }); e.classList.remove("hit"); void e.offsetWidth; e.classList.add("hit"); jumpBack(c); }; fit(c); if (s.k === "sum") mark(ch, lid + s.id, 1); footer(); if (scroll) requestAnimationFrame(() => c.scrollIntoView({ block: "start" })); };
   const solved = (c, s, v) => { mark(ch, lid + s.id, v); c.classList.add("done"); footer(); };
   function wire(c, s) {
     const prev = p()[lid + s.id];
@@ -166,7 +170,7 @@ async function lesson(id, lid) {
     }
   }
   /* reopen everything already completed */
-  const seen = L.steps.reduce((m, s, i) => (p()[lid + s.id] ? i + 1 : m), 0); do add(false); while (shown < Math.min(N, seen + (seen ? 1 : 0)));
+  const seen = L.steps.reduce((m, s, i) => (p()[lid + s.id] ? i + 1 : m), 0); L.steps.slice(0, seen).forEach(s => { if (!need(s) && !p()[lid + s.id]) mark(ch, lid + s.id, 1); }); do add(false); while (shown < Math.min(N, seen + (seen ? 1 : 0)));
   if (seen && seen < N) requestAnimationFrame(() => box.lastElementChild.scrollIntoView({ block: "start" })); else scrollTo(0, 0);
 }
 
@@ -179,14 +183,14 @@ function exam(ch, L) {
   $$(".step input", main).forEach(x => x.oninput = () => { const c = x.closest(".step"), v = $$("input", c).map(q => q.value.trim()); pick[c.dataset.i] = v.some(Boolean) ? v : null; c.classList.remove("miss"); });
   let warned = false; $("button", F).onclick = () => {
     const miss = L.steps.map((_, i) => i).filter(i => pick[i] == null); if (miss.length && !warned) { warned = true; miss.forEach(i => $(`.step[data-i="${i}"]`).classList.add("miss")); toast(`بقي ${cnt(miss.length, "سؤال واحد", "سؤالان", "أسئلة", "سؤالًا")} دون إجابة. اضغط «سلّم الاختبار» مرة أخرى للتسليم كما هو.`); $(`.step[data-i="${miss[0]}"]`).scrollIntoView({ block: "start" }); return; }
-    clearInterval(tm); let ok = 0; L.steps.forEach((s, i) => { const c = $(`.step[data-i="${i}"]`), B = $$(".opt", c), nu = s.k === "num", js = nu && s.parts.map((q, j) => judge(q, (pick[i] || [])[j] || "")), r = nu ? js.every(q => q[0] === "ok") : pick[i] === s.c; if (r) ok++; c.classList.remove("miss"); c.classList.add(r ? "done" : "wrong"); if (nu) $$("input", c).forEach((x, j) => { const l = x.closest("label"); x.disabled = true; l.className = js[j][0]; $("small", l).textContent = js[j][0] === "ok" ? "صحيح" : pick[i] ? js[j][1] : ""; }); else { B.forEach(b => (b.disabled = true)); B[s.c].classList.add("ok"); if (!r && pick[i] != null) B[pick[i]].classList.add("no"); } $(".ans", c).hidden = false; fit(c); });
+    clearInterval(tm); let ok = 0; L.steps.forEach((s, i) => { const c = $(`.step[data-i="${i}"]`), B = $$(".opt", c), nu = s.k === "num", js = nu && s.parts.map((q, j) => judge(q, (pick[i] || [])[j] || "")), r = nu ? js.every(q => q[0] === "ok") : pick[i] === s.c; if (r) ok++; c.classList.remove("miss"); c.classList.add(r ? "done" : "wrong"); if (nu) $$("input", c).forEach((x, j) => { const l = x.closest("label"); x.disabled = true; l.className = js[j][0]; $("small", l).textContent = js[j][0] === "ok" ? "صحيح" : pick[i] ? js[j][1] : ""; }); else { B.forEach(b => (b.disabled = true)); B[s.c].classList.add("ok"); if (!r && pick[i] != null) B[pick[i]].classList.add("no"); } $(".ans", c).hidden = false; if (!r) c.insertAdjacentHTML("beforeend", refHtml(refOf(ch, L, s))); fit(c); });
     const v = pct(ok, L.steps.length); mark(ch, "_exam", Math.max(P[id]?._exam || 0, v)); F.innerHTML = `<div class="end"><b>نتيجتك <bdi dir="ltr">${ok} / ${L.steps.length}</bdi></b><p>${v >= 80 ? "مستوى ممتاز. راجع ما أخطأت فيه ثم انتقل إلى الشابتر التالي." : v >= 50 ? "أساسك جيد. ارجع إلى دروس الأسئلة التي أخطأت فيها ثم أعد الاختبار." : "ارجع إلى الدروس وحل أسئلتها، ثم أعد الاختبار."}</p><div class="acts"><button class="btn ghost" type="button">أعد الاختبار</button><a class="btn gold" href="#${id}">رجوع إلى الشابتر</a></div></div>`; $("button", F).onclick = () => exam(ch, L); F.scrollIntoView({ block: "end" });
   };
 }
 
 /* ---------- router ---------- */
 async function route() {
-  $(".lbar").hidden = true; const [a, b] = decodeURIComponent(location.hash.slice(1)).split("/");
+  $(".lbar").hidden = true; $(".back")?.remove(); const [a, b] = decodeURIComponent(location.hash.slice(1)).split("/");
   try { if (READY.includes(a)) await (b ? lesson(a, b) : chapter(a)); else await home(); } catch (e) { console.error(e); main.innerHTML = `<p class="loading">تعذر فتح الصفحة. تحقق من الاتصال ثم <a href="#" onclick="location.reload()">أعد التحميل</a>.</p>`; }
   if (!b) { const t = COURSES[a] && $("#" + a); t ? t.scrollIntoView() : scrollTo(0, 0); }
 }
