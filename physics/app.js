@@ -1,16 +1,18 @@
 /* MECH + — step-by-step physics lessons */
 import { COURSES, READY } from "./course.js";
 import { SIMS } from "./sims.js";
+import "./sims2.js";
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const main = $("#main"), esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const KEY = "mp_physics_v1";
 
 /* ---------- text + math ---------- */
-const K = (m, d) => { try { return window.katex.renderToString(m, { displayMode: d, throwOnError: false, strict: false }); } catch { return `<span dir="ltr">${esc(m)}</span>`; } };
+const MAC = { "\\ii": "\\hat{\\imath}", "\\jj": "\\hat{\\jmath}", "\\kk": "\\hat{k}", "\\V": "\\vec{#1}", "\\ms": "\\,\\text{m/s}", "\\mss": "\\,\\text{m/s}^2", "\\mt": "\\,\\text{m}", "\\sc": "\\,\\text{s}", "\\kg": "\\,\\text{kg}", "\\nt": "\\,\\text{N}", "\\jl": "\\,\\text{J}", "\\nm": "\\,\\text{N}\\cdot\\text{m}", "\\rs": "\\,\\text{rad/s}", "\\rss": "\\,\\text{rad/s}^2", "\\dg": "^\\circ" };
+const K = (m, d) => { try { return window.katex.renderToString(m, { displayMode: d, throwOnError: false, strict: false, macros: { ...MAC } }); } catch { return `<span dir="ltr">${esc(m)}</span>`; } };
 /* a display with \qquad or \;\Rightarrow\; wraps into pieces on narrow screens */
 const KD = m => { const P = m.replace(/\\;\\Rightarrow\\;/g, "\\qquad{}\\Rightarrow\\ ").split(/\\qquad(?:\\qquad)?/).map(x => x.trim()).filter(Boolean); return P.length < 2 || /underbrace/.test(m) ? K(m, true) : `<span class="dsp">${P.map(x => `<span class="${x.startsWith("{}\\Rightarrow") ? "imp" : ""}">${K(x, true)}</span>`).join("")}</span>`; };
 /* keep "24 m", "−9.8", "v = 0" left-to-right inside Arabic sentences */
-const U = /(?:[A-Za-z]\s=\s[−+]?\d[\d.]*|[−+]\d[\d.]*|\d[\d.]*(?=\s(?:m|s|km|min|h|cm)(?![A-Za-z])))(?:\s(?:km\/s²|m\/s²|km\/h|m\/s|km|cm|min|m|s|h)(?![A-Za-z]))?/g;
+const U = /(?:[A-Za-z]\s=\s[−+]?\d+(?:\.\d+)?|[−+]\d+(?:\.\d+)?|\d+(?:\.\d+)?(?=°|\s(?:m|s|km|min|h|cm|N|J|W|kg|g|rad|rev|Hz|Pa)(?![A-Za-z])))(?:°|\s(?:km\/s²|m\/s²|km\/h|m\/s|rad\/s|kg|km|cm|min|rad|rev|Hz|Pa|m|s|h|N|J|W|g)(?![A-Za-z]))?/g;
 const ltr = (s, on) => on ? s.split(/(<[^>]*>)/).map(p => p[0] === "<" ? p : p.replace(U, '<bdi dir="ltr">$&</bdi>')).join("") : s;
 const tex = s => String(s ?? "").split(/(\$\$[\s\S]+?\$\$|\$[^$]+?\$)/).map(p => p.startsWith("$$") ? KD(p.slice(2, -2)) : p[0] === "$" && p.length > 1 ? K(p.slice(1, -1), false) : p).map((p, i) => i % 2 ? p   : ltr(p, /[\u0600-\u06FF]/.test(s) && !/<svg/.test(s))).join("");
 const fit = r => $$(".katex-display", r).forEach(e => { e.style.fontSize = ""; if (e.clientWidth && e.scrollWidth > e.clientWidth + 1) e.style.fontSize = Math.max(.72, e.clientWidth / e.scrollWidth * .985) + "em"; });
@@ -110,9 +112,9 @@ const opts = s => `<div class="opts${s.o.every(o => o.length < 4) ? " fg" : ""}"
 function body(s) {
   if (s.k === "say") return head(s) + tex(s.h) + extras(s);
   if (s.k === "sim") return head(s) + tex(s.h) + `<div class="simhost" data-sim="${s.sim}"></div>`;
-  if (s.k === "ex") return head(s) + quest(s) + `<p class="think">فكّر في الخطوة الأولى قبل أن تفتحها.</p><div class="exsol" hidden>${steps(s.sol)}</div><button class="btn ghost more" type="button">افتح الخطوة الأولى</button>` + (s.warn ? `<p class="warn">${tex(s.warn)}</p>` : "");
+  if (s.k === "ex") return head(s) + quest(s) + (s.idea ? `<div class="idea"><b>فكرة السؤال</b>${tex(s.idea)}</div>` : "") + `<p class="think">فكّر في الخطوة الأولى قبل أن تفتحها.</p><div class="exsol" hidden>${steps(s.sol)}</div><button class="btn ghost more" type="button">افتح الخطوة الأولى</button>` + (s.warn ? `<p class="warn">${tex(s.warn)}</p>` : "");
   if (s.k === "q") return head(s) + quest(s) + opts(s) + `<p class="fb" role="status"></p><div class="ans" hidden>${tex(s.sol)}</div>`;
-  if (s.k === "num") return head(s) + quest(s) + (s.note ? `<p class="note">${tex(s.note)}</p>` : "") + `<div class="nums" dir="ltr">${s.parts.map((p, i) => `<label><span>${tex(p.l)}</span><span class="in"><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${p.l.replace(/\$/g, "")}"><em>${p.u}</em></span><small dir="rtl"></small></label>`).join("")}</div><div class="acts"><button class="btn gold chk" type="button">صحّح</button><button class="btn ghost hint" type="button">ساعدني بخطوة</button><button class="lnk show" type="button">اعرض الحل كاملًا</button></div><p class="fb" role="status"></p><div class="ans" hidden>${steps(s.sol)}</div>`;
+  if (s.k === "num") return head(s) + quest(s) + (s.note ? `<p class="note">${tex(s.note)}</p>` : "") + `<div class="nums" dir="ltr">${s.parts.map((p, i) => `<label><span>${tex(p.l)}</span><span class="in"><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${p.l.replace(/\$/g, "")}"><em>${p.u}</em></span><small dir="rtl"></small></label>`).join("")}</div><div class="acts"><button class="btn gold chk" type="button">صحّح</button><button class="btn ghost hint" type="button">ساعدني بخطوة</button><button class="lnk show" type="button">اعرض الحل كاملًا</button></div><p class="fb" role="status"></p><div class="ans" hidden>${s.idea ? `<div class="idea"><b>فكرة السؤال</b>${tex(s.idea)}</div>` : ""}${steps(s.sol)}</div>`;
   return head(s) + `<ul class="pts">${s.items.map(x => `<li>${tex(x)}</li>`).join("")}</ul>`;
 }
 const toNum = s => { s = String(s).trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g, "-").replace(/\s/g, "").replace(/٬/g, "").replace(/[٫]/g, ".").replace(/^(-?\d{1,3}),(\d{3})$/, "$1$2").replace(",", ".").replace(/[×x*]10\^?/i, "e"); return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? +s : NaN; };

@@ -1,10 +1,10 @@
 /* MECH + — interactive simulations. Each: (host) => void */
 import { C, nice, text, line, arrow, svg, axes, poly, curve, area, dot, track, person, car, bike, M } from "./draw.js";
-const SW = M ? 360 : 640; /* stage width: phones get a narrower drawing so labels stay readable */
-const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const f = (v, d = 1) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
-function frame(host) {
+export const SW = M ? 360 : 640; /* stage width: phones get a narrower drawing so labels stay readable */
+export const el = (h) => { const t = document.createElement("template"); t.innerHTML = h.trim(); return t.content.firstChild; };
+export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+export const f = (v, d = 1) => (Math.abs(v) < .5 * 10 ** -d ? 0 : v).toFixed(d).replace("-", "−");
+export function frame(host) {
   host.innerHTML = `<div class="sim"><div class="stage"></div><div class="reads"></div><div class="ctls"></div><p class="simmsg" aria-live="polite"></p></div>`;
   const q = s => host.querySelector(s), S = { stage: q(".stage"), msgEl: q(".simmsg") };
   S.reads = a => (q(".reads").innerHTML = a.map(([k, v, c]) => `<div class="read" style="--rc:${c || "var(--ink)"}"><small>${k}</small><b dir="ltr">${v}</b></div>`).join(""));
