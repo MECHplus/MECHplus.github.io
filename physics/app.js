@@ -191,7 +191,8 @@ function exam(ch, L) {
 /* ---------- router ---------- */
 async function route() {
   $(".lbar").hidden = true; $(".back")?.remove(); const [a, b] = decodeURIComponent(location.hash.slice(1)).split("/");
-  try { if (READY.includes(a)) await (b ? lesson(a, b) : chapter(a)); else await home(); } catch (e) { console.error(e); main.innerHTML = `<p class="loading">تعذر فتح الصفحة. تحقق من الاتصال ثم <a href="#" onclick="location.reload()">أعد التحميل</a>.</p>`; }
+  try { const h = location.hash; if (READY.includes(a)) { await load(a); if (location.hash !== h) return; } /* a newer click wins */
+    if (READY.includes(a)) await (b ? lesson(a, b) : chapter(a)); else await home(); } catch (e) { console.error(e); main.innerHTML = `<p class="loading">تعذر فتح الصفحة. تحقق من الاتصال ثم <a href="#" onclick="location.reload()">أعد التحميل</a>.</p>`; }
   if (!b) { const t = COURSES[a] && $("#" + a); t ? t.scrollIntoView() : scrollTo(0, 0); }
 }
 acct(); addEventListener("hashchange", route);
