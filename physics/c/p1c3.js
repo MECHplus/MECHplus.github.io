@@ -33,7 +33,6 @@ const bldg = svg(420, 250, `<rect x="70" y="50" width="90" height="180" fill="va
 export default {
   id: "p1c3", n: 3, ar: "الحركة في خط مستقيم", en: "Motion Along a Straight Line",
   intro: "أول شابتر في الميكانيكا، وعليه يقوم ما بعده. ستتعلم وصف حركة أي جسم على خط واحد: أين هو، وما سرعته، وكيف تتغير.",
-  weight: "ظهر في كل اختبارات Test I التي راجعناها من SPRING 23 إلى FALL 26: من 1 إلى 3 أسئلة اختيار، وغالبًا مسألة كاملة.",
   lessons: [
   /* ============================ 1 */
   { id: "L1", t: "الموضع والإزاحة والمسافة", en: "Position, displacement, distance", min: 8, steps: [

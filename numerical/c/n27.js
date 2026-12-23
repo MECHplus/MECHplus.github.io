@@ -7,7 +7,6 @@ const UA = [[-9, 10, 0], [-2, -9, 10], [0, -2, -9]], ub = [22, 2, -8], U = solve
 const vec = v => `\\begin{Bmatrix}${v.join("\\\\")}\\end{Bmatrix}`;
 export default {
   intro: "الشرطان ليسا عند البداية، بل واحد عند كل طرف. فلا نستطيع أن نبدأ المشي مباشرة.",
-  weight: "السؤال الأخير في فاينل FALL 23 (فروق محدودة)، والسؤال النظري الأول في فاينل FALL 24.",
   lessons: [
     { id: "L1", t: "طريقة التصويب", en: "Shooting method", min: 26, steps: [
       say("a", "IVP أم BVP؟", `<div class="two"><div class="mini cV"><b>Initial-value (IVP)</b><p>كل الشروط عند نقطة واحدة: $y(0)$ و $y'(0)$.</p></div><div class="mini cX"><b>Boundary-value (BVP)</b><p>الشروط عند نقطتين: $y(0)$ و $y(L)$.</p></div></div>`, { after: "<p>RK4 يحتاج $z(0)=y'(0)$ ليبدأ، وهي غير معلومة في BVP. لذلك لا نستطيع استعماله مباشرة.</p>" }),

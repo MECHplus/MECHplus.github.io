@@ -289,7 +289,6 @@ const X6 = solve([[5, -1, -1], [-1, 6, -2], [-2, -1, 7]], [300, 500, 400])[0];
 const X4 = solve([[1, 0, 2, 3], [-1, 2, 2, -3], [0, 1, 1, 4], [6, 2, 2, 4]], [1, -1, 2, 1]);
 export default {
   intro: "كل برنامج في ملفي الماتلاب مشروح سطرًا سطرًا. ثم تكمل الأسطر الناقصة، ثم تكتبه كاملًا من ذاكرتك ونشغّله ونصححه هنا.",
-  weight: "في الفاينل سؤال بصفحة كاملة: تكتب الكود كله من البداية إلى النهاية.",
   lessons: [
     { id: "L1", t: "أساسيات الماتلاب", en: "MATLAB essentials", min: 20, steps: [
       say("a", "ما تحتاجه فقط", `<p>الماتلاب ينفذ الأسطر بالترتيب. هذه كل الأدوات التي تظهر في برامج المقرر:</p>` + T(["Command", "Meaning"], [["<code>x = 3;</code>", "store 3 in x (; hides the output)"], ["<code>f = @(x) x^2 - 2;</code>", "define a function"], ["<code>for i = 1:n … end</code>", "repeat a known number of times"], ["<code>while ea &gt; es … end</code>", "repeat until a condition fails"], ["<code>if … else … end</code>", "make a decision"], ["<code>abs, max, mod, sqrt, exp, log</code>", "log is ln"], ["<code>zeros(n,1), eye(n), length(b)</code>", "empty column, identity, count"], ["<code>disp(x), fprintf('%.4f\\n', x)</code>", "show results"]]), { warn: "<code>log(x)</code> في الماتلاب هو $\\ln x$. واللوغاريتم العشري <code>log10(x)</code>. والزوايا دائمًا بالراديان." }),

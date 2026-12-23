@@ -9,7 +9,6 @@ const Q = lieb(BC, 3, 1.5, 1, 40)[0].g, lam = .020875, rod = [[100, 0, 0, 0, 0, 
 const S2 = solve([[4, -1, -1, 0], [-1, 4, 0, -1], [-1, 0, 4, -1], [0, -1, -1, 4]], [75, 50, 175, 150]);
 export default {
   intro: "صفيحة ساخنة، حوافها معلومة الحرارة. نضع عليها شبكة، ونحسب الحرارة عند كل عقدة.",
-  weight: "السؤال الأخير في فاينل FALL 24، وكود Liebmann والقضيب الصريح من أكواد الفاينل.",
   lessons: [
     { id: "L1", t: "معادلة لابلاس", en: "The Laplace equation", min: 22, steps: [
       say("a", "أنواع المعادلات الجزئية", "<p>للمعادلة $A\\frac{\\partial^2u}{\\partial x^2}+B\\frac{\\partial^2u}{\\partial x\\partial y}+C\\frac{\\partial^2u}{\\partial y^2}+D=0$ ننظر إلى $B^2-4AC$:</p>" + T(["$B^2-4AC$", "Type", "Example"], [["&lt; 0", "Elliptic", "Laplace (steady plate)"], ["= 0", "Parabolic", "heat conduction in time"], ["&gt; 0", "Hyperbolic", "wave equation"]])),

@@ -9,7 +9,6 @@ const lineABC = fig(330, 90, dash(20, 40, 316, 40) + ball(60, 40, 9, C.x) + ball
 export default {
   id: "p1c13", n: 13, ar: "الجاذبية", en: "Gravitation",
   intro: "قانون واحد لكل شيء في الكون: من التفاحة إلى القمر. ومعظم أسئلته نسب، فلا تحتاج الآلة الحاسبة.",
-  weight: "لطلاب PHYS2101. سؤال أو سؤالان في الفاينل، غالبًا عن تغير g مع البعد.",
   lessons: [
   { id: "L1", t: "قانون الجذب العام", en: "Newton’s law of gravitation", min: 20, steps: [
     say("a", "كل كتلتين تتجاذبان", R`<ul class="pts"><li>$r$: المسافة بين <b>المركزين</b></li><li>$G=6.67\times10^{-11}\,\text{N}\cdot\text{m}^2/\text{kg}^2$</li></ul><p>القوة جذب دائمًا، وعلى الخط الواصل بينهما، ومتساوية على الاثنين.</p>`, { key: R`F=G\,\frac{m_1m_2}{r^2}`, fig: pair }),

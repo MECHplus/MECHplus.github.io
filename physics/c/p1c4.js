@@ -29,7 +29,6 @@ const f21m2 = cells([["A", 135], ["B", 45], ["C", -45], ["D", -135]].map(([l, a]
 export default {
   id: "p1c4", n: 4, ar: "الحركة في بعدين وثلاثة", en: "Motion in Two and Three Dimensions",
   intro: "الشابتر كله فكرة واحدة: الحركة على x لا تعرف شيئًا عن الحركة على y. افصل بينهما، وحل كل واحدة وحدها كما في شابتر 3.",
-  weight: "أكثر شابتر حضورًا في Test I: من سؤالين إلى أربعة أسئلة اختيار، ومسألة مقذوفات كاملة في معظم الاختبارات.",
   lessons: [
   { id: "L1", t: "الموضع والسرعة والتسارع كمتجهات", en: "Position, velocity, acceleration vectors", min: 13, steps: [
     say("a", "لا جديد إلا سهم فوق الحرف", R`<p>في شابتر 3 كان $v=\dfrac{dx}{dt}$. هنا القانون نفسه، لكن لكل محور وحده:</p>`, { key: R`\V r=x\,\ii+y\,\jj+z\,\kk\qquad\V v=\frac{d\V r}{dt}\qquad\V a=\frac{d\V v}{dt}`, after: R`<p>أي: <b>اشتق ما أمام $\ii$ وحده، وما أمام $\jj$ وحده.</b> وللمتوسط:</p><div class="key">$$\bar{\V v}=\frac{\Delta\V r}{\Delta t}\qquad\bar{\V a}=\frac{\Delta\V v}{\Delta t}$$</div>` }),

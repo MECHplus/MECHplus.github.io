@@ -13,7 +13,6 @@ const C = [[100, 1, 0], [50, -1, 1], [25, 0, -1]], cb = [519.72, 216.55, 108.27]
 const up = (S) => { const [U, d] = S[1]; const z = d[2] / U[2][2], y = (d[1] - U[1][2] * z) / U[1][1], x = (d[0] - U[0][1] * y - U[0][2] * z) / U[0][0]; return [x, y, z]; };
 export default {
   intro: "ثلاث معادلات بثلاثة مجاهيل. نصفّر ما تحت القطر، فتصبح المعادلة الأخيرة بمجهول واحد، ثم نصعد.",
-  weight: "أساس شابتر 10 كله، وكوده أول برنامج مصفوفات في الماتلاب.",
   lessons: [
     { id: "L1", t: "هل للنظام حل؟", en: "Independence, consistency and Cramer's rule", min: 16, steps: [
       say("a", "ثلاث حالات", T(["System", "Meaning", "Solutions"], [["Independent", "no equation comes from the others", "one"], ["Dependent & consistent", "same line twice", "infinite"], ["Dependent & inconsistent", "parallel lines", "none"]]), { after: "<p>النظام المترابط (dependent): إحدى المعادلات تنتج من البقية. ويكون متوافقًا (consistent) إذا كان له حل واحد على الأقل.</p>" }),

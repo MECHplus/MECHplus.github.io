@@ -6,7 +6,6 @@ const p = x => -.05 * x ** 4 + .02 * x ** 3 + 1.26 * x * x - .39 * x + 2.16, P =
 const s = 1 / Math.sqrt(3), g2 = (f, a, b) => (b - a) / 2 * (f((a + b) / 2 - (b - a) / 2 * s) + f((a + b) / 2 + (b - a) / 2 * s)), c = x => 2 * x ** 3 + 1.2 * x * x - x + 2, w = x => x * Math.exp(x), wI = g2(w, 0, 2), wE = exact(w, 0, 2);
 export default {
   intro: "إذا كانت عندنا الدالة نفسها، نستطيع الحصول على دقة عالية من حسابات قليلة: Romberg و Gauss Quadrature.",
-  weight: "Romberg هو السؤال الثاني في فاينل FALL 23، وكوده من أكواد الفاينل الأساسية.",
   lessons: [
     { id: "L1", t: "تكامل رومبيرج", en: "Romberg integration", min: 32, steps: [
       say("a", "جوابان سيئان يصنعان جوابًا جيدًا", "<p>نعرف أن خطأ شبه المنحرف يتناسب مع $h^2$. فإذا حسبنا مرتين بخطوة $h$ ثم $\\frac h2$، نستطيع <b>حذف</b> هذا الخطأ:</p>", { key: R`I\approx\frac43I\left(\frac h2\right)-\frac13I(h)`, after: "<p>هذا هو استقراء ريتشاردسون (Richardson). الدقة قفزت من $O(h^2)$ إلى $O(h^4)$ دون أي نقطة جديدة.</p>" }),

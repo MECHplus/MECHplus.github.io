@@ -9,7 +9,6 @@ const inv = [0, 1, 2].map(i => [0, 1, 2].map(j => solve(A, e(j))[i]));
 const tr = (d) => `\\begin{Bmatrix}${d.map(v => N(v)).join("\\\\")}\\end{Bmatrix}`;
 export default {
   intro: "نفس حذف جاوس، لكننا نحفظ المعاملات. فإذا تغير الطرف الأيمن فقط لا نعيد الحل من الصفر.",
-  weight: "سؤال كامل في كل ميد رأيناه: FALL 24 و SUMMER 20 والسيفيل، ومعه أحيانًا أعمدة المعكوس.",
   lessons: [
     { id: "L1", t: "تحليل LU", en: "LU decomposition", min: 34, steps: [
       say("a", "الفكرة", "<p>نكتب $[A]$ كحاصل ضرب مصفوفتين مثلثيتين:</p>", { key: R`[A]=[L][U]\qquad [L]=\begin{bmatrix}1&0&0\\f_{21}&1&0\\f_{31}&f_{32}&1\end{bmatrix}\quad[U]=\begin{bmatrix}u_{11}&u_{12}&u_{13}\\0&u_{22}&u_{23}\\0&0&u_{33}\end{bmatrix}`, after: li(["$[U]$ هي نتيجة حذف جاوس على $[A]$ وحدها.", "$[L]$ هي المعاملات factors التي استعملتها، كل واحد في مكان العنصر الذي صفّره."]) }),

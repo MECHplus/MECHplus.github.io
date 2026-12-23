@@ -5,7 +5,6 @@ const f1 = x => Math.exp(-x) * (2 - x) - 1, A = bisect(f1, 0, 2, 8), f24 = x => 
 const fd = x => -12 * x ** 5 - 6 * x ** 3 + 10, D = bisect(fd, 0, 1, 5), f35 = x => x ** 3.5 - 80, V = bisect(f35, 3, 4, 5), fl = x => Math.log(x * x) - .9, L3 = bisect(fl, .5, 2, 3), P3 = falsepos(fl, .5, 2, 3), f8 = x => x ** 8 - 1, P8 = falsepos(f8, 0, 2, 3), fm = x => x ** 3 - 4 * x - 2, M = bisect(fm, 2, 3, 2), f7 = x => Math.log(x * x) - .7, P7 = falsepos(f7, .5, 2, 4), tr = Math.exp(.45);
 export default {
   intro: "عندنا معادلة لا تُحل جبريًا، ونريد $x$ الذي يجعل $f(x)=0$. فكرة الحصر: امسك الجذر بين رقمين، ثم ضيّق عليه.",
-  weight: "كوز 2 كل سنة تقريبًا، وكود التنصيف أول كود كامل يُطلب في الماتلاب.",
   lessons: [
     { id: "L1", t: "كيف نحصر الجذر؟", en: "Bracketing and the graphical method", min: 12, steps: [
       say("a", "تغيّر الإشارة", "<p>إذا كانت الدالة متصلة، وكانت سالبة عند نقطة وموجبة عند أخرى، فلا بد أنها مرّت بالصفر بينهما:</p>", { key: R`f(x_l)\cdot f(x_u)<0\ \Rightarrow\ \text{at least one root in }[x_l,x_u]`, after: "<p>هذه الجملة هي جواب سؤال FALL 26: «Prove that there is a root between $x_l$ and $x_u$».</p>" }),

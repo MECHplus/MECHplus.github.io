@@ -3,7 +3,6 @@ import { R, say, sim, ex, mcq, num, sum } from "./_h.js";
 export default {
   id: "p1c1", n: 1, ar: "القياس والوحدات", en: "Measurement",
   intro: "أسهل شابتر في المقرر. ثلاث أفكار فقط: كيف نحوّل الوحدات، وكم رقمًا نكتب في الجواب، وكيف نعرف أبعاد أي ثابت.",
-  weight: "السؤال الأول في معظم اختبارات Test I هو سؤال الأبعاد نفسه: أعطاك معادلة وسألك عن وحدة الثابت. إذا أتقنت الدرس الثالث ضمنت درجته.",
   lessons: [
   { id: "L1", t: "الوحدات والتحويل بينها", en: "Units & conversion", min: 9, steps: [
     say("a", "ثلاث وحدات تكفيك", R`<p>كل ما في هذا المقرر يُبنى من ثلاث كميات فقط:</p><table class="cmp"><tr><th>الكمية</th><th>الوحدة</th></tr><tr><td>الطول <small dir="ltr">Length</small></td><td dir="ltr">meter (m)</td></tr><tr><td>الكتلة <small dir="ltr">Mass</small></td><td dir="ltr">kilogram (kg)</td></tr><tr><td>الزمن <small dir="ltr">Time</small></td><td dir="ltr">second (s)</td></tr></table><p>السرعة مثلًا هي طول على زمن، فوحدتها m/s. هذه هي وحدات <b dir="ltr">SI</b>. قبل أن تعوّض في أي معادلة، حوّل كل شيء إليها.</p>`),
