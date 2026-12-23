@@ -79,8 +79,7 @@ async function home() {
   main.innerHTML = `<section class="hero"><div><h1>افهم الفكرة،<br>ثم حلّ سؤال الاختبار عليها.</h1><p>شرح مقرري الفيزياء في جامعة السلطان قابوس بالعربية، مبني على سلايدات المقرر واختباراته السابقة. كل فكرة تتبعها محاكاة أو مثال، ثم سؤال من اختبار فعلي.</p>
     <div class="acts">${ll ? `<a class="btn gold" href="#${last}/${ll.id}">أكمل: ${ll.t}</a>` : `<a class="btn gold" href="#p1c3">ابدأ بأول شابتر جاهز</a>`}</div></div><div class="hs" id="hs"></div></section>
     ${Object.entries(COURSES).map(([k, c]) => `<section class="course ${k}" id="${k}"><header><span class="bign" aria-hidden="true">${c.n}</span><div><h2>${c.ar}</h2><p>${c.sub}</p><bdi class="code" dir="ltr">${c.code}</bdi></div></header>
-      ${c.groups.map(([g, L]) => `<div class="grp"><h3>${g.replace(/(Test I+)/, '<bdi dir="ltr">$1</bdi>')}</h3><ol>${L.map(([n, ar, en, only]) => { const id = `${k}c${n}`, r = READY.includes(id), b = `<span class="cn">${r ? ring(rd[id]) : ""}<b>${n}</b></span><span class="ct"><b>${ar}</b><small dir="ltr">${en}</small></span>${only ? `<em dir="ltr">${only}</em>` : ""}`; return `<li>${r ? `<a class="chp" href="#${id}">${b}<i class="st">${rd[id] ? rd[id] + "%" : "جاهز"}</i></a>` : `<div class="chp off">${b}<i class="st">قيد الإعداد</i></div>`}</li>`; }).join("")}</ol></div>`).join("")}</section>`).join("")}
-    <p class="src">ترتيب الشباتر يتبع توصيف المقررين لفصل FALL 26. فاينل اللاب له موقع مستقل: <a href="../physics-lab/">فاينل لاب الفيزياء</a>.</p>`;
+      <ol class="chs-list">${c.chapters.map(([n, ar, en, only]) => { const id = `${k}c${n}`, r = READY.includes(id), b = `<span class="cn">${r ? ring(rd[id]) : ""}<b>${n}</b></span><span class="ct"><b>${ar}</b><small dir="ltr">${en}</small></span>${only ? `<em dir="ltr">${only}</em>` : ""}`; return `<li>${r ? `<a class="chp" href="#${id}">${b}<i class="st">${rd[id] ? rd[id] + "%" : "جاهز"}</i></a>` : `<div class="chp off">${b}<i class="st">قيد الإعداد</i></div>`}</li>`; }).join("")}</ol></section>`).join("")}`;
   heroSim($("#hs"));
 }
 /* signature: one ball, three graphs drawing themselves */
@@ -113,7 +112,7 @@ function body(s) {
   if (s.k === "sim") return head(s) + tex(s.h) + `<div class="simhost" data-sim="${s.sim}"></div>`;
   if (s.k === "ex") return head(s) + quest(s) + `<p class="think">فكّر في الخطوة الأولى قبل أن تفتحها.</p><div class="exsol" hidden>${steps(s.sol)}</div><button class="btn ghost more" type="button">افتح الخطوة الأولى</button>` + (s.warn ? `<p class="warn">${tex(s.warn)}</p>` : "");
   if (s.k === "q") return head(s) + quest(s) + opts(s) + `<p class="fb" role="status"></p><div class="ans" hidden>${tex(s.sol)}</div>`;
-  if (s.k === "num") return head(s) + quest(s) + (s.note ? `<p class="note">${tex(s.note)}</p>` : "") + `<div class="nums" dir="ltr">${s.parts.map((p, i) => `<label><span>${tex(p.l)}</span><span class="in"><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${p.l.replace(/\$/g, "")}"><em>${p.u}</em></span><small dir="rtl"></small></label>`).join("")}</div><div class="acts"><button class="btn gold chk" type="button">صحّح</button><button class="lnk show" type="button">اعرض الحل</button></div><p class="fb" role="status"></p><div class="ans" hidden>${steps(s.sol, true)}</div>`;
+  if (s.k === "num") return head(s) + quest(s) + (s.note ? `<p class="note">${tex(s.note)}</p>` : "") + `<div class="nums" dir="ltr">${s.parts.map((p, i) => `<label><span>${tex(p.l)}</span><span class="in"><input inputmode="text" autocomplete="off" data-i="${i}" aria-label="${p.l.replace(/\$/g, "")}"><em>${p.u}</em></span><small dir="rtl"></small></label>`).join("")}</div><div class="acts"><button class="btn gold chk" type="button">صحّح</button><button class="btn ghost hint" type="button">ساعدني بخطوة</button><button class="lnk show" type="button">اعرض الحل كاملًا</button></div><p class="fb" role="status"></p><div class="ans" hidden>${steps(s.sol)}</div>`;
   return head(s) + `<ul class="pts">${s.items.map(x => `<li>${tex(x)}</li>`).join("")}</ul>`;
 }
 const toNum = s => { s = String(s).trim().replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[−–]/g, "-").replace(/\s/g, "").replace(/٬/g, "").replace(/[٫]/g, ".").replace(/^(-?\d{1,3}),(\d{3})$/, "$1$2").replace(",", ".").replace(/[×x*]10\^?/i, "e"); return /^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(s) ? +s : NaN; };
@@ -145,9 +144,11 @@ async function lesson(id, lid) {
     }
     if (s.k === "num") {
       let tries = 0; const F = $(".fb", c), A = $(".ans", c), I = $$("input", c), sh = $(".show", c), ck = $(".chk", c);
-      const fin = () => { A.hidden = false; fit(A); sh.remove(); };
+      const hb = $(".hint", c), SI = $$(".sol > li", A); let hk = 0;
+      const fin = () => { A.hidden = false; SI.forEach(x => (x.hidden = false)); fit(A); sh.remove(); hb.remove(); };
+      hb.onclick = () => { A.hidden = false; SI[hk].hidden = false; fit(SI[hk++]); if (hk >= SI.length) { fin(); solved(c, s, 2); } else { tries++; hb.textContent = "الخطوة التالية"; } };
       if (prev) { fin(); c.classList.add("done"); I.forEach((x, i) => (x.placeholder = String(+s.parts[i].v.toPrecision(3)))); }
-      ck.onclick = () => { let ok = 0; I.forEach((x, i) => { const [k, m] = judge(s.parts[i], x.value), l = x.closest("label"); l.className = k; $("small", l).textContent = m; if (k === "ok") ok++; }); if (ok === I.length) { F.className = "fb ok"; F.textContent = tries ? "كل النواتج صحيحة." : "كل النواتج صحيحة من أول محاولة."; if (sh.isConnected) fin(); solved(c, s, tries ? 2 : 1); } else { tries++; F.className = "fb no"; F.textContent = `${ok} من ${I.length} صحيحة. راجع المعلّم وأعد المحاولة، أو افتح الحل.`; } };
+      ck.onclick = () => { let ok = 0; I.forEach((x, i) => { const [k, m] = judge(s.parts[i], x.value), l = x.closest("label"); l.className = k; $("small", l).textContent = m; if (k === "ok") ok++; }); if (ok === I.length) { F.className = "fb ok"; F.textContent = tries ? "كل النواتج صحيحة." : "كل النواتج صحيحة من أول محاولة."; if (sh.isConnected) fin(); solved(c, s, tries ? 2 : 1); } else { tries++; F.className = "fb no"; F.textContent = `${ok} من ${I.length} صحيحة. راجع المعلّم وأعد المحاولة، أو اطلب خطوة من الحل.`; } };
       sh.onclick = () => { fin(); F.className = "fb"; F.textContent = ""; solved(c, s, 2); }; I.forEach(x => x.addEventListener("keydown", e => { if (e.key === "Enter") ck.click(); }));
     }
   }
